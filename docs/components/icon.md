@@ -2,7 +2,7 @@
 
 # Icon
 
-> One of Rost's 18 glyphs, 24px, in the colour of the text around it.
+> One of Rost's 22 glyphs, 24px, in the colour of the text around it.
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 | Prop | Type | Values | Default |
 |---|---|---|---|
-| `name` | enum | `arrow-down` `arrow-down-left` `arrow-left` `arrow-right` `arrow-up` `chevron-down` `chevron-left` `chevron-right` `chevron-up` `circle-outline` `desktop` `dot` `down-right` `drag` `mobile` `scroll` `up-left` `up-right` | `arrow-right` |
+| `name` | enum | `arrow-down` `arrow-down-left` `arrow-left` `arrow-right` `arrow-up` `chevron-down` `chevron-left` `chevron-right` `chevron-up` `circle-outline` `desktop` `dot` `down-right` `drag` `minus` `mobile` `plus` `scroll` `search` `star` `up-left` `up-right` | `arrow-right` |
 | `size` | enum | `Medium` `Small` `XSmall` | `Medium` |
 | `label` | slot |  |  |
 
@@ -86,8 +86,12 @@ Every token this component uses, across all its variants.
 | `root` | `mask-image` | `url(./svg/dot.svg)` | The icon file, `assets/icons/dot.svg`. |
 | `root` | `mask-image` | `url(./svg/down-right.svg)` | The icon file, `assets/icons/down-right.svg`. |
 | `root` | `mask-image` | `url(./svg/drag.svg)` | The icon file, `assets/icons/drag.svg`. |
+| `root` | `mask-image` | `url(./svg/minus.svg)` | The icon file, `assets/icons/minus.svg`. |
 | `root` | `mask-image` | `url(./svg/mobile.svg)` | The icon file, `assets/icons/mobile.svg`. |
+| `root` | `mask-image` | `url(./svg/plus.svg)` | The icon file, `assets/icons/plus.svg`. |
 | `root` | `mask-image` | `url(./svg/scroll.svg)` | The icon file, `assets/icons/scroll.svg`. |
+| `root` | `mask-image` | `url(./svg/search.svg)` | The icon file, `assets/icons/search.svg`. |
+| `root` | `mask-image` | `url(./svg/star.svg)` | The icon file, `assets/icons/star.svg`. |
 | `root` | `mask-image` | `url(./svg/up-left.svg)` | The icon file, `assets/icons/up-left.svg`. |
 | `root` | `mask-image` | `url(./svg/up-right.svg)` | The icon file, `assets/icons/up-right.svg`. |
 

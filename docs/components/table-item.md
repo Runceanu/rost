@@ -32,16 +32,19 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 | `trailing` | slot |  |  |
 | `header` | enum | `None` `Row` `Column` | `None` |
 | `numeric` | boolean |  | `false` |
+| `sort` | enum | `None` `Ascending` `Descending` | `None` |
 
 ## States
 
-`Default` · `Highlighted` · `SelectedRow`
+`Default` · `Highlighted` · `SelectedRow` · `SortHover` · `SortFocus`
 
 ## Anatomy
 
 - `root`: A `<td>` or a `<th>`. 12px at the sides, as ListItem, so the text lines up with a ListItem's above or below the table.
 - `action` (optional): Only in a row's header cell when the row has `href` or `onSelect`: an `<a>` or a `<button>` round the content. Nothing of its own shows; the row draws the states.
 - `cover` (optional): An empty layer inside the action, stretched over the whole row, so the pointer anywhere on the row hovers and presses the link.
+- `sort` (optional): Only on a column header with `onSort`: a `<button>` round the header's words and the arrow, 4px apart. Its own look is taken away; it underlines on hover and takes the focus ring.
+- `sort-icon` (optional): Icon's arrow-up or arrow-down at 16px, as a mask in the header's colour.
 - `content`: Leading, the text and trailing, side by side.
 - `leading` (optional)
 - `text`: The content over the description.
@@ -85,6 +88,8 @@ Every token this component uses, across all its variants.
 | `spacing/gap/3xsmall` | `2px` |
 | `spacing/gap/small` | `8px` |
 | `spacing/gap/small-medium` | `12px` |
+| `spacing/radius/xsmall` | `4px` |
+| `spacing/size/2xsmall` | `16px` |
 | `table-item/highlighted/sub-label` | `#ededed` |
 | `table-item/sub-label` | `#999999` |
 | `typography/label/font-size` | `12px` |
@@ -100,5 +105,6 @@ Every token this component uses, across all its variants.
 |---|---|---|---|
 | `action` | `width` | `100%` | As wide as its cell. |
 | `root` | `box-shadow` | `inset var(--spacing-outline-medium) 0 0 0 var(--table-item-selected-row-edge)` | Composed from tokens: a 2px bar down the left of a selected row's first cell. The row's dark green fill is 2:1 against the page, under the 3:1 a selected row needs to be seen (WCAG 1.4.11); the bar is 10:1 in dark and 6:1 in light. A `<tr>` can't draw it, so its first cell does. |
+| `sort` | `outline` | `var(--spacing-outline-medium) solid var(--table-item-sort-focus-ring)` | Composed from tokens: a 2px ring in table-item/sort/focus-ring. |
 
 See it live, with every value of every variant: [rost.build/components/table/#table-item](https://rost.build/components/table/#table-item)

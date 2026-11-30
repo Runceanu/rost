@@ -2,6 +2,13 @@
 
 What changed each time I merged into `master` and put rost.build live. Newest first. The commits have the details; this is what it means for a component or an app.
 
+## 2026-11-30
+
+- **Four new icons: plus, minus, search and star.** Drawn the way the other 18 are, as if with a 2px round-ended line on a 24px grid, and the star solid. The Figma components and the SVGs come from the same paths, so all four match to the pixel. They're what NumberField, SearchField and Rating were waiting for.
+- **Table sorts and picks rows.** A column header with `sort` and `onSort` becomes a button: it underlines on hover, takes the focus ring, and shows a 16px arrow up or down on the sorted column, with `aria-sort` on its `<th>` so a screen reader says how the table is ordered. The sorting itself stays the app's. To pick several rows, put a Checkbox in each row's first cell and mark the row `selected` while it's ticked; a Checkbox in the first column header picks them all. I drove it in a real browser: sorting flips and moves between columns, one picked row makes "select all" half-ticked, pressing it picks them all. Table's page has the example.
+- **Checkbox can be half-ticked.** `indeterminate` draws the ticked look with a dash from the new minus icon, in every state, and sets the input's own indeterminate, which screen readers read as "mixed". Five new variants in Figma; Checkbox's existing ten are now named `indeterminate=False` there and here.
+- All 53 variants of Icon, Checkbox, Table, TableRow and TableItem match Figma, with no accessibility findings and no contrast failures.
+
 ## 2026-11-17
 
 - **rost.build is tighter, and a review of everything, twice.** The home page had 148px above each section, written in by hand; it's 96px now, a token like everything else. Headings on the component and doc pages have 40px above them instead of 56px, every page starts 40px under the header instead of 56px and ends 64px early instead of 96px, and the letters on the home page sit 24px apart instead of 32px. On a component page, a field's help line (Input, Select, DateField, Combobox) ran into the caption under it; the preview keeps room for it now. Then I checked everything twice: all 82 contracts validate, all 335 variants match Figma, 0 accessibility findings and 0 contrast failures in both themes, every component type-checks strictly, and the seven newest install from the registry into an empty app and type-check there too. The one thing that turned up was a loose type in Text's fixtures, fixed.

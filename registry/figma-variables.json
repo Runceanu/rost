@@ -1066,6 +1066,7 @@
     "tab-item/unselected/pressed/underline": {"collection":"theme","type":"COLOR","dark":"@tabs/unselected/pressed/underline","light":"@tabs/unselected/pressed/underline"},
     "table-item/highlighted/sub-label": {"collection":"theme","type":"COLOR","dark":"@non-interactive/foreground/primary","light":"@non-interactive/foreground/primary"},
     "table-item/selected-row/edge": {"collection":"theme","type":"COLOR","dark":"@non-interactive/foreground/positive/base","light":"@non-interactive/foreground/positive/base"},
+    "table-item/sort/focus-ring": {"collection":"theme","type":"COLOR","dark":"@actions/borderless/focus/focus-ring","light":"@actions/borderless/focus/focus-ring"},
     "table-item/sub-label": {"collection":"theme","type":"COLOR","dark":"@non-interactive/foreground/tertiary","light":"@non-interactive/foreground/tertiary"},
     "table-row/divider": {"collection":"theme","type":"COLOR","dark":"@non-interactive/foreground/quinary","light":"@non-interactive/foreground/quinary"},
     "table-row/focus/focus-ring": {"collection":"theme","type":"COLOR","dark":"@interactive/inactive/focus/focus-ring","light":"@interactive/inactive/focus/focus-ring"},

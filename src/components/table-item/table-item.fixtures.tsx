@@ -8,19 +8,21 @@ import { Badge } from '../badge/Badge'
  * A cell only means something in a row, so each sits in a one-cell Table. The
  * row is a plain `<tr>`: TableRow's hairline and height belong to TableRow.
  */
-const NODES: [header: TableItemProps['header'], numeric: boolean, node: string][] = [
+const NODES: [header: TableItemProps['header'], numeric: boolean, node: string, sort?: TableItemProps['sort']][] = [
   [undefined, false, '527:54'], [undefined, true, '527:66'], ['row', false, '527:78'],
   ['row', true, '527:90'], ['column', false, '527:102'], ['column', true, '527:114'],
+  // A column header the table is sorted by: its words are a button, with an arrow.
+  ['column', false, '769:180', 'ascending'], ['column', false, '769:193', 'descending'],
 ]
 const cap = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : 'None')
 
-export const fixtures = NODES.map(([header, numeric, node]) => ({
+export const fixtures = NODES.map(([header, numeric, node, sort]) => ({
   node,
-  name: `header=${cap(header)}, numeric=${numeric ? 'True' : 'False'}`,
+  name: `header=${cap(header)}, numeric=${numeric ? 'True' : 'False'}, sort=${cap(sort)}`,
   element: (
     <Table aria-label="Sample" style={{ width: 'auto' }}>
       <tr>
-        <TableItem header={header} numeric={numeric} leading={<Badge status="positive">label</Badge>} trailing={<Badge>label</Badge>} description="Description">Label</TableItem>
+        <TableItem header={header} numeric={numeric} sort={sort} onSort={sort ? () => {} : undefined} leading={<Badge status="positive">label</Badge>} trailing={<Badge>label</Badge>} description="Description">Label</TableItem>
       </tr>
     </Table>
   ),

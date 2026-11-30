@@ -944,6 +944,7 @@
   /* ── Component: table-item ───────────────────────────────────────────────── */
   --table-item-highlighted-sub-label: #ededed;
   --table-item-selected-row-edge: #00d669;
+  --table-item-sort-focus-ring: #999999;
   --table-item-sub-label: #999999;
 
   /* ── Component: carousel ─────────────────────────────────────────────────── */
@@ -1514,7 +1515,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 879 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 880 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -2235,6 +2236,7 @@
   --tab-item-unselected-pressed-underline: #999999;
   --table-item-highlighted-sub-label: #060805;
   --table-item-selected-row-edge: #0e7118;
+  --table-item-sort-focus-ring: #747573;
   --table-item-sub-label: #6a6b69;
   --table-row-divider: #e0e3e1;
   --table-row-focus-focus-ring: #747573;
@@ -3118,6 +3120,7 @@
   --tab-item-unselected-pressed-underline: #747573;
   --table-item-highlighted-sub-label: #ededed;
   --table-item-selected-row-edge: #00d669;
+  --table-item-sort-focus-ring: #999999;
   --table-item-sub-label: #999999;
   --table-row-divider: #282828;
   --table-row-focus-focus-ring: #999999;

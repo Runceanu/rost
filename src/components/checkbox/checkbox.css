@@ -60,6 +60,10 @@
   color: var(--checkbox-label);
 }
 
+.rost-checkbox.rost-checkbox--indeterminate .rost-checkbox__check {
+  mask-image: url(./icon-minus.svg);
+}
+
 .rost-checkbox:not(.rost-checkbox--checked) .rost-checkbox__check {
   display: none;
 }

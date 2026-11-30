@@ -27,10 +27,17 @@ props:
     default: None
     notes: "None is a data cell, a `<td>`. Row is the cell that names its row, a `<th scope=\"row\">`, in medium weight; in a row with `href` or `onSelect` it holds the link or button. Column is a column header in the table's `head`, a `<th scope=\"col\">`, in the smaller label size."
   numeric: { type: boolean, default: false, notes: "For amounts: lined up on the right and kept on one line, so a minus sign never breaks off. Its column header should be numeric too." }
-states: [ Default, Highlighted, SelectedRow ]
+  sort:
+    type: enum
+    values: [ None, Ascending, Descending ]
+    default: None
+    notes: "Only on a column header. With `onSort` in React the header's words become a button that sorts by its column, with `aria-sort` on the `<th>`. Ascending shows an arrow up, Descending an arrow down; None shows no arrow, so only the sorted column is marked."
+states: [ Default, Highlighted, SelectedRow, SortHover, SortFocus ]
 stateSelectors:
   Highlighted: ":is(.rost-table-row--selected *, .rost-table-row:has(.rost-table-item__action:is(:hover, :active, :focus-visible)) *)"
   SelectedRow: ":is(.rost-table-row--selected > :first-child)"
+  SortHover: ":has(.rost-table-item__sort:hover)"
+  SortFocus: ":has(.rost-table-item__sort:focus-visible)"
 elements:
   root:
     notes: "A `<td>` or a `<th>`. 12px at the sides, as ListItem, so the text lines up with a ListItem's above or below the table."
@@ -62,6 +69,33 @@ elements:
     styles:
       position: { value: absolute, assert: false }
       inset: { value: "0", assert: false }
+  sort:
+    optional: true
+    notes: "Only on a column header with `onSort`: a `<button>` round the header's words and the arrow, 4px apart. Its own look is taken away; it underlines on hover and takes the focus ring."
+    styles:
+      display: { value: inline-flex, assert: false }
+      align-items: { value: center }
+      gap: { token: spacing/gap/2xsmall, value: 4px }
+      padding: { value: "0", assert: false }
+      border: { value: none, assert: false }
+      border-radius: { token: spacing/radius/xsmall, value: 4px }
+      background: { value: none, assert: false }
+      color: { value: inherit, assert: false }
+      font: { value: inherit, assert: false }
+      text-align: { value: inherit, assert: false }
+      cursor: { value: pointer, assert: false }
+      outline: { value: none, assert: false }
+  sort-icon:
+    optional: true
+    notes: "Icon's arrow-up or arrow-down at 16px, as a mask in the header's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/size/2xsmall, value: 16px }
+      height: { token: spacing/size/2xsmall, value: 16px }
+      background: { value: currentColor, assert: false }
+      mask-size: { value: 100% 100%, assert: false }
+      mask-repeat: { value: no-repeat, assert: false }
   content:
     notes: "Leading, the text and trailing, side by side."
     styles:
@@ -123,6 +157,28 @@ variants:
         font-size: { token: typography/label/font-size, value: 12px }
         line-height: { token: typography/label/line-height, value: 14px }
         letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+  - when: { sort: None }
+    elements:
+      sort-icon:
+        display: { value: none, assert: false, notes: "Only the sorted column shows an arrow." }
+  - when: { sort: Ascending }
+    elements:
+      sort-icon:
+        mask-image: { value: "url(./icon-arrow-up.svg)", assert: false, notes: "Icon's arrow-up: smallest first." }
+  - when: { sort: Descending }
+    elements:
+      sort-icon:
+        mask-image: { value: "url(./icon-arrow-down.svg)", assert: false, notes: "Icon's arrow-down: largest first." }
+  - when: { state: SortHover }
+    elements:
+      sort:
+        text-decoration: { value: underline, assert: false }
+        text-underline-offset: { token: spacing/gap/3xsmall, value: 2px }
+  - when: { state: SortFocus }
+    elements:
+      sort:
+        outline: { value: "var(--spacing-outline-medium) solid var(--table-item-sort-focus-ring)", untokenised: "Composed from tokens: a 2px ring in table-item/sort/focus-ring." }
+        outline-offset: { token: spacing/gap/3xsmall, value: 2px }
   - when: { numeric: true }
     elements:
       root:
@@ -138,17 +194,17 @@ guidance:
   use:
     - title: Every cell
       text: Every cell of a TableRow.
-      show: header=None, numeric=False
+      show: header=None, numeric=False, sort=None
     - title: Leading and trailing
       text: "`leading` for what kind of thing the row is (a Badge), `trailing` for a note on this one value (an estimate Badge)."
-      show: header=Row, numeric=False
+      show: header=Row, numeric=False, sort=None
     - title: Amounts
       text: "`numeric` for every amount, and on that column's header."
-      show: header=None, numeric=True
+      show: header=None, numeric=True, sort=None
   avoid:
     - title: Two lines of description
       text: Two lines of description. Say less, or give it a column.
-      show: header=None, numeric=False
+      show: header=None, numeric=False, sort=None
     - title: A link inside a linked row
       text: A link or button of its own in a row that's already a link. See **TableRow**.
   behaviour: |-

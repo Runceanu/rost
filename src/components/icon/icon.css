@@ -85,12 +85,28 @@
   mask-image: url(./svg/drag.svg);
 }
 
+.rost-icon.rost-icon--name-minus {
+  mask-image: url(./svg/minus.svg);
+}
+
 .rost-icon.rost-icon--name-mobile {
   mask-image: url(./svg/mobile.svg);
 }
 
+.rost-icon.rost-icon--name-plus {
+  mask-image: url(./svg/plus.svg);
+}
+
 .rost-icon.rost-icon--name-scroll {
   mask-image: url(./svg/scroll.svg);
+}
+
+.rost-icon.rost-icon--name-search {
+  mask-image: url(./svg/search.svg);
+}
+
+.rost-icon.rost-icon--name-star {
+  mask-image: url(./svg/star.svg);
 }
 
 .rost-icon.rost-icon--name-up-left {

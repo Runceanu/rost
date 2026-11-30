@@ -27,6 +27,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 | Prop | Type | Values | Default |
 |---|---|---|---|
 | `checked` | boolean |  | `false` |
+| `indeterminate` | boolean |  | `false` |
 | `children` | slot |  |  |
 
 ## States
@@ -56,7 +57,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 Empty is a field's edge around the page colour. Ticked fills with the primary green, with a dark tick, the way a primary button looks. Hover, press and focus come from the browser. Disabled fades the whole row, words too.
 
-I don't have a half-ticked state yet, for a box that stands for a group where only some are ticked. It's the next thing to add when a table needs it.
+Half-ticked (`indeterminate`) is the ticked look with a dash, for a box that stands for a group where only some are ticked, like a table's "select all".
 
 ## Accessibility
 

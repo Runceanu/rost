@@ -52,11 +52,15 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 The table draws nothing itself. Each TableRow draws a hairline under it, the last one too, so the table has an end. Rows that are links or can be picked react to the pointer; the others don't.
 
+Sorting: give a column header `sort` and `onSort`, and its words become a button with an arrow on the sorted column. The sorting itself is the app's: Rost draws the header and says which way it's sorted.
+
+Picking several rows: a Checkbox in each row's first cell, named for its row ("Select Client One"), and the row `selected` while it's ticked. A Checkbox in the first column header picks them all; it's `indeterminate` while only some are picked. A row that's a link or a button already uses its header cell, so a table either picks rows with checkboxes or opens them, not both.
+
 ## Accessibility
 
-- **Element**: a `<table>` with a `<caption>`, a `<thead>` when there are column headers and a `<tbody>`. Each row's first cell is usually its header (`<th scope="row">`), so a screen reader names the row when it reads an amount.
+- **Element**: a `<table>` with a `<caption>`, a `<thead>` when there are column headers and a `<tbody>`. Each row's first cell is usually its header (`<th scope="row">`), so a screen reader names the row when it reads an amount. A sorted column header has `aria-sort` (ascending or descending), so a screen reader says how the table is ordered; the others have `aria-sort="none"`.
 - **Name**: the `caption`. Without one, an `aria-label` or `aria-labelledby` on the table.
-- **Keyboard**: nothing of its own. A row that's a link or a button is one Tab stop, through its header cell.
+- **Keyboard**: nothing of its own. A row that's a link or a button is one Tab stop, through its header cell. A sortable column header is a button: Tab reaches it, Enter or Space sorts. A row's Checkbox is its own Tab stop.
 - **Focus**: TableRow's focus ring, on the whole row.
 
 ## Content

@@ -4,7 +4,7 @@ id: icon
 name: Icon
 kind: component
 status: review
-summary: One of Rost's 18 glyphs, 24px, in the colour of the text around it.
+summary: One of Rost's 22 glyphs, 24px, in the colour of the text around it.
 category: display
 related: [ icon-button, button, illustration ]
 source:
@@ -18,7 +18,7 @@ source:
 props:
   name:
     type: enum
-    values: [ arrow-down, arrow-down-left, arrow-left, arrow-right, arrow-up, chevron-down, chevron-left, chevron-right, chevron-up, circle-outline, desktop, dot, down-right, drag, mobile, scroll, up-left, up-right ]
+    values: [ arrow-down, arrow-down-left, arrow-left, arrow-right, arrow-up, chevron-down, chevron-left, chevron-right, chevron-up, circle-outline, desktop, dot, down-right, drag, minus, mobile, plus, scroll, search, star, up-left, up-right ]
     default: arrow-right
     notes: "The file in `assets/icons/`, without `.svg`. Figma calls it `icons/<name>`. `circle-outline` is a file with no frame in Figma's set."
   size:
@@ -110,14 +110,30 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/drag.svg), untokenised: "The icon file, `assets/icons/drag.svg`." }
+  - when: { name: minus }
+    elements:
+      root:
+        mask-image: { value: url(./svg/minus.svg), untokenised: "The icon file, `assets/icons/minus.svg`." }
   - when: { name: mobile }
     elements:
       root:
         mask-image: { value: url(./svg/mobile.svg), untokenised: "The icon file, `assets/icons/mobile.svg`." }
+  - when: { name: plus }
+    elements:
+      root:
+        mask-image: { value: url(./svg/plus.svg), untokenised: "The icon file, `assets/icons/plus.svg`." }
   - when: { name: scroll }
     elements:
       root:
         mask-image: { value: url(./svg/scroll.svg), untokenised: "The icon file, `assets/icons/scroll.svg`." }
+  - when: { name: search }
+    elements:
+      root:
+        mask-image: { value: url(./svg/search.svg), untokenised: "The icon file, `assets/icons/search.svg`." }
+  - when: { name: star }
+    elements:
+      root:
+        mask-image: { value: url(./svg/star.svg), untokenised: "The icon file, `assets/icons/star.svg`." }
   - when: { name: up-left }
     elements:
       root:

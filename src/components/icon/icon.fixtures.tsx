@@ -18,8 +18,12 @@ export const fixtures = [
   { node: '93:718', name: 'icons/dot', element: <span style={tint}><Icon name="dot" /></span> },
   { node: '93:782', name: 'icons/down-right', element: <span style={tint}><Icon name="down-right" /></span> },
   { node: '201:13', name: 'icons/drag', element: <span style={tint}><Icon name="drag" /></span> },
+  { node: '765:8', name: 'icons/minus', element: <span style={tint}><Icon name="minus" /></span> },
   { node: '168:1334', name: 'icons/mobile', element: <span style={tint}><Icon name="mobile" /></span> },
+  { node: '765:4', name: 'icons/plus', element: <span style={tint}><Icon name="plus" /></span> },
   { node: '136:68', name: 'icons/scroll', element: <span style={tint}><Icon name="scroll" /></span> },
+  { node: '765:13', name: 'icons/search', element: <span style={tint}><Icon name="search" /></span> },
+  { node: '765:17', name: 'icons/star', element: <span style={tint}><Icon name="star" /></span> },
   { node: '93:784', name: 'icons/up-left', element: <span style={tint}><Icon name="up-left" /></span> },
   { node: '93:780', name: 'icons/up-right', element: <span style={tint}><Icon name="up-right" /></span> },
 ]

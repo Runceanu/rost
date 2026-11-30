@@ -6,11 +6,11 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2226 | 61% | Uses a token, and the check tests it. |
+| Has a token | 2232 | 60% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 861 | 23% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 376 | 10% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 138 | 4% | Plain on purpose, and the contract says why. |
+| How Figma builds it | 867 | 23% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| Figma frame size | 390 | 11% | A root size that is just the Figma frame. Written down, not checked. |
+| No token, on purpose | 143 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 66 | 2% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
@@ -28,7 +28,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [CalendarDay](components/calendar-day.md) | 32 | · | 3 | 6 | 10 | · |
 | [Card](components/card.md) | 6 | · | 2 | 2 | 1 | · |
 | [Carousel](components/carousel.md) | 43 | · | 28 | 13 | 2 | 1 |
-| [Checkbox](components/checkbox.md) | 38 | · | 14 | 12 | 1 | 1 |
+| [Checkbox](components/checkbox.md) | 38 | · | 14 | 13 | 1 | 1 |
 | [Chip](components/chips.md) | 45 | · | 18 | 10 | 10 | 1 |
 | [Code](components/code.md) | 9 | · | 2 | 5 | 2 | · |
 | [Combobox](components/combobox.md) | 92 | · | 19 | 17 | 3 | 4 |
@@ -46,7 +46,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Figure](components/figure.md) | 10 | · | 6 | · | · | · |
 | [Floating effect](components/effect-floating.md) | 1 | · | · | · | · | · |
 | [Hero Media](components/hero-media.md) | 6 | · | 9 | 2 | · | · |
-| [Icon](components/icon.md) | 6 | · | 3 | 3 | 18 | 1 |
+| [Icon](components/icon.md) | 6 | · | 3 | 3 | 22 | 1 |
 | [IconButton](components/icon-button.md) | 87 | · | 32 | 7 | 6 | 2 |
 | [Illustration](components/illustration.md) | 5 | · | 6 | · | · | · |
 | [InlineBanner](components/inline-banner.md) | 48 | · | 38 | · | 8 | · |
@@ -81,7 +81,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [SwitchField](components/switch-field.md) | 8 | · | 7 | 2 | · | · |
 | [TabItem](components/tab-item.md) | 37 | · | 15 | 12 | · | 1 |
 | [Table](components/table.md) | 11 | · | 4 | 2 | · | · |
-| [TableItem](components/table-item.md) | 19 | · | 21 | 11 | 1 | · |
+| [TableItem](components/table-item.md) | 25 | · | 27 | 24 | 2 | · |
 | [TableRow](components/table-row.md) | 9 | · | 2 | 1 | 1 | · |
 | [Tabs](components/tabs.md) | · | · | 2 | 1 | 1 | · |
 | [Tag](components/tags.md) | 26 | · | 13 | 3 | · | 1 |
@@ -185,7 +185,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Command](components/command.md), [Dialog](components/dialog.md), [Popover](components/popover.md) | `panel.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [DropdownMenu](components/dropdown-menu.md), [Toast](components/toast.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [Dropzone](components/dropzone.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` and 1 more, one per state | Composed from a token: the edge sits inside. |
-| [Icon](components/icon.md) | `root.mask-image` | `url(./svg/arrow-down.svg)` and 17 more, one per state | The icon file, `assets/icons/arrow-down.svg`. |
+| [Icon](components/icon.md) | `root.mask-image` | `url(./svg/arrow-down.svg)` and 21 more, one per state | The icon file, `assets/icons/arrow-down.svg`. |
 | [Illustration](components/illustration.md) | `drawing.width` | `100%` | The drawing fills the 72px box. |
 | [Illustration](components/illustration.md) | `drawing.height` | `100%` | The drawing fills the 72px box. |
 | [Kbd](components/kbd.md), [Toolbar](components/toolbar.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |
@@ -209,6 +209,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Switch](components/switch.md) | `thumb.left` | `calc(100% - var(--spacing-size-2xsmall) - var(--spacing-gap-2xsmall))` | Composed from tokens: the far end of the track, less the thumb and its 4px. |
 | [Table](components/table.md) | `root.width` | `100%` | As wide as where it sits. |
 | [TableItem](components/table-item.md) | `action.width` | `100%` | As wide as its cell. |
+| [TableItem](components/table-item.md) | `sort.outline` | `var(--spacing-outline-medium) solid var(--table-item-sort-focus-ring)` | Composed from tokens: a 2px ring in table-item/sort/focus-ring. |
 | [TableRow](components/table-row.md) | `root.outline-offset` | `-2px` | Inside the row, the ring's own width, so it isn't cut by the rows around it. |
 | [Textarea](components/textarea.md) | `supportive.top` | `calc(100% + var(--spacing-gap-2xsmall))` | Composed from a token: the field's own height, whatever it is, plus spacing/gap/2xsmall. |
 
@@ -302,7 +303,7 @@ Colours come in three layers, each an alias of the one under it.
 
 - **Primitives:** `color/dark/neutral/500`, `color/light/primary/800`. The raw scale, one per theme. Nothing uses them directly.
 - **Semantic:** `non-interactive/foreground/secondary`, `actions/primary/hover/background`. What a colour is for. Static components use these: Badge, Divider, Tooltip, InlineBanner, HeroMedia, Table's caption.
-- **Component:** `button/primary/hover/background`, `chip/selected/default/edge`. One family per interactive component, named `<component>/<variant>/<state>/<part>`, each pointing at the semantic token it used before. 431 of them, for 17 components; Input's family is `input/`, which was already its own.
+- **Component:** `button/primary/hover/background`, `chip/selected/default/edge`. One family per interactive component, named `<component>/<variant>/<state>/<part>`, each pointing at the semantic token it used before. 432 of them, for 17 components; Input's family is `input/`, which was already its own.
 
 Every interactive component reads only its own family. So a fix for one is an alias change on one, and the rest don't move. The Tag fix on 2026-10-31 shows why: darkening the shared Secondary pressed label took Button, Chip and Switch with it.
 
@@ -310,7 +311,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 879 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 880 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -383,4 +384,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1335** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1335** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1336** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1336** of them. `npm run tokens` builds it from that read, so they can't come apart.

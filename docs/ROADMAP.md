@@ -87,12 +87,11 @@ What's still missing, next to a full kit like shadcn/ui, roughly in the order th
 | Component | Why | What it needs first |
 |---|---|---|
 | **Date ranges** | From and to, for a report | A range mode in Calendar |
-| **NumberField** | Amounts with steps | A plus and a minus icon |
-| **SearchField** | Search above a list | A magnifier icon |
-| **Sorting and selecting in Table** | The accounting app's lists | Table's header cells as buttons, and Checkbox in a row |
-| **ContextMenu, Rating, a page-top Banner** | Smaller gaps | Rating needs a star icon |
+| **NumberField** | Amounts with steps | Nothing now: the plus and minus icons are there |
+| **SearchField** | Search above a list | Nothing now: the search icon is there |
+| **ContextMenu, Rating, a page-top Banner** | Smaller gaps | Nothing: Rating has its star icon now |
 
-~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
+~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
 
 ## Later
 

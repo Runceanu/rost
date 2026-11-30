@@ -32,6 +32,31 @@
   inset: 0;
 }
 
+.rost-table-item__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-2xsmall);
+  padding: 0;
+  border: none;
+  border-radius: var(--spacing-radius-xsmall);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.rost-table-item__sort-icon {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-size-2xsmall);
+  height: var(--spacing-size-2xsmall);
+  background: currentColor;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
 .rost-table-item__content {
   display: flex;
   align-items: center;
@@ -92,6 +117,28 @@
   font-size: var(--typography-label-font-size);
   line-height: var(--typography-label-line-height);
   letter-spacing: var(--typography-label-letter-spacing);
+}
+
+.rost-table-item.rost-table-item--sort-none .rost-table-item__sort-icon {
+  display: none;
+}
+
+.rost-table-item.rost-table-item--sort-ascending .rost-table-item__sort-icon {
+  mask-image: url(./icon-arrow-up.svg);
+}
+
+.rost-table-item.rost-table-item--sort-descending .rost-table-item__sort-icon {
+  mask-image: url(./icon-arrow-down.svg);
+}
+
+.rost-table-item:has(.rost-table-item__sort:hover) .rost-table-item__sort {
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-gap-3xsmall);
+}
+
+.rost-table-item:has(.rost-table-item__sort:focus-visible) .rost-table-item__sort {
+  outline: var(--spacing-outline-medium) solid var(--table-item-sort-focus-ring);
+  outline-offset: var(--spacing-gap-3xsmall);
 }
 
 .rost-table-item.rost-table-item--numeric {

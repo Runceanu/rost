@@ -77,6 +77,7 @@
     ]
   },
   "icons": {
+    "name": "Icons",
     "setNodeId": "92:15",
     "variants": [
       { "nodeId": "93:464", "name": "icons/arrow-right", "width": 24, "height": 24 },
@@ -95,7 +96,11 @@
       { "nodeId": "93:782", "name": "icons/down-right", "width": 24, "height": 24 },
       { "nodeId": "93:784", "name": "icons/up-left", "width": 24, "height": 24 },
       { "nodeId": "93:786", "name": "icons/arrow-down-left", "width": 24, "height": 24 },
-      { "nodeId": "201:13", "name": "icons/drag", "width": 24, "height": 24 }
+      { "nodeId": "201:13", "name": "icons/drag", "width": 24, "height": 24 },
+      { "nodeId": "765:4", "name": "icons/plus", "width": 24, "height": 24 },
+      { "nodeId": "765:8", "name": "icons/minus", "width": 24, "height": 24 },
+      { "nodeId": "765:13", "name": "icons/search", "width": 24, "height": 24 },
+      { "nodeId": "765:17", "name": "icons/star", "width": 24, "height": 24 }
     ]
   },
   "icon-button": {
@@ -359,12 +364,14 @@
     "name": "TableItem",
     "setNodeId": "527:126",
     "variants": [
-      { "nodeId": "527:54", "name": "header=None, numeric=False", "width": 189, "height": 52 },
-      { "nodeId": "527:66", "name": "header=None, numeric=True", "width": 189, "height": 52 },
-      { "nodeId": "527:78", "name": "header=Row, numeric=False", "width": 189, "height": 52 },
-      { "nodeId": "527:90", "name": "header=Row, numeric=True", "width": 189, "height": 52 },
-      { "nodeId": "527:102", "name": "header=Column, numeric=False", "width": 189, "height": 38 },
-      { "nodeId": "527:114", "name": "header=Column, numeric=True", "width": 189, "height": 38 }
+      { "nodeId": "527:54", "name": "header=None, numeric=False, sort=None", "width": 189, "height": 52 },
+      { "nodeId": "527:66", "name": "header=None, numeric=True, sort=None", "width": 189, "height": 52 },
+      { "nodeId": "527:78", "name": "header=Row, numeric=False, sort=None", "width": 189, "height": 52 },
+      { "nodeId": "527:90", "name": "header=Row, numeric=True, sort=None", "width": 189, "height": 52 },
+      { "nodeId": "527:102", "name": "header=Column, numeric=False, sort=None", "width": 189, "height": 38 },
+      { "nodeId": "527:114", "name": "header=Column, numeric=True, sort=None", "width": 189, "height": 38 },
+      { "nodeId": "769:180", "name": "header=Column, numeric=False, sort=Ascending", "width": 209, "height": 38 },
+      { "nodeId": "769:193", "name": "header=Column, numeric=False, sort=Descending", "width": 209, "height": 38 }
     ]
   },
   "switch": {
@@ -463,16 +470,21 @@
     "name": "Checkbox",
     "setNodeId": "733:64",
     "variants": [
-      { "nodeId": "733:3", "name": "state=Default, checked=False", "width": 102, "height": 20 },
-      { "nodeId": "733:9", "name": "state=Hover, checked=False", "width": 102, "height": 20 },
-      { "nodeId": "733:15", "name": "state=Pressed, checked=False", "width": 102, "height": 20 },
-      { "nodeId": "733:21", "name": "state=Focus, checked=False", "width": 110, "height": 28 },
-      { "nodeId": "733:27", "name": "state=Disabled, checked=False", "width": 102, "height": 20 },
-      { "nodeId": "733:33", "name": "state=Default, checked=True", "width": 102, "height": 20 },
-      { "nodeId": "733:39", "name": "state=Hover, checked=True", "width": 102, "height": 20 },
-      { "nodeId": "733:45", "name": "state=Pressed, checked=True", "width": 102, "height": 20 },
-      { "nodeId": "733:51", "name": "state=Focus, checked=True", "width": 110, "height": 28 },
-      { "nodeId": "733:57", "name": "state=Disabled, checked=True", "width": 102, "height": 20 }
+      { "nodeId": "733:3", "name": "state=Default, checked=False, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:9", "name": "state=Hover, checked=False, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:15", "name": "state=Pressed, checked=False, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:21", "name": "state=Focus, checked=False, indeterminate=False", "width": 110, "height": 28 },
+      { "nodeId": "733:27", "name": "state=Disabled, checked=False, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:33", "name": "state=Default, checked=True, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:39", "name": "state=Hover, checked=True, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:45", "name": "state=Pressed, checked=True, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "733:51", "name": "state=Focus, checked=True, indeterminate=False", "width": 110, "height": 28 },
+      { "nodeId": "733:57", "name": "state=Disabled, checked=True, indeterminate=False", "width": 102, "height": 20 },
+      { "nodeId": "767:2", "name": "state=Default, checked=True, indeterminate=True", "width": 102, "height": 20 },
+      { "nodeId": "767:9", "name": "state=Hover, checked=True, indeterminate=True", "width": 102, "height": 20 },
+      { "nodeId": "767:16", "name": "state=Pressed, checked=True, indeterminate=True", "width": 102, "height": 20 },
+      { "nodeId": "767:23", "name": "state=Focus, checked=True, indeterminate=True", "width": 110, "height": 28 },
+      { "nodeId": "767:30", "name": "state=Disabled, checked=True, indeterminate=True", "width": 102, "height": 20 }
     ]
   },
   "radio": {
