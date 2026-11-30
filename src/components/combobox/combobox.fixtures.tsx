@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { Combobox } from './Combobox'
 
@@ -35,3 +36,9 @@ export const usage = `import { Combobox } from 'rost/components/combobox/Combobo
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}>{field()}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [v, setV] = useState<string | null>(null)
+  return <Combobox label="Client" placeholder="Type a name" options={clients} value={v} onValueChange={setV} />
+}

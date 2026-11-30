@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Select } from './Select'
 
 // One fixture per Figma variant, 208 wide like Input's. Hover is forced on
@@ -30,3 +31,11 @@ export const usage = `import { Select } from 'rost/components/select/Select'
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}>{field()}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [c, setC] = useState('eur')
+  return <Select label="Currency" value={c} onChange={(e) => setC(e.target.value)}>
+    <option value="eur">Euro</option><option value="ron">Romanian leu</option><option value="gbp">Pound sterling</option>
+  </Select>
+}

@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Tabs } from './Tabs'
 import { TabItem } from '../tab-item/TabItem'
+import { Text } from '../text/Text'
 import arrow from '../toggle/icon-arrow-left.svg?url'
 
 /**
@@ -21,6 +23,7 @@ export const fixtures = [{ node: '448:56', name: 'tabs', element: <div style={{ 
 /** What a caller writes. Shown on the component's page. */
 export const usage = `import { Tabs } from 'rost/components/tabs/Tabs'
 import { TabItem } from 'rost/components/tab-item/TabItem'
+import { Text } from '../text/Text'
 
 <Tabs aria-label="Invoice">
   <TabItem selected aria-controls="panel-details">Details</TabItem>
@@ -35,3 +38,15 @@ export const preview = (
     <TabItem as="span" leading={glyph}>Tokens</TabItem>
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const tabs = [['details', 'Details', 'Client One, due 15 December.'], ['lines', 'Lines', 'Two lines: design, 12 hours; travel, once.'], ['history', 'History', 'Sent on 1 December. Opened the same day.']]
+  const [at, setAt] = useState('details')
+  return <div style={{ display: 'grid', gap: 16, width: 360, maxWidth: '100%' }}>
+    <Tabs aria-label="Invoice">
+      {tabs.map(([k, l]) => <TabItem key={k} role="tab" aria-selected={at === k} selected={at === k} onClick={() => setAt(k)}>{l}</TabItem>)}
+    </Tabs>
+    <Text tone="secondary">{tabs.find(([k]) => k === at)![2]}</Text>
+  </div>
+}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Dialog } from './Dialog'
 import { Button } from '../button/Button'
 
@@ -26,3 +27,15 @@ export const usage = `import { Dialog } from 'rost/components/dialog/Dialog'
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', transform: 'scale(0.6)', transformOrigin: 'center', pointerEvents: 'none' }}>{sample}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [open, setOpen] = useState(false)
+  return <>
+    <Button variant="secondary" onClick={() => setOpen(true)}>Delete invoice</Button>
+    <Dialog open={open} onClose={() => setOpen(false)} title="Delete this invoice?" actions={<>
+      <Button variant="secondary" onClick={() => setOpen(false)}>Keep it</Button>
+      <Button onClick={() => setOpen(false)}>Delete</Button>
+    </>}>It's gone for good, and so is its number.</Dialog>
+  </>
+}

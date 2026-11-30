@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Command } from './Command'
+import { Button } from '../button/Button'
 
 // Figma's Command: drawn in place, the accounting app's commands, the first one highlighted.
 const groups = [
@@ -29,3 +31,16 @@ useEffect(() => {
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none', width: 300, overflow: 'hidden' }}>{sample}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+  return <>
+    <Button variant="secondary" onClick={() => setOpen(true)}>Open the command menu</Button>
+    <Command open={open} onClose={close} groups={[
+      { label: 'Go to', items: [{ value: 'invoices', label: 'Invoices', onSelect: close }, { value: 'clients', label: 'Clients', onSelect: close }, { value: 'reports', label: 'Reports', onSelect: close }] },
+      { label: 'Create', items: [{ value: 'new-invoice', label: 'New invoice', onSelect: close }, { value: 'new-client', label: 'New client', onSelect: close }] },
+    ]} />
+  </>
+}

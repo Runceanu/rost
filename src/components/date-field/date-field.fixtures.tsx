@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { DateField } from './DateField'
 
@@ -26,3 +27,9 @@ export const usage = `import { DateField } from 'rost/components/date-field/Date
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}>{field()}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [d, setD] = useState<Date | null>(new Date())
+  return <DateField label="Invoice date" value={d} onValueChange={setD} />
+}

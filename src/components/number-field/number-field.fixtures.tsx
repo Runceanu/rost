@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { NumberField } from './NumberField'
 
@@ -20,3 +21,9 @@ export const usage = `import { NumberField } from 'rost/components/number-field/
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}>{field()}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [n, setN] = useState(2)
+  return <NumberField label="Seats" value={n} onValueChange={setN} min={1} max={20} />
+}

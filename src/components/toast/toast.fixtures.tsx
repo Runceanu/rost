@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Toast } from './Toast'
 import { Button } from '../button/Button'
 
@@ -21,3 +22,12 @@ export const usage = `import { Toast } from 'rost/components/toast/Toast'
 
 /** What the component's card on rost.build shows. */
 export const preview = <Toast tone="positive" action={<Button variant="borderless" as="span">Undo</Button>}>Invoice sent</Toast>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [shown, setShown] = useState(false)
+  return <div style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
+    <Button variant="secondary" onClick={() => setShown(true)}>Send invoice</Button>
+    {shown && <Toast tone="positive" onClose={() => setShown(false)} action={<Button variant="borderless" onClick={() => setShown(false)}>Undo</Button>}>Invoice sent</Toast>}
+  </div>
+}

@@ -5,6 +5,7 @@
 import Snippet from './Snippet.astro'
 import Guidance from './Guidance.astro'
 import { Fixtures, fixturesFor, caption } from './Fixtures'
+import { Demo } from './Demo'
 import { byId, title, inCode, guidanceHtml, mdInline, componentSource, sourceLink, tokenCell, isColour, readRepo, APP_LABEL, GITHUB } from '../lib/kit'
 import { variantTables } from '../lib/variants'
 import { shotsFor } from '../lib/shots'
@@ -32,6 +33,7 @@ const built = inCode(id)
 const src = sourceLink(c)
 const source = componentSource(id)
 const usage = fixturesFor(id)?.usage
+const demo = typeof (fixturesFor(id) as any)?.Demo === 'function'
 const installable = registryIds.includes(id)
 
 const { shots: figma, blanks } = built ? { shots: [], blanks: 0 } : shotsFor(id)
@@ -101,7 +103,16 @@ const specLabel = (gr: any, t: any) => [title(e), gr.axes.join(' and '), t.headi
     </Tabs>
     <div class="tab-panel" role="tabpanel" id={k('panel-preview')} aria-labelledby={k('tab-preview')} tabindex="0">
       {built ? (
-        <div class="stage" tabindex="0" role="region" aria-label={`${title(e)} preview`}><Fixtures id={id} /></div>
+        <>
+          {demo && (
+            <>
+              <Text variant="eyebrow" as="h3" className="demo-title">Try it</Text>
+              <div class="stage demo" role="region" aria-label={`${title(e)}, working example`}><Demo client:only="react" id={id} /></div>
+              <Text variant="eyebrow" as="h3" className="demo-title">Every variant</Text>
+            </>
+          )}
+          <div class="stage" tabindex="0" role="region" aria-label={`${title(e)} preview`}><Fixtures id={id} /></div>
+        </>
       ) : blanks > 0 && figma.length === 0 ? (
         <Text variant="paragraph" tone="tertiary" className="note">Figma's renders of this one came back empty, so there's nothing to show yet. The contract is complete. I'll capture the pictures again next time I have Figma open.</Text>
       ) : figma.length === 0 ? (
@@ -288,6 +299,10 @@ const specLabel = (gr: any, t: any) => [title(e), gr.axes.join(' and '), t.headi
   .tabs :global(.tab-panel > pre.rost-code) { margin-top: 0; }
   .stage { background: var(--ground); border: 1px solid var(--line); border-radius: var(--spacing-radius-large); padding: var(--spacing-gap-xlarge); overflow-x: auto; }
   @media (max-width: 520px) { .stage { padding: var(--spacing-gap-medium-large); } }
+  /* The working example: room for what it opens, and nothing clipped. */
+  .demo { overflow: visible; min-height: 136px; display: flex; align-items: center; justify-content: center; }
+  :global(.demo-title) { margin: var(--spacing-gap-large) 0 var(--spacing-gap-small-medium); }
+  :global(.tab-panel > .demo-title:first-child) { margin-top: 0; }
   .tabs :global(.source) { margin-top: var(--spacing-gap-small-medium); }
   .tabs :global(.note) { margin: var(--spacing-gap-small) 0 0; }
   .tabs :global(.contract-note) { margin: 0 0 var(--spacing-gap-small); }

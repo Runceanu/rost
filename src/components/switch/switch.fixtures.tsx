@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Switch } from './Switch'
 
 // One fixture per Figma variant. Hover, pressed and focus are forced by the
@@ -33,3 +34,9 @@ export const preview = (
     <Switch as="span" />
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [on, setOn] = useState(true)
+  return <Switch aria-label="Email me receipts" checked={on} onCheckedChange={setOn} />
+}

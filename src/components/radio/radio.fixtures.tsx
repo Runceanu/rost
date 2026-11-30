@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Radio } from './Radio'
 
 // One fixture per Figma variant, with its words, the way it's used. Hover and
@@ -38,3 +39,13 @@ export const preview = (
     <Radio name="preview-often" tabIndex={-1}>Every quarter</Radio>
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [often, setOften] = useState('month')
+  return <div role="radiogroup" aria-label="How often do you invoice?" style={{ display: 'grid', gap: 12 }}>
+    {[['month', 'Every month'], ['quarter', 'Every quarter'], ['year', 'Once a year']].map(([v, l]) => (
+      <Radio key={v} name="demo-often" value={v} checked={often === v} onChange={() => setOften(v)}>{l}</Radio>
+    ))}
+  </div>
+}

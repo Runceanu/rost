@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Accordion } from './Accordion'
 import { Text } from '../text/Text'
 
@@ -17,3 +18,12 @@ export const usage = `import { Accordion } from 'rost/components/accordion/Accor
 
 /** What the component's card on rost.build shows. */
 export const preview = <div style={{ width: 220 }}><Accordion items={items.slice(0, 2)} /></div>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  return <div style={{ width: 360, maxWidth: '100%' }}><Accordion items={[
+    { summary: 'When is tax due?', content: <Text tone="secondary">By 25 May, for the year before.</Text> },
+    { summary: 'Can I pay in instalments?', content: <Text tone="secondary">Yes, in three, if you ask before the first one is due.</Text> },
+    { summary: 'What if I pay late?', content: <Text tone="secondary">There's a 10% surcharge, and interest from the day after.</Text> },
+  ]} /></div>
+}

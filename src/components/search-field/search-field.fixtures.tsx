@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { SearchField } from './SearchField'
+import { Text } from '../text/Text'
 
 // One fixture per Figma variant, 240 wide. Hover is forced on the box,
 // focus on the input.
@@ -26,3 +28,14 @@ export const usage = `import { SearchField } from 'rost/components/search-field/
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}>{field('Client One')}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [q, setQ] = useState('')
+  const all = ['Client One', 'Client Two', 'Client Three', 'Client Four', 'Client Five']
+  const hits = all.filter((c) => c.toLowerCase().includes(q.toLowerCase()))
+  return <div style={{ display: 'grid', gap: 12 }}>
+    <SearchField label="Search clients" placeholder="Search clients" value={q} onValueChange={setQ} />
+    <Text tone="secondary">{hits.length ? hits.join(', ') : 'No client matches.'}</Text>
+  </div>
+}

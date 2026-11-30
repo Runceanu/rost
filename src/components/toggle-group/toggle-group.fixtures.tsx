@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ToggleGroup } from './ToggleGroup'
 import { Toggle } from '../toggle/Toggle'
 
@@ -28,3 +29,11 @@ import { Toggle } from 'rost/components/toggle/Toggle'
 
 /** What the component's card on rost.build shows. */
 export const preview = <ToggleGroup label="Tax year">{years(2026)}</ToggleGroup>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [year, setYear] = useState('2025')
+  return <ToggleGroup label="Tax year">
+    {['2024', '2025', '2026'].map((y) => <Toggle key={y} role="radio" aria-checked={y === year} selected={y === year} onClick={() => setYear(y)}>{y}</Toggle>)}
+  </ToggleGroup>
+}

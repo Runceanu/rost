@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Chip } from './Chip'
 
 /** One fixture per Figma state. Hover, pressed and focus are forced by the test. Figma's Focus frame includes the ring, 4px outside. */
@@ -31,3 +32,12 @@ export const preview = (
     <Chip as="span">Web</Chip>
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [on, setOn] = useState(new Set(['product']))
+  const flip = (k: string) => setOn((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n })
+  return <div role="group" aria-label="Filter by category" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+    {['product', 'brand', 'web', 'print'].map((k) => <Chip key={k} selected={on.has(k)} aria-pressed={on.has(k)} onClick={() => flip(k)}>{k[0].toUpperCase() + k.slice(1)}</Chip>)}
+  </div>
+}

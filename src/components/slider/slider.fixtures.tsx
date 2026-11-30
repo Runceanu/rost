@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Slider } from './Slider'
 
 // One fixture per Figma variant, 240px wide, at 40 of 100. Focus is forced on the thumb.
@@ -17,3 +18,9 @@ export const usage = `import { Slider } from 'rost/components/slider/Slider'
 
 /** What the component's card on rost.build shows. */
 export const preview = <div style={{ width: 200 }}><Slider label="Share set aside for tax" value={40} /></div>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [v, setV] = useState(25)
+  return <div style={{ width: 320, maxWidth: '100%' }}><Slider label="Share set aside for tax" value={v} valueText={v + '%'} onValueChange={setV} /></div>
+}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Checkbox } from './Checkbox'
 
 // One fixture per Figma variant, with its words, the way it's used. Hover and
@@ -36,3 +37,9 @@ export const preview = (
     <Checkbox tabIndex={-1}>Round to whole euros</Checkbox>
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [vat, setVat] = useState(true)
+  return <Checkbox checked={vat} onCheckedChange={setVat}>Include VAT</Checkbox>
+}

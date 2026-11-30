@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { SwitchField } from './SwitchField'
 
 // One fixture per Figma variant: the label on either side, and disabled. The
@@ -37,3 +38,9 @@ export const preview = (
     </span>
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [on, setOn] = useState(true)
+  return <div style={{ width: 280 }}><SwitchField checked={on} onCheckedChange={setOn}>Email me receipts</SwitchField></div>
+}

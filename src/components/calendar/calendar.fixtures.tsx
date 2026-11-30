@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Calendar } from './Calendar'
 
 // Figma's Calendar: November 2026, Monday first, today the 17th, the 20th picked.
@@ -11,3 +12,9 @@ export const usage = `import { Calendar } from 'rost/components/calendar/Calenda
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ pointerEvents: 'none', display: 'inline-flex' }}>{sample}</span>
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [d, setD] = useState<Date | null>(new Date())
+  return <Calendar value={d} onValueChange={setD} />
+}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Rating } from './Rating'
 
 // Both Figma variants at 3 of 5. Focus is forced on the third star.
@@ -21,3 +22,9 @@ export const usage = `import { Rating } from 'rost/components/rating/Rating'
 
 /** What the component's card on rost.build shows. */
 export const preview = <Rating value={3.5} />
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [r, setR] = useState(0)
+  return <Rating label="Rate this template" value={r} onValueChange={setR} />
+}

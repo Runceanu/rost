@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { JSX } from 'react'
 import { Toggle } from './Toggle'
 
@@ -48,3 +49,9 @@ export const preview = (
     <Toggle as="span" selected>2026</Toggle>
   </span>
 )
+
+/** A working example, for trying it on rost.build. */
+export function Demo() {
+  const [on, setOn] = useState(false)
+  return <Toggle selected={on} aria-pressed={on} onClick={() => setOn(!on)}>Show archived</Toggle>
+}
