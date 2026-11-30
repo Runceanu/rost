@@ -4,6 +4,7 @@ id: progress-ring
 name: ProgressRing
 kind: component
 status: review
+partOf: progress
 summary: "Progress as a 40px ring, for where a bar won't fit: next to a Stat, in a card's corner. Green as it goes, amber or red when it needs a look."
 category: feedback
 related: [ progress, stat, spinner ]

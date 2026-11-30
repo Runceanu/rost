@@ -68,4 +68,4 @@ Every token this component uses, across all its variants.
 |---|---|
 | `spacing/gap/3xsmall` | `2px` |
 
-See it live, with every value of every variant: [rost.build/components/toggle-group/](https://rost.build/components/toggle-group/)
+See it live, with every value of every variant: [rost.build/components/toggle/#toggle-group](https://rost.build/components/toggle/#toggle-group)

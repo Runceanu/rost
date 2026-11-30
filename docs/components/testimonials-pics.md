@@ -64,4 +64,4 @@ Every token this component uses, across all its variants.
 |---|---|
 | `spacing/size/large` | `56px` |
 
-See it live, with every value of every variant: [rost.build/components/testimonials-pics/](https://rost.build/components/testimonials-pics/)
+See it live, with every value of every variant: [rost.build/components/testimonials/#testimonials-pics](https://rost.build/components/testimonials/#testimonials-pics)

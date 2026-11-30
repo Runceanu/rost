@@ -4,6 +4,7 @@ id: context-menu
 name: ContextMenu
 kind: component
 status: review
+partOf: dropdown-menu
 summary: "DropdownMenu's plate, opened where you right-click instead of under a button. For the actions on a row or a card, as a shortcut."
 category: actions
 related: [ dropdown-menu, menu-item ]

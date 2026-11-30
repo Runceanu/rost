@@ -4,6 +4,7 @@ id: switch-field
 name: SwitchField
 kind: pattern
 status: review
+partOf: switch
 summary: A Switch with its label beside it, on the left or the right. A click on the words flips it too.
 category: selection
 related: [ switch ]

@@ -76,4 +76,4 @@ Every token this component uses, across all its variants.
 | `spacing/outline/large` | `4px` |
 | `spacing/size/medium` | `40px` |
 
-See it live, with every value of every variant: [rost.build/components/progress-ring/](https://rost.build/components/progress-ring/)
+See it live, with every value of every variant: [rost.build/components/progress/#progress-ring](https://rost.build/components/progress/#progress-ring)

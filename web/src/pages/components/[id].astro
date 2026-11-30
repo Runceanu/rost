@@ -1,22 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ComponentDetail from '../../components/ComponentDetail.astro'
-import { kit, byId, title, partsOf } from '../../lib/kit'
+import { kit, byId, title, partsOf, pageOf } from '../../lib/kit'
 
-// A part (a tab-item) has no page of its own: it's shown under the one it
-// belongs to.
+// A part (a tab-item, an avatar-group) is shown on the page of the one it
+// belongs to. Its own address only sends you there, so old links still work.
 export function getStaticPaths() {
-  return kit.filter((e) => !e.c.partOf).map((e) => ({ params: { id: e.id } }))
+  return kit.map((e) => ({ params: { id: e.id } }))
 }
 
 const { id } = Astro.params as { id: string }
 const e = byId(id)
 const parts = partsOf(id)
+const to = e.c.partOf ? pageOf(id) : null
 ---
-<Base title={`${title(e)} · Rost`} description={e.c.summary} current={id} sidebar>
+{to ? (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <title>{title(e)} · Rost</title>
+      <meta http-equiv="refresh" content={`0; url=${to}`} />
+      <link rel="canonical" href={`https://rost.build${to}`} />
+      <meta name="robots" content="noindex" />
+    </head>
+    <body><a href={to}>{title(e)} is on {title(byId(e.c.partOf))}'s page.</a></body>
+  </html>
+) : <Base title={`${title(e)} · Rost`} description={e.c.summary} current={id} sidebar>
   <ComponentDetail id={id} />
   {parts.map((p: any) => <section class="part"><ComponentDetail id={p.id} nested /></section>)}
-</Base>
+</Base>}
 
 <script>
   // Tabs as the ARIA pattern has them: click or arrow keys to move, and only

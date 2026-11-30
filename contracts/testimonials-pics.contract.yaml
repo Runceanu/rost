@@ -4,6 +4,7 @@ id: testimonials-pics
 name: TestimonialPicture
 kind: component
 status: review
+partOf: testimonials
 summary: The photo of the person behind a testimonial.
 category: display
 related: [ testimonials ]

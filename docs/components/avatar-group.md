@@ -79,4 +79,4 @@ Every token this component uses, across all its variants.
 | `more` | `margin-left` | `calc(-1 * var(--spacing-gap-small))` | Composed from a token: the overlap. |
 | `more` | `box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
 
-See it live, with every value of every variant: [rost.build/components/avatar-group/](https://rost.build/components/avatar-group/)
+See it live, with every value of every variant: [rost.build/components/avatar/#avatar-group](https://rost.build/components/avatar/#avatar-group)

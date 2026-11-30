@@ -74,4 +74,4 @@ Every token this component uses, across all its variants.
 |---|---|---|---|
 | `menu` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 
-See it live, with every value of every variant: [rost.build/components/context-menu/](https://rost.build/components/context-menu/)
+See it live, with every value of every variant: [rost.build/components/dropdown-menu/#context-menu](https://rost.build/components/dropdown-menu/#context-menu)

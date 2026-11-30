@@ -4,6 +4,7 @@ id: avatar-group
 name: AvatarGroup
 kind: component
 status: review
+partOf: avatar
 summary: "Who is involved, without a list. Medium Avatars overlapping by 8px, each ringed in the page colour, and how many more."
 category: display
 related: [ avatar ]

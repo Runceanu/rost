@@ -79,4 +79,4 @@ Every token this component uses, across all its variants.
 | `typography/paragraph/letter-spacing` | `0px` |
 | `typography/paragraph/line-height` | `20px` |
 
-See it live, with every value of every variant: [rost.build/components/switch-field/](https://rost.build/components/switch-field/)
+See it live, with every value of every variant: [rost.build/components/switch/#switch-field](https://rost.build/components/switch/#switch-field)
