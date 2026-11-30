@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Rost's own installer. It reads the registry on rost.build and copies the
- * components into your app, the way shadcn does: the files are yours after
- * that. Any app works, with or without shadcn or Tailwind.
+ * components into your app: the files are yours after that. Any React app
+ * works.
  *
- *   npx rost add button input       add these, and what they need
- *   npx rost add                    update every component the app already has
- *   npx rost list                   what's in the registry
+ *   npx github:Runceanu/rost add button input   add these, and what they need
+ *   npx github:Runceanu/rost add                update every component the app already has
+ *   npx github:Runceanu/rost list               what's in the registry
  *
  *   --cwd <dir>        the app (default: here)
  *   --registry <url>   somewhere other than https://rost.build/r (a folder works too)
@@ -30,7 +30,7 @@ const load = async (ref) => {
   const name = ref.replace(/^.*\//, '').replace(/\.json$/, '')
   if (!isUrl) return JSON.parse(readFileSync(join(registry, `${name}.json`), 'utf8'))
   const res = await fetch(`${registry}/${name}.json`)
-  if (!res.ok) throw new Error(res.status === 404 ? `"${name}" isn't in Rost. \`npx rost list\` says what is.` : `${registry}/${name}.json: ${res.status}`)
+  if (!res.ok) throw new Error(res.status === 404 ? `"${name}" isn't in Rost. \`npx github:Runceanu/rost list\` says what is.` : `${registry}/${name}.json: ${res.status}`)
   return res.json()
 }
 
@@ -42,14 +42,14 @@ if (command === 'list') {
 }
 
 if (command !== 'add') {
-  console.log('Usage: npx rost add [component ...] [--cwd <app>] [--registry <url>]\n       npx rost list')
+  console.log('Usage: npx github:Runceanu/rost add [component ...] [--cwd <app>] [--registry <url>]\n       npx github:Runceanu/rost list')
   process.exit(command ? 1 : 0)
 }
 
 // With no names, update what's there.
 const had = existsSync(join(cwd, 'src/rost')) ? readdirSync(join(cwd, 'src/rost')).filter((d) => statSync(join(cwd, 'src/rost', d)).isDirectory()) : []
 const wanted = names.length ? names : had
-if (!wanted.length) { console.log('Name a component to add, like `npx rost add button`.'); process.exit(1) }
+if (!wanted.length) { console.log('Name a component to add, like `npx github:Runceanu/rost add button`.'); process.exit(1) }
 
 const items = new Map()
 const visit = async (ref) => {

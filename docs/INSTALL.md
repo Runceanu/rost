@@ -1,31 +1,19 @@
 # Install
 
-Rost's components get copied into your app, the way shadcn's do. You own the copy, under [MIT-0](../LICENSE): no notice to keep, no credit owed. Nothing to import from a package, nothing to keep in step with a version number.
+Rost's components get copied into your app. You own the copy, under [MIT-0](../LICENSE): no notice to keep, no credit owed. Nothing to import from a package, nothing to keep in step with a version number.
 
-Every component that's in code is in a registry on rost.build, at `https://rost.build/r/<id>.json`. The list of them is at [`/r/registry.json`](https://rost.build/r/registry.json).
-
-## In an app that uses shadcn
-
-The shadcn CLI reads Rost's registry as it is:
+Rost has its own installer, `bin/rost.mjs`. It reads the registry on rost.build, where every component that's in code is a file at `https://rost.build/r/<id>.json` (the list is at [`/r/registry.json`](https://rost.build/r/registry.json)). Run it straight from GitHub, in your app's folder:
 
 ```sh
-npx shadcn add https://rost.build/r/button.json
+npx github:Runceanu/rost add button input
+npx github:Runceanu/rost list
 ```
 
 Add as many as you like in one go. A component brings what it needs: Input brings IconButton, Tabs brings TabItem.
 
-## In any other app
-
-`bin/rost.mjs` does the same job without shadcn, Tailwind or a `components.json`:
-
-```sh
-node path/to/rost/bin/rost.mjs add button input
-node path/to/rost/bin/rost.mjs list
-```
-
-It's not on npm yet. When it is, that's `npx rost add button`.
-
 Run `add` with no names to bring every component the app already has up to the current version.
+
+Rost isn't on npm yet. When it is, that's `npx rost add button`.
 
 ## What lands where
 

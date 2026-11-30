@@ -1,0 +1,197 @@
+/* Generated from contracts/number-field.contract.yaml by bin/build-css.mjs. Don't edit: change the contract and rebuild. */
+
+.rost-number-field, .rost-number-field :where(:not([class*="rost-"]), [class*="rost-number-field__"]) { box-sizing: border-box; margin: 0; }
+.rost-number-field > img, .rost-number-field [class*="__icons-"] > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rost-number-field ::placeholder { color: inherit; opacity: 1; }
+
+.rost-number-field {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  gap: var(--spacing-gap-2xsmall);
+  height: var(--spacing-size-medium-large);
+  width: 160px;
+  padding: var(--spacing-gap-2xsmall);
+  border-radius: var(--spacing-radius-medium);
+  outline-style: solid;
+  outline-width: var(--spacing-outline-small);
+  outline-offset: calc(-1 * var(--spacing-outline-small));
+}
+
+.rost-number-field__decrement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--spacing-size-medium);
+  height: var(--spacing-size-medium);
+  padding: 0;
+  border: none;
+  border-radius: var(--spacing-radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rost-number-field__decrement-glyph {
+  display: block;
+  width: var(--spacing-size-xsmall);
+  height: var(--spacing-size-xsmall);
+  mask: url(./icon-minus.svg) center / contain no-repeat;
+}
+
+.rost-number-field__input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  text-align: center;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-paragraph-font-weight-medium);
+  font-size: var(--typography-paragraph-font-size);
+  line-height: var(--typography-paragraph-line-height);
+  letter-spacing: var(--typography-paragraph-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.rost-number-field__increment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--spacing-size-medium);
+  height: var(--spacing-size-medium);
+  padding: 0;
+  border: none;
+  border-radius: var(--spacing-radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rost-number-field__increment-glyph {
+  display: block;
+  width: var(--spacing-size-xsmall);
+  height: var(--spacing-size-xsmall);
+  mask: url(./icon-plus.svg) center / contain no-repeat;
+}
+
+.rost-number-field__focus-ring {
+  display: none;
+  position: absolute;
+  inset: calc(-1 * var(--spacing-gap-2xsmall));
+  border-style: solid;
+  border-width: var(--spacing-outline-medium);
+  border-radius: var(--spacing-radius-large);
+  pointer-events: none;
+}
+
+.rost-number-field {
+  background: var(--number-field-background);
+  outline-color: var(--number-field-edge);
+}
+
+.rost-number-field .rost-number-field__decrement-glyph {
+  background: var(--number-field-step);
+}
+
+.rost-number-field .rost-number-field__input {
+  color: var(--number-field-value);
+}
+
+.rost-number-field .rost-number-field__increment-glyph {
+  background: var(--number-field-step);
+}
+
+.rost-number-field:hover:where(:not(:has(.rost-number-field__input:disabled))) {
+  background: var(--number-field-hover-background);
+  outline-color: var(--number-field-hover-edge);
+}
+
+.rost-number-field:hover:where(:not(:has(.rost-number-field__input:disabled))) .rost-number-field__decrement-glyph {
+  background: var(--number-field-step);
+}
+
+.rost-number-field:hover:where(:not(:has(.rost-number-field__input:disabled))) .rost-number-field__input {
+  color: var(--number-field-value);
+}
+
+.rost-number-field:hover:where(:not(:has(.rost-number-field__input:disabled))) .rost-number-field__increment-glyph {
+  background: var(--number-field-step);
+}
+
+.rost-number-field:has(.rost-number-field__input:focus-visible) {
+  background: var(--number-field-background);
+  outline-color: var(--number-field-edge);
+}
+
+.rost-number-field:has(.rost-number-field__input:focus-visible) .rost-number-field__decrement-glyph {
+  background: var(--number-field-step);
+}
+
+.rost-number-field:has(.rost-number-field__input:focus-visible) .rost-number-field__input {
+  color: var(--number-field-value);
+}
+
+.rost-number-field:has(.rost-number-field__input:focus-visible) .rost-number-field__increment-glyph {
+  background: var(--number-field-step);
+}
+
+.rost-number-field:has(.rost-number-field__input:focus-visible) .rost-number-field__focus-ring {
+  display: block;
+  border-color: var(--number-field-focus-ring);
+}
+
+.rost-number-field:has(.rost-number-field__input:disabled) {
+  background: var(--number-field-disabled-background);
+  outline-color: var(--number-field-disabled-edge);
+}
+
+.rost-number-field:has(.rost-number-field__input:disabled) .rost-number-field__decrement {
+  cursor: default;
+}
+
+.rost-number-field:has(.rost-number-field__input:disabled) .rost-number-field__decrement-glyph {
+  background: var(--number-field-disabled-step);
+  opacity: var(--opacity-soft);
+}
+
+.rost-number-field:has(.rost-number-field__input:disabled) .rost-number-field__input {
+  color: var(--number-field-disabled-value);
+}
+
+.rost-number-field:has(.rost-number-field__input:disabled) .rost-number-field__increment {
+  cursor: default;
+}
+
+.rost-number-field:has(.rost-number-field__input:disabled) .rost-number-field__increment-glyph {
+  background: var(--number-field-disabled-step);
+  opacity: var(--opacity-soft);
+}
+
+.rost-number-field:has(.rost-number-field__decrement:hover:enabled) .rost-number-field__decrement {
+  background: var(--number-field-step-hover-background);
+}
+
+.rost-number-field:has(.rost-number-field__increment:hover:enabled) .rost-number-field__increment {
+  background: var(--number-field-step-hover-background);
+}
+
+.rost-number-field:has(.rost-number-field__decrement:disabled) .rost-number-field__decrement {
+  cursor: default;
+}
+
+.rost-number-field:has(.rost-number-field__decrement:disabled) .rost-number-field__decrement-glyph {
+  background: var(--number-field-disabled-step);
+  opacity: var(--opacity-soft);
+}
+
+.rost-number-field:has(.rost-number-field__increment:disabled) .rost-number-field__increment {
+  cursor: default;
+}
+
+.rost-number-field:has(.rost-number-field__increment:disabled) .rost-number-field__increment-glyph {
+  background: var(--number-field-disabled-step);
+  opacity: var(--opacity-soft);
+}

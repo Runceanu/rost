@@ -31,7 +31,7 @@ Still open from Figma:
 
 ## Done: a real website
 
-On 2026-10-20 rost.build became a proper site, the way shadcn's is: a homepage, a page per component, tokens, icons, and these docs. It's built with Astro from `web/`, straight from the contracts, so it can't drift from them. Every component card on it is a Thumbs, with a glimpse of the component inside. Components that are in code show up live on their cards and pages, with a Code tab. The rest say "Not in code yet" on their card, and their pages show Figma's own renders until they're built. Button has none to show (its renders came back empty), and TestimonialPicture's stay private.
+On 2026-10-20 rost.build became a proper site: a homepage, a page per component, tokens, icons, and these docs. It's built with Astro from `web/`, straight from the contracts, so it can't drift from them. Every component card on it is a Thumbs, with a glimpse of the component inside. Components that are in code show up live on their cards and pages, with a Code tab. The rest say "Not in code yet" on their card, and their pages show Figma's own renders until they're built. Button has none to show (its renders came back empty), and TestimonialPicture's stay private.
 
 ## Done: the first components in code
 
@@ -63,7 +63,7 @@ Building them turned up four things to fix:
 
 Next:
 
-- **The portfolio site onto Rost's components**, with `npm run add`. It copies a component, what it imports, its contract and the check into an app, the way shadcn does, and updates them on a second run. The accounting app uses it for Badge, InlineBanner, Divider and Button since 2026-10-22. The portfolio site uses Rost's tokens everywhere now, but none of its components yet. A real `npx rost add` waits until Rost is published to npm.
+- **The portfolio site onto Rost's components**, with `npm run add`. It copies a component, what it imports, its contract and the check into an app, and updates them on a second run. The accounting app uses it for Badge, InlineBanner, Divider and Button since 2026-10-22. The portfolio site uses Rost's tokens everywhere now, but none of its components yet. A real `npx rost add` waits until Rost is published to npm.
 
 ## Now: make the contracts something I can trust
 
@@ -82,16 +82,14 @@ Next:
 
 Where it stands on 2026-11-17: 77 contracts, and every one of them is built. 72 are components in code, matching Figma variant for variant, in the registry and in the pen.dev library. The other 5 are effects, which are tokens. Each batch since 2026-11-16 is in the [release notes](CHANGELOG.md).
 
-What's still missing, next to a full kit like shadcn/ui, roughly in the order the apps will want it:
+What's still missing, roughly in the order the apps will want it:
 
 | Component | Why | What it needs first |
 |---|---|---|
 | **Date ranges** | From and to, for a report | A range mode in Calendar |
-| **NumberField** | Amounts with steps | Nothing now: the plus and minus icons are there |
-| **SearchField** | Search above a list | Nothing now: the search icon is there |
-| **ContextMenu, Rating, a page-top Banner** | Smaller gaps | Nothing: Rating has its star icon now |
+| **ContextMenu, a page-top Banner** | Smaller gaps | Nothing |
 
-~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
+~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~SearchField, NumberField and Rating~~: done on 2026-11-30 too. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
 
 ## Later
 

@@ -205,7 +205,7 @@ A variant passes when its size is exact and almost nothing differs. Figma and Ch
 
 ## Checking an app
 
-`npm run add -- <app-dir> <id>` copies the component, its contract (the same YAML) and `src/conform.ts` into the app, the way shadcn does: the app owns the copies, and running it again updates them. `src/conform.ts` has `forApp(contract, app)`. It turns a YAML contract into what one app should look like: that app's selectors, every fixed value, and the variants named the way Figma names them. Hand the result to `conform()`.
+`npm run add -- <app-dir> <id>` copies the component, its contract (the same YAML) and `src/conform.ts` into the app. The app owns the copies, and running it again updates them. `src/conform.ts` has `forApp(contract, app)`. It turns a YAML contract into what one app should look like: that app's selectors, every fixed value, and the variants named the way Figma names them. Hand the result to `conform()`.
 
 ```ts
 import { readFileSync } from 'node:fs'

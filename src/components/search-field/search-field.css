@@ -1,0 +1,228 @@
+/* Generated from contracts/search-field.contract.yaml by bin/build-css.mjs. Don't edit: change the contract and rebuild. */
+
+.rost-search-field, .rost-search-field :where(:not([class*="rost-"]), [class*="rost-search-field__"]) { box-sizing: border-box; margin: 0; }
+.rost-search-field > img, .rost-search-field [class*="__icons-"] > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rost-search-field ::placeholder { color: inherit; opacity: 1; }
+
+.rost-search-field {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: var(--spacing-gap-small);
+  height: var(--spacing-size-medium);
+  width: 240px;
+  padding-left: var(--spacing-gap-small-medium);
+  padding-right: var(--spacing-gap-small-medium);
+  border-radius: var(--spacing-radius-medium);
+  outline-style: solid;
+  outline-width: var(--spacing-outline-small);
+  outline-offset: calc(-1 * var(--spacing-outline-small));
+  cursor: text;
+}
+
+.rost-search-field__icon {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-size-xsmall);
+  height: var(--spacing-size-xsmall);
+  mask: url(./icon-search.svg) center / contain no-repeat;
+}
+
+.rost-search-field__input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  appearance: none;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-paragraph-font-weight-regular);
+  font-size: var(--typography-paragraph-font-size);
+  line-height: var(--typography-paragraph-line-height);
+  letter-spacing: var(--typography-paragraph-letter-spacing);
+}
+
+.rost-search-field__input::placeholder {
+  color: var(--search-field-placeholder);
+}
+
+.rost-search-field__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--spacing-size-small);
+  height: var(--spacing-size-small);
+  padding: 0;
+  border: none;
+  border-radius: var(--spacing-radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.rost-search-field__clear-glyph {
+  display: block;
+  width: var(--spacing-size-2xsmall);
+  height: var(--spacing-size-2xsmall);
+  mask: url(./icon-clear.svg) center / contain no-repeat;
+  background: var(--search-field-value);
+}
+
+.rost-search-field__focus-ring {
+  display: none;
+  position: absolute;
+  inset: calc(-1 * var(--spacing-gap-2xsmall));
+  border-style: solid;
+  border-width: var(--spacing-outline-medium);
+  border-radius: var(--spacing-radius-large);
+  pointer-events: none;
+}
+
+.rost-search-field:not(.rost-search-field--filled) .rost-search-field__clear {
+  display: none;
+}
+
+.rost-search-field:not(.rost-search-field--filled) {
+  background: var(--search-field-background);
+  outline-color: var(--search-field-edge);
+}
+
+.rost-search-field:not(.rost-search-field--filled) .rost-search-field__icon {
+  background: var(--search-field-icon);
+}
+
+.rost-search-field:not(.rost-search-field--filled) .rost-search-field__input {
+  color: var(--search-field-value);
+}
+
+.rost-search-field.rost-search-field--filled {
+  background: var(--search-field-background);
+  outline-color: var(--search-field-edge);
+}
+
+.rost-search-field.rost-search-field--filled .rost-search-field__icon {
+  background: var(--search-field-icon);
+}
+
+.rost-search-field.rost-search-field--filled .rost-search-field__input {
+  color: var(--search-field-value);
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))):not(.rost-search-field--filled) .rost-search-field__clear {
+  display: none;
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))):not(.rost-search-field--filled) {
+  background: var(--search-field-hover-background);
+  outline-color: var(--search-field-hover-edge);
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))):not(.rost-search-field--filled) .rost-search-field__icon {
+  background: var(--search-field-hover-icon);
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))):not(.rost-search-field--filled) .rost-search-field__input {
+  color: var(--search-field-value);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible):not(.rost-search-field--filled) .rost-search-field__clear {
+  display: none;
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible):not(.rost-search-field--filled) {
+  background: var(--search-field-background);
+  outline-color: var(--search-field-edge);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible):not(.rost-search-field--filled) .rost-search-field__icon {
+  background: var(--search-field-icon);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible):not(.rost-search-field--filled) .rost-search-field__input {
+  color: var(--search-field-value);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible):not(.rost-search-field--filled) .rost-search-field__focus-ring {
+  display: block;
+  border-color: var(--search-field-focus-ring);
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled):not(.rost-search-field--filled) .rost-search-field__clear {
+  display: none;
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled):not(.rost-search-field--filled) {
+  background: var(--search-field-disabled-background);
+  outline-color: var(--search-field-disabled-edge);
+  cursor: default;
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled):not(.rost-search-field--filled) .rost-search-field__icon {
+  background: var(--search-field-disabled-icon);
+  opacity: var(--opacity-soft);
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled):not(.rost-search-field--filled) .rost-search-field__input {
+  color: var(--search-field-disabled-value);
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled):not(.rost-search-field--filled) .rost-search-field__input::placeholder {
+  color: var(--search-field-disabled-value);
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))).rost-search-field--filled {
+  background: var(--search-field-hover-background);
+  outline-color: var(--search-field-hover-edge);
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))).rost-search-field--filled .rost-search-field__icon {
+  background: var(--search-field-hover-icon);
+}
+
+.rost-search-field:hover:where(:not(:has(.rost-search-field__input:disabled))).rost-search-field--filled .rost-search-field__input {
+  color: var(--search-field-value);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible).rost-search-field--filled {
+  background: var(--search-field-background);
+  outline-color: var(--search-field-edge);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible).rost-search-field--filled .rost-search-field__icon {
+  background: var(--search-field-icon);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible).rost-search-field--filled .rost-search-field__input {
+  color: var(--search-field-value);
+}
+
+.rost-search-field:has(.rost-search-field__input:focus-visible).rost-search-field--filled .rost-search-field__focus-ring {
+  display: block;
+  border-color: var(--search-field-focus-ring);
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled).rost-search-field--filled .rost-search-field__clear {
+  display: none;
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled).rost-search-field--filled {
+  background: var(--search-field-disabled-background);
+  outline-color: var(--search-field-disabled-edge);
+  cursor: default;
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled).rost-search-field--filled .rost-search-field__icon {
+  background: var(--search-field-disabled-icon);
+  opacity: var(--opacity-soft);
+}
+
+.rost-search-field:has(.rost-search-field__input:disabled).rost-search-field--filled .rost-search-field__input {
+  color: var(--search-field-disabled-value);
+}
+
+.rost-search-field:has(.rost-search-field__clear:focus-visible) .rost-search-field__clear {
+  outline: var(--spacing-outline-medium) solid var(--search-field-focus-ring);
+  outline-offset: 0;
+}

@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../schema/component-contract.schema.json
+schemaVersion: 2
+id: rating
+name: Rating
+kind: component
+status: review
+summary: "Stars out of five: a score to read, or one to give. Lit stars in the warning yellow, the rest in Input's edge grey."
+category: inputs
+related: [ slider, radio ]
+source:
+  tool: figma
+  fileKey: 1Zy0wiWKXQAvsfDBX3KR0d
+  nodeId: "773:127"
+  url: https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=773-127
+  extractedAt: "2026-11-30"
+  extractedBy: hand
+  frozenAt: "2026-11-30"
+props:
+  value: { type: number, required: true, notes: "How many stars are lit, from 0 to 5. A half (3.5) lights half a star when it's only for reading." }
+  label: { type: string, notes: "What's rated, for screen readers, when you can give a score: Rate this invoice template." }
+  onValueChange: { type: node, notes: "With it, the stars are buttons and a press gives that score. Without it, Rating only shows `value`." }
+states: [ Default, Focus ]
+stateSelectors:
+  Focus: ":has(.rost-rating__option:focus-visible)"
+elements:
+  root:
+    notes: "Five 24px tiles of Rost's star icon in a row, 120px by 24px."
+    styles:
+      display: { value: inline-block, assert: false }
+      position: { value: relative, assert: false }
+      vertical-align: { value: middle, assert: false }
+      width: { value: 120px, notes: "Five stars of spacing/size/small." }
+      height: { token: spacing/size/small, value: 24px }
+  track:
+    notes: "All five stars, unlit."
+    styles:
+      display: { value: block, assert: false }
+      position: { value: absolute, assert: false }
+      inset: { value: "0", assert: false }
+      mask: { value: url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x, untokenised: "The icon file, repeated at spacing/size/small." }
+      background: { token: rating/off, value: "#747573" }
+  fill:
+    notes: "The lit stars: the same row in yellow, as wide as `value` of the five, set inline."
+    styles:
+      display: { value: block, assert: false }
+      position: { value: absolute, assert: false }
+      left: { value: "0", assert: false }
+      top: { value: "0", assert: false }
+      height: { value: 100%, assert: false }
+      mask: { value: url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x, untokenised: "The icon file, repeated at spacing/size/small." }
+      background: { token: rating/on, value: "#fda50d" }
+  options:
+    optional: true
+    notes: "When you can give a score: five invisible radio buttons over the stars, one per star."
+    styles:
+      display: { value: flex, assert: false }
+      position: { value: absolute, assert: false }
+      inset: { value: "0", assert: false }
+  option:
+    optional: true
+    notes: "One star's button, 24px square, with nothing of its own to see. Pointing at it lights the stars up to it."
+    styles:
+      display: { value: block, assert: false }
+      flex: { value: 1 1 0, assert: false }
+      height: { value: 100%, assert: false }
+      padding: { value: "0", assert: false }
+      border: { value: none, assert: false }
+      background: { value: transparent, assert: false }
+      outline: { value: none, assert: false }
+      cursor: { value: pointer, assert: false }
+  focus-ring:
+    optional: true
+    notes: "Input's ring around the five stars, while a star has the keyboard's focus."
+    styles:
+      display: { value: none, assert: false }
+      position: { value: absolute, assert: false }
+      inset: { value: "calc(-1 * var(--spacing-gap-2xsmall))", untokenised: "Composed from a token: the ring sits spacing/gap/2xsmall outside the stars." }
+      border-style: { value: solid, assert: false }
+      border-width: { token: spacing/outline/medium, value: 2px }
+      border-radius: { token: spacing/radius/small, value: 8px }
+      pointer-events: { value: none, assert: false }
+variants:
+  - when: { state: Default }
+    figmaNode: "773:84"
+    elements: {}
+  - when: { state: Focus }
+    figmaNode: "773:105"
+    elements:
+      focus-ring:
+        display: { value: block, assert: false }
+        border-color: { token: rating/focus-ring, value: "#00d669" }
+guidance:
+  status: proposed
+  use:
+    - title: A score to read
+      text: "A review's stars next to its text, an average next to a count: 4.5 from 120 reviews."
+      show: "state=Default"
+    - title: A score to give
+      text: "Asking how something went, in one tap, at the end of a flow."
+  avoid:
+    - title: More than five steps
+      text: "Ten points or a percentage is a **Slider** or a number, not more stars."
+    - title: The only way to say it
+      text: "Stars say how much, not why. When the why matters, put a **Textarea** after them."
+  behaviour: "Read-only, it lights `value` of five stars, halves included. Giving a score, pointing at a star lights the stars up to it, and a press gives that score; pressing the score already given takes it back to 0."
+  accessibility:
+    element: "Read-only, the stars are `role=\"img\"` named 3 out of 5. Giving a score, it's `role=\"radiogroup\"` of five `role=\"radio\"` buttons named 1 star to 5 stars, the ARIA pattern for one choice in a row."
+    name: "`label` names the group."
+    keyboard: "Tab reaches the given score, or the first star when there's none. Left and Right, Up and Down move the score by one, Home and End to 1 and 5."
+    focus: "`focus-ring` around all five, on `:focus-visible`, while the lit stars show where the focus is."
+    colour: "The lit yellow is 9:1 on the dark page, the unlit grey 4.3:1, so an unlit star still reads as a star."
+  content: "Pair a read-only score with its number and its count, since five stars can't show 4.3."

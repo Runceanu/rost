@@ -1,0 +1,63 @@
+/* Generated from contracts/rating.contract.yaml by bin/build-css.mjs. Don't edit: change the contract and rebuild. */
+
+.rost-rating, .rost-rating :where(:not([class*="rost-"]), [class*="rost-rating__"]) { box-sizing: border-box; margin: 0; }
+.rost-rating > img, .rost-rating [class*="__icons-"] > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rost-rating ::placeholder { color: inherit; opacity: 1; }
+
+.rost-rating {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  width: 120px;
+  height: var(--spacing-size-small);
+}
+
+.rost-rating__track {
+  display: block;
+  position: absolute;
+  inset: 0;
+  mask: url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x;
+  background: var(--rating-off);
+}
+
+.rost-rating__fill {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  mask: url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x;
+  background: var(--rating-on);
+}
+
+.rost-rating__options {
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.rost-rating__option {
+  display: block;
+  flex: 1 1 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.rost-rating__focus-ring {
+  display: none;
+  position: absolute;
+  inset: calc(-1 * var(--spacing-gap-2xsmall));
+  border-style: solid;
+  border-width: var(--spacing-outline-medium);
+  border-radius: var(--spacing-radius-small);
+  pointer-events: none;
+}
+
+.rost-rating:has(.rost-rating__option:focus-visible) .rost-rating__focus-ring {
+  display: block;
+  border-color: var(--rating-focus-ring);
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copies Rost's components into an app, the way shadcn does it: the app owns
+ * Copies Rost's components into an app. The app owns
  * the files, and running this again brings them up to date.
  *
  *   node bin/add.mjs <app-dir> badge button        add these (and what they import)

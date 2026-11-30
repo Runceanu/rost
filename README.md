@@ -38,8 +38,8 @@ npm run deploy                   # build it and publish it to rost.build
 In any app, from rost.build's registry (more in [Install](docs/INSTALL.md)):
 
 ```bash
-npx shadcn add https://rost.build/r/button.json   # an app that uses shadcn
-node bin/rost.mjs add button --cwd <app-dir>       # any app; npx rost add button once it's on npm
+npx github:Runceanu/rost add button     # copy Button, what it needs and its contract into this app
+npx github:Runceanu/rost list           # what there is
 ```
 
 In an app that sits next to this repo:

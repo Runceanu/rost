@@ -1,5 +1,5 @@
 // One registry item per built component, plus `rost` (tokens, font, conform.ts).
-//   npx shadcn add https://rost.build/r/button.json
+//   npx github:Runceanu/rost add button
 import type { APIRoute } from 'astro'
 import { registryIds, baseItem, componentItem, json } from '../../lib/registry'
 

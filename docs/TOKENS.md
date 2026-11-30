@@ -6,12 +6,12 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2232 | 60% | Uses a token, and the check tests it. |
+| Has a token | 2348 | 60% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 867 | 23% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 390 | 11% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 143 | 4% | Plain on purpose, and the contract says why. |
-| Open gap | 66 | 2% | No token and no reason. Each one needs a decision from me. |
+| How Figma builds it | 925 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| Figma frame size | 437 | 11% | A root size that is just the Figma frame. Written down, not checked. |
+| No token, on purpose | 152 | 4% | Plain on purpose, and the contract says why. |
+| Open gap | 69 | 2% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
 
@@ -60,6 +60,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Menu](components/menu.md) | 38 | · | 16 | 6 | · | 1 |
 | [MenuItem](components/menu-item.md) | 22 | · | 4 | 7 | · | · |
 | [Navigation](components/navigation.md) | 13 | · | 21 | 1 | 2 | · |
+| [NumberField](components/number-field.md) | 51 | · | 20 | 21 | 3 | 1 |
 | [Pagination](components/pagination.md) | 9 | · | 5 | · | · | · |
 | [Paper effect](components/effect-paper.md) | 6 | · | · | · | 7 | · |
 | [Popover](components/popover.md) | 9 | · | 3 | 7 | 1 | 1 |
@@ -68,6 +69,8 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Projects](components/projects.md) | 77 | · | 33 | 8 | 5 | 4 |
 | [Quote](components/quote.md) | 19 | · | 5 | 2 | · | · |
 | [Radio](components/radio.md) | 39 | · | 14 | 9 | 1 | 1 |
+| [Rating](components/rating.md) | 6 | · | 19 | 9 | 2 | 1 |
+| [SearchField](components/search-field.md) | 59 | · | 19 | 17 | 4 | 1 |
 | [Select](components/select.md) | 76 | · | 15 | 9 | 2 | 3 |
 | [Sheet](components/sheet.md) | 22 | · | 5 | 11 | 1 | 1 |
 | [Skeleton](components/skeleton.md) | 9 | · | 4 | 3 | · | 1 |
@@ -125,7 +128,7 @@ The ring sits `spacing/gap/2xsmall` outside the element, so its inset is that to
 
 | Where | Part | Value |
 |---|---|---|
-| [Button](components/button.md), [Carousel](components/carousel.md), [Checkbox](components/checkbox.md), [Chip](components/chips.md), [Combobox](components/combobox.md), [DateField](components/date-field.md), [IconButton](components/icon-button.md), [Input](components/input.md), [Projects](components/projects.md), [Radio](components/radio.md), [Select](components/select.md), [Slider](components/slider.md), [Switch](components/switch.md), [Tag](components/tags.md), [Testimonials](components/testimonials.md), [Textarea](components/textarea.md), [Thumbs](components/thumbs.md), [Toggle](components/toggle.md) | `focus-ring.inset` | `calc(-1 * var(--spacing-gap-2xsmall))` |
+| [Button](components/button.md), [Carousel](components/carousel.md), [Checkbox](components/checkbox.md), [Chip](components/chips.md), [Combobox](components/combobox.md), [DateField](components/date-field.md), [IconButton](components/icon-button.md), [Input](components/input.md), [NumberField](components/number-field.md), [Projects](components/projects.md), [Radio](components/radio.md), [Rating](components/rating.md), [SearchField](components/search-field.md), [Select](components/select.md), [Slider](components/slider.md), [Switch](components/switch.md), [Tag](components/tags.md), [Testimonials](components/testimonials.md), [Textarea](components/textarea.md), [Thumbs](components/thumbs.md), [Toggle](components/toggle.md) | `focus-ring.inset` | `calc(-1 * var(--spacing-gap-2xsmall))` |
 | [Carousel](components/carousel.md), [Thumbs](components/thumbs.md) | `focus-ring.border-radius` | `calc(var(--spacing-radius-xlarge) + var(--spacing-gap-2xsmall))` |
 | [Menu](components/menu.md) | `focus-ring.inset` | `var(--spacing-gap-medium-large) calc(-1 * var(--spacing-gap-2xsmall))` |
 
@@ -157,9 +160,14 @@ An icon is its SVG file, drawn as a mask so it takes the text colour. The file i
 | [InlineBanner](components/inline-banner.md) | `icons-positive.mask` | `url(./icons/positive-small.svg) center / contain no-repeat` and 1 more, one per state |
 | [InlineBanner](components/inline-banner.md) | `icons-warning.mask` | `url(./icons/warning-small.svg) center / contain no-repeat` and 1 more, one per state |
 | [Input](components/input.md), [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `icons-lock.mask` | `url(./icon-lock.svg) center / contain no-repeat` |
-| [Input](components/input.md) | `clear-glyph.mask` | `url(./icon-clear.svg) center / contain no-repeat` |
+| [Input](components/input.md), [SearchField](components/search-field.md) | `clear-glyph.mask` | `url(./icon-clear.svg) center / contain no-repeat` |
 | [Input](components/input.md), [Textarea](components/textarea.md) | `icons-alarm.mask` | `url(./icon-alarm.svg) center / contain no-repeat` |
+| [NumberField](components/number-field.md) | `decrement-glyph.mask` | `url(./icon-minus.svg) center / contain no-repeat` |
+| [NumberField](components/number-field.md) | `increment-glyph.mask` | `url(./icon-plus.svg) center / contain no-repeat` |
 | [Projects](components/projects.md) | `icons-arrow.mask` | `url(./icon-up-right.svg) center / contain no-repeat` |
+| [Rating](components/rating.md) | `track.mask` | `url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x` |
+| [Rating](components/rating.md) | `fill.mask` | `url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x` |
+| [SearchField](components/search-field.md) | `icon.mask` | `url(./icon-search.svg) center / contain no-repeat` |
 | [Testimonials](components/testimonials.md) | `icons-chevron.mask` | `url(./icon-chevron-down.svg) center / contain no-repeat` and 1 more, one per state |
 | [Toast](components/toast.md) | `close-glyph.mask` | `url(./icon-clear.svg) center / contain no-repeat` |
 
@@ -198,9 +206,11 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Navigation](components/navigation.md) | `main.width` | `100%` | Fills the panel inside its padding. |
 | [Navigation](components/navigation.md) | `action.width` | `100%` | Fills the panel inside its padding. |
 | [Navigation](components/navigation.md) | `root.width` | `160px` | Figma's own 160px; no size token is 160. |
+| [NumberField](components/number-field.md), [SearchField](components/search-field.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the box. |
 | [Projects](components/projects.md) | `number.min-width` | `2ch` | Two zeros in the number's own font: 14px at label size. It follows the font, so it isn't a size token. |
 | [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `dot.width` | `3px` | The dot's own size inside the icon. |
 | [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `dot.height` | `3px` | The dot's own size inside the icon. |
+| [SearchField](components/search-field.md) | `clear.outline` | `var(--spacing-outline-medium) solid var(--search-field-focus-ring)` | Composed from tokens: a 2px ring in search-field/focus-ring. |
 | [Sheet](components/sheet.md) | `panel.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |
 | [Slider](components/slider.md) | `track.top` | `calc(50% - var(--spacing-gap-2xsmall) / 2)` | Composed from a token: the middle of the root, less half the track. |
 | [Slider](components/slider.md) | `fill.top` | `calc(50% - var(--spacing-gap-2xsmall) / 2)` | Composed from a token: on the track. |
@@ -262,12 +272,15 @@ The paper effect's numbers, tuned for how the dots move. Only the paper uses the
 - [Link](components/link.md) `root.outline-offset` = `2px`
 - [ListItem](components/list-item.md) `focus-ring.border-style` = `solid`
 - [Menu](components/menu.md) `focus-ring.border-style` = `solid`
+- [NumberField](components/number-field.md) `root.width` = `160px`
 - [Popover](components/popover.md) `panel.max-width` = `280px`
 - [Projects](components/projects.md) `outline.left` = `0`
 - [Projects](components/projects.md) `outline.right` = `0`
 - [Projects](components/projects.md) `outline.bottom` = `0`
 - [Projects](components/projects.md) `focus-ring.border-style` = `solid`
 - [Radio](components/radio.md) `focus-ring.border-style` = `solid`
+- [Rating](components/rating.md) `root.width` = `120px`
+- [SearchField](components/search-field.md) `root.width` = `240px`
 - [Select](components/select.md) `root.width` = `208px`
 - [Select](components/select.md) `outline.border-style` = `solid`
 - [Select](components/select.md) `focus-ring.border-style` = `solid`
@@ -311,7 +324,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 880 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 903 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -384,4 +397,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1336** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1336** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1364** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1364** of them. `npm run tokens` builds it from that read, so they can't come apart.

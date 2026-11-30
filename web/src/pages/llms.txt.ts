@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
     '',
     '> A design system that started for my own needs and grew into a product of its own. Every component has a contract (YAML) that says what it is, every value it takes and when to use it. The tokens and the React components are built from those contracts.',
     '',
-    `Components are copied into an app, not imported from a package. Each one that's in code is a registry item at ${SITE}/r/<id>.json, in shadcn's format: \`npx shadcn add ${SITE}/r/button.json\`. They're React with plain CSS, and need src/rost/fonts.css and src/rost/tokens.css imported once. The contracts are the source of truth: when the code and a contract disagree, the contract wins.`,
+    `Components are copied into an app, not imported from a package. Each one that's in code is a registry item at ${SITE}/r/<id>.json, and Rost's installer copies them in: \`npx github:Runceanu/rost add button\`. They're React with plain CSS, and need src/rost/fonts.css and src/rost/tokens.css imported once. The contracts are the source of truth: when the code and a contract disagree, the contract wins.`,
     '',
     '## Docs',
     '',

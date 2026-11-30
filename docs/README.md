@@ -14,7 +14,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Roadmap](ROADMAP.md) | What I'm doing next |
 | [Release notes](CHANGELOG.md) | What changed in each release |
 
-**82** contracts, **5** stable. **82** have guidance, and I've signed off **32** of those.
+**85** contracts, **5** stable. **85** have guidance, and I've signed off **32** of those.
 
 ## Catalogue
 
@@ -61,6 +61,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Menu](components/menu.md) | A navigation item: a label with a line underneath, used in the main nav. | `review` | `agreed` | · |
 | [MenuItem](components/menu-item.md) | One action in a DropdownMenu: a 40px row with its words. Green when it's pointed at or has the focus, red for one that can't be undone. | `review` | `proposed` | · |
 | [Navigation](components/navigation.md) | A side navigation on frosted glass. The logo at the top, the main items below it, one action at the bottom. Collapsed to icons, or open with labels. | `review` | `agreed` | · |
+| [NumberField](components/number-field.md) | A number you nudge: minus, the value, plus, in a 48px box with Input's colours. For counts and quantities, not for prices. | `review` | `proposed` | · |
 | [Pagination](components/pagination.md) | Moving through a long list a page at a time. Back and forward buttons with where you are between them. | `review` | `proposed` | · |
 | [Popover](components/popover.md) | A small plate that opens over the page with more about something, and closes when you click away. Card's grey, with an edge and the floating shadow. | `review` | `proposed` | · |
 | [Progress](components/progress.md) | How far along something is, as a thin bar that fills. Green as it goes, amber or red when it needs a look. | `review` | `proposed` | · |
@@ -68,6 +69,8 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Projects](components/projects.md) | One row in the project list: number, name, and industry, type and period on the right. | `review` | `agreed` | Portfolio site |
 | [Quote](components/quote.md) | Someone's words, pulled out of the text: a green rule on the left, the words in sub-title type, and who said them under it. | `review` | `proposed` | · |
 | [Radio](components/radio.md) | One choice out of a few, all on show. A 20px circle with a dot in the picked one, and the words beside it. | `review` | `proposed` | · |
+| [Rating](components/rating.md) | Stars out of five: a score to read, or one to give. Lit stars in the warning yellow, the rest in Input's edge grey. | `review` | `proposed` | · |
+| [SearchField](components/search-field.md) | Search above a list: a 40px field with the search icon, Input's colours and focus ring, and a clear button once there's something in it. | `review` | `proposed` | · |
 | [Select](components/select.md) | One choice from a list that's too long to show. Input's filled field, with a chevron, and the browser's own list when it opens. | `review` | `proposed` | · |
 | [Sheet](components/sheet.md) | A panel that slides over the page from the right, for a task with more to it than a dialog: editing a client, an invoice's details. | `review` | `proposed` | · |
 | [Skeleton](components/skeleton.md) | Grey shapes where content is about to be, so the page doesn't jump when it arrives. A line of text, a circle or a block. | `review` | `proposed` | · |

@@ -849,5 +849,34 @@
     "variants": [
       { "nodeId": "758:10", "name": "command", "width": 480, "height": 316 }
     ]
+  },
+  "search-field": {
+    "name": "SearchField",
+    "setNodeId": "773:37",
+    "variants": [
+      { "nodeId": "773:3", "name": "state=Default, filled=False", "width": 240, "height": 40 },
+      { "nodeId": "773:9", "name": "state=Default, filled=True", "width": 240, "height": 40 },
+      { "nodeId": "773:18", "name": "state=Hover, filled=False", "width": 240, "height": 40 },
+      { "nodeId": "773:24", "name": "state=Focus, filled=False", "width": 248, "height": 48 },
+      { "nodeId": "773:31", "name": "state=Disabled, filled=False", "width": 240, "height": 40 }
+    ]
+  },
+  "number-field": {
+    "name": "NumberField",
+    "setNodeId": "773:81",
+    "variants": [
+      { "nodeId": "773:40", "name": "state=Default", "width": 160, "height": 48 },
+      { "nodeId": "773:50", "name": "state=Hover", "width": 160, "height": 48 },
+      { "nodeId": "773:60", "name": "state=Focus", "width": 168, "height": 56 },
+      { "nodeId": "773:71", "name": "state=Disabled", "width": 160, "height": 48 }
+    ]
+  },
+  "rating": {
+    "name": "Rating",
+    "setNodeId": "773:127",
+    "variants": [
+      { "nodeId": "773:84", "name": "state=Default", "width": 120, "height": 24 },
+      { "nodeId": "773:105", "name": "state=Focus", "width": 128, "height": 32 }
+    ]
   }
 }

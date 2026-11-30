@@ -1,7 +1,6 @@
 /**
- * Rost as a registry: one JSON item per built component, in shadcn's
- * registry-item format, so `npx shadcn add https://rost.build/r/button.json`
- * works, and so does Rost's own `npx rost add button` (bin/rost.mjs).
+ * Rost as a registry: one JSON item per built component, which Rost's own
+ * installer reads: `npx github:Runceanu/rost add button` (bin/rost.mjs).
  *
  * Every file is a plain file with a target, so it lands where `bin/add.mjs`
  * puts it: `src/rost/<id>/` and `contracts/rost/<id>.contract.yaml`. Nothing
@@ -17,7 +16,6 @@ import { join } from 'node:path'
 import YAML from 'yaml'
 
 export const SITE = 'https://rost.build'
-const SCHEMA = 'https://ui.shadcn.com/schema/registry-item.json'
 
 const filesIn = (dir) => readdirSync(dir, { recursive: true })
   .filter((f) => statSync(join(dir, f)).isFile() && !f.endsWith('.fixtures.tsx'))
@@ -51,7 +49,6 @@ const file = (path, target, content) => ({ path, type: 'registry:file', target: 
 /** The item every component needs: the tokens, the font, the conformance check. */
 export function baseItem(repo) {
   return {
-    $schema: SCHEMA,
     name: 'rost',
     type: 'registry:lib',
     title: 'Rost',
@@ -74,7 +71,6 @@ export function componentItem(repo, id, base = `${SITE}/r`) {
   const c = contract ? YAML.parse(contract) : {}
   const summary = String(c.summary ?? '').trim().replace(/\s+/g, ' ')
   return {
-    $schema: SCHEMA,
     name: id,
     type: 'registry:ui',
     title: c.name ?? id,
@@ -92,7 +88,6 @@ export function componentItem(repo, id, base = `${SITE}/r`) {
 export function registryIndex(repo, base = `${SITE}/r`) {
   const strip = ({ $schema, files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })
   return {
-    $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'rost',
     homepage: SITE,
     items: [strip(baseItem(repo)), ...builtIds(repo).map((id) => strip(componentItem(repo, id, base)))],

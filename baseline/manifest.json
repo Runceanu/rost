@@ -2861,5 +2861,88 @@
       "width": 480,
       "height": 316
     }
+  ],
+  "search-field": [
+    {
+      "nodeId": "773:3",
+      "name": "state=Default, filled=False",
+      "file": "773-3.png",
+      "width": 240,
+      "height": 40
+    },
+    {
+      "nodeId": "773:9",
+      "name": "state=Default, filled=True",
+      "file": "773-9.png",
+      "width": 240,
+      "height": 40
+    },
+    {
+      "nodeId": "773:18",
+      "name": "state=Hover, filled=False",
+      "file": "773-18.png",
+      "width": 240,
+      "height": 40
+    },
+    {
+      "nodeId": "773:24",
+      "name": "state=Focus, filled=False",
+      "file": "773-24.png",
+      "width": 248,
+      "height": 48
+    },
+    {
+      "nodeId": "773:31",
+      "name": "state=Disabled, filled=False",
+      "file": "773-31.png",
+      "width": 240,
+      "height": 40
+    }
+  ],
+  "number-field": [
+    {
+      "nodeId": "773:40",
+      "name": "state=Default",
+      "file": "773-40.png",
+      "width": 160,
+      "height": 48
+    },
+    {
+      "nodeId": "773:50",
+      "name": "state=Hover",
+      "file": "773-50.png",
+      "width": 160,
+      "height": 48
+    },
+    {
+      "nodeId": "773:60",
+      "name": "state=Focus",
+      "file": "773-60.png",
+      "width": 168,
+      "height": 56
+    },
+    {
+      "nodeId": "773:71",
+      "name": "state=Disabled",
+      "file": "773-71.png",
+      "width": 160,
+      "height": 48
+    }
+  ],
+  "rating": [
+    {
+      "nodeId": "773:84",
+      "name": "state=Default",
+      "file": "773-84.png",
+      "width": 120,
+      "height": 24
+    },
+    {
+      "nodeId": "773:105",
+      "name": "state=Focus",
+      "file": "773-105.png",
+      "width": 128,
+      "height": 32
+    }
   ]
 }

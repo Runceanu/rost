@@ -14,10 +14,10 @@
 
 ## Install
 
-It lands in `src/rost/bar-chart/`, with what it needs and its contract. In an app that uses shadcn:
+It lands in `src/rost/bar-chart/`, with what it needs and its contract:
 
 ```sh
-npx shadcn add https://rost.build/r/bar-chart.json
+npx github:Runceanu/rost add bar-chart
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).

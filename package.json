@@ -9,7 +9,6 @@
     "react",
     "components",
     "design-tokens",
-    "shadcn",
     "registry"
   ],
   "engines": {

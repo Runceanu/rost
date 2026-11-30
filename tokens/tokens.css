@@ -1359,6 +1359,40 @@
   --command-search-line: #747573;
   --command-search-line-focus: #ededed;
 
+  /* ── Component: search-field ─────────────────────────────────────────────── */
+  --search-field-background: #060805;
+  --search-field-disabled-background: #171717;
+  --search-field-disabled-edge: #3a3a3a;
+  --search-field-disabled-icon: #b6ffda;
+  --search-field-disabled-value: #555555;
+  --search-field-edge: #747573;
+  --search-field-focus-ring: #00d669;
+  --search-field-hover-background: #171717;
+  --search-field-hover-edge: #999999;
+  --search-field-hover-icon: #00b450;
+  --search-field-icon: #00d669;
+  --search-field-placeholder: #999999;
+  --search-field-value: #c2c7c3;
+
+  /* ── Component: number-field ─────────────────────────────────────────────── */
+  --number-field-background: #060805;
+  --number-field-disabled-background: #171717;
+  --number-field-disabled-edge: #3a3a3a;
+  --number-field-disabled-step: #b6ffda;
+  --number-field-disabled-value: #555555;
+  --number-field-edge: #747573;
+  --number-field-focus-ring: #00d669;
+  --number-field-hover-background: #171717;
+  --number-field-hover-edge: #999999;
+  --number-field-step: #00d669;
+  --number-field-step-hover-background: #006f27;
+  --number-field-value: #c2c7c3;
+
+  /* ── Component: rating ───────────────────────────────────────────────────── */
+  --rating-focus-ring: #00d669;
+  --rating-off: #747573;
+  --rating-on: #fda50d;
+
   /* ── Generic colours (no family in Figma) ────────────────────────────────── */
   --background: #3a3a3a;
   --focus-ring: #999999;
@@ -1515,7 +1549,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 880 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 903 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -2044,6 +2078,16 @@
   --non-interactive-foreground-warning-base: #7a4805;
   --non-interactive-foreground-warning-dark: #492604;
   --non-interactive-foreground-warning-light: #fef8e1;
+  --number-field-background: #fcfcfc;
+  --number-field-disabled-background: #ededed;
+  --number-field-disabled-edge: #d3d9d5;
+  --number-field-disabled-value: #c2c7c3;
+  --number-field-focus-ring: #006f27;
+  --number-field-hover-background: #ededed;
+  --number-field-hover-edge: #747573;
+  --number-field-step: #006f27;
+  --number-field-step-hover-background: #7bffc0;
+  --number-field-value: #454545;
   --outline: #fcfcfc;
   --pagination-label: #171717;
   --popover-background: #ededed;
@@ -2136,6 +2180,19 @@
   --radio-off-pressed-edge: #747573;
   --radio-on-edge: #0e7118;
   --radio-on-focus-focus-ring: #006f27;
+  --rating-focus-ring: #006f27;
+  --rating-on: #7a4805;
+  --search-field-background: #fcfcfc;
+  --search-field-disabled-background: #ededed;
+  --search-field-disabled-edge: #d3d9d5;
+  --search-field-disabled-value: #c2c7c3;
+  --search-field-focus-ring: #006f27;
+  --search-field-hover-background: #ededed;
+  --search-field-hover-edge: #747573;
+  --search-field-hover-icon: #004c19;
+  --search-field-icon: #006f27;
+  --search-field-placeholder: #747573;
+  --search-field-value: #454545;
   --select-default-background: #fcfcfc;
   --select-default-chevron: #006f27;
   --select-default-label: #747573;
@@ -2928,6 +2985,16 @@
   --non-interactive-foreground-warning-base: #fda50d;
   --non-interactive-foreground-warning-dark: #fef8e1;
   --non-interactive-foreground-warning-light: #492604;
+  --number-field-background: #060805;
+  --number-field-disabled-background: #171717;
+  --number-field-disabled-edge: #3a3a3a;
+  --number-field-disabled-value: #555555;
+  --number-field-focus-ring: #00d669;
+  --number-field-hover-background: #171717;
+  --number-field-hover-edge: #999999;
+  --number-field-step: #00d669;
+  --number-field-step-hover-background: #006f27;
+  --number-field-value: #c2c7c3;
   --outline: #ededed;
   --pagination-label: #d3d9d5;
   --popover-background: #171717;
@@ -3020,6 +3087,19 @@
   --radio-off-pressed-edge: #999999;
   --radio-on-edge: #00d669;
   --radio-on-focus-focus-ring: #b6ffda;
+  --rating-focus-ring: #00d669;
+  --rating-on: #fda50d;
+  --search-field-background: #060805;
+  --search-field-disabled-background: #171717;
+  --search-field-disabled-edge: #3a3a3a;
+  --search-field-disabled-value: #555555;
+  --search-field-focus-ring: #00d669;
+  --search-field-hover-background: #171717;
+  --search-field-hover-edge: #999999;
+  --search-field-hover-icon: #00b450;
+  --search-field-icon: #00d669;
+  --search-field-placeholder: #999999;
+  --search-field-value: #c2c7c3;
   --select-default-background: #060805;
   --select-default-chevron: #00d669;
   --select-default-label: #999999;

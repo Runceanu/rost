@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=../schema/component-contract.schema.json
+schemaVersion: 2
+id: number-field
+name: NumberField
+kind: component
+status: review
+summary: "A number you nudge: minus, the value, plus, in a 48px box with Input's colours. For counts and quantities, not for prices."
+category: inputs
+related: [ input, slider ]
+source:
+  tool: figma
+  fileKey: 1Zy0wiWKXQAvsfDBX3KR0d
+  nodeId: "773:81"
+  url: https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=773-81
+  extractedAt: "2026-11-30"
+  extractedBy: hand
+  frozenAt: "2026-11-30"
+props:
+  label: { type: string, required: true, notes: "What the number counts, for screen readers: Seats. Put a visible label next to it as well, in a Fieldset or a form row." }
+  value: { type: number, notes: "The number. Controlled: pair it with `onValueChange`. Without it the field keeps its own, starting at `defaultValue`." }
+  min: { type: number, notes: "The smallest it goes. Minus switches off there." }
+  max: { type: number, notes: "The largest it goes. Plus switches off there." }
+  step: { type: number, default: 1, notes: "How much one press or one arrow key moves it." }
+states: [ Default, Hover, Focus, Disabled, DecrementHover, IncrementHover, DecrementOff, IncrementOff ]
+stateSelectors:
+  Focus: ":has(.rost-number-field__input:focus-visible)"
+  Disabled: ":has(.rost-number-field__input:disabled)"
+  DecrementHover: ":has(.rost-number-field__decrement:hover:enabled)"
+  IncrementHover: ":has(.rost-number-field__increment:hover:enabled)"
+  DecrementOff: ":has(.rost-number-field__decrement:disabled)"
+  IncrementOff: ":has(.rost-number-field__increment:disabled)"
+elements:
+  root:
+    notes: "The box: 48px tall, 4px in all round, so the two 40px buttons sit inside its 12px corners. The edge is drawn inside."
+    styles:
+      display: { value: inline-flex, assert: false }
+      align-items: { value: center }
+      position: { value: relative, assert: false }
+      gap: { token: spacing/gap/2xsmall, value: 4px }
+      height: { token: spacing/size/medium-large, value: 48px }
+      width: { value: 160px, notes: "Room for five digits. It doesn't need to grow with the form." }
+      padding: { token: spacing/gap/2xsmall, value: 4px }
+      border-radius: { token: spacing/radius/medium, value: 12px }
+      outline-style: { value: solid, assert: false }
+      outline-width: { token: spacing/outline/small, value: 1px }
+      outline-offset: { value: "calc(-1 * var(--spacing-outline-small))", untokenised: "Composed from a token: the edge sits inside the box." }
+  decrement:
+    notes: "Minus, a 40px button with 8px corners. Out of the Tab order: the arrow keys do the same from the field."
+    styles:
+      display: { value: flex, assert: false }
+      align-items: { value: center }
+      justify-content: { value: center }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/size/medium, value: 40px }
+      height: { token: spacing/size/medium, value: 40px }
+      padding: { value: "0", assert: false }
+      border: { value: none, assert: false }
+      border-radius: { token: spacing/radius/small, value: 8px }
+      background: { value: transparent, assert: false }
+      cursor: { value: pointer, assert: false }
+  decrement-glyph:
+    notes: "Rost's minus icon, 20px."
+    styles:
+      display: { value: block, assert: false }
+      width: { token: spacing/size/xsmall, value: 20px }
+      height: { token: spacing/size/xsmall, value: 20px }
+      mask: { value: url(./icon-minus.svg) center / contain no-repeat, untokenised: The icon file itself. }
+  input:
+    notes: "The real `<input>`, the number in the middle, paragraph type at medium weight, with figures that keep their width as the number changes."
+    styles:
+      flex: { value: 1 1 0, assert: false }
+      min-width: { value: "0", assert: false }
+      height: { value: 100%, assert: false }
+      padding: { value: "0", assert: false }
+      border: { value: none, assert: false }
+      background: { value: transparent, assert: false }
+      outline: { value: none, assert: false }
+      text-align: { value: center, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/paragraph/font-weight/medium, value: "500" }
+      font-size: { token: typography/paragraph/font-size, value: 14px }
+      line-height: { token: typography/paragraph/line-height, value: 20px }
+      letter-spacing: { token: typography/paragraph/letter-spacing, value: 0px }
+      font-variant-numeric: { value: tabular-nums, assert: false }
+  increment:
+    notes: "Plus, the same button as minus."
+    styles:
+      display: { value: flex, assert: false }
+      align-items: { value: center }
+      justify-content: { value: center }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/size/medium, value: 40px }
+      height: { token: spacing/size/medium, value: 40px }
+      padding: { value: "0", assert: false }
+      border: { value: none, assert: false }
+      border-radius: { token: spacing/radius/small, value: 8px }
+      background: { value: transparent, assert: false }
+      cursor: { value: pointer, assert: false }
+  increment-glyph:
+    notes: "Rost's plus icon, 20px."
+    styles:
+      display: { value: block, assert: false }
+      width: { token: spacing/size/xsmall, value: 20px }
+      height: { token: spacing/size/xsmall, value: 20px }
+      mask: { value: url(./icon-plus.svg) center / contain no-repeat, untokenised: The icon file itself. }
+  focus-ring:
+    notes: "Input's ring, 4px outside the box."
+    styles:
+      display: { value: none, assert: false }
+      position: { value: absolute, assert: false }
+      inset: { value: "calc(-1 * var(--spacing-gap-2xsmall))", untokenised: "Composed from a token: the ring sits spacing/gap/2xsmall outside the box." }
+      border-style: { value: solid, assert: false }
+      border-width: { token: spacing/outline/medium, value: 2px }
+      border-radius: { token: spacing/radius/large, value: 16px }
+      pointer-events: { value: none, assert: false }
+variants:
+  - when: { state: Default }
+    figmaNode: "773:40"
+    elements:
+      root:
+        background: { token: number-field/background, value: "#060805" }
+        outline-color: { token: number-field/edge, value: "#747573" }
+      decrement-glyph:
+        background: { token: number-field/step, value: "#00d669" }
+      input:
+        color: { token: number-field/value, value: "#c2c7c3" }
+      increment-glyph:
+        background: { token: number-field/step, value: "#00d669" }
+  - when: { state: Hover }
+    figmaNode: "773:50"
+    elements:
+      root:
+        background: { token: number-field/hover/background, value: "#171717" }
+        outline-color: { token: number-field/hover/edge, value: "#999999" }
+      decrement-glyph:
+        background: { token: number-field/step, value: "#00d669" }
+      input:
+        color: { token: number-field/value, value: "#c2c7c3" }
+      increment-glyph:
+        background: { token: number-field/step, value: "#00d669" }
+  - when: { state: Focus }
+    figmaNode: "773:60"
+    elements:
+      root:
+        background: { token: number-field/background, value: "#060805" }
+        outline-color: { token: number-field/edge, value: "#747573" }
+      decrement-glyph:
+        background: { token: number-field/step, value: "#00d669" }
+      input:
+        color: { token: number-field/value, value: "#c2c7c3" }
+      increment-glyph:
+        background: { token: number-field/step, value: "#00d669" }
+      focus-ring:
+        display: { value: block, assert: false }
+        border-color: { token: number-field/focus-ring, value: "#00d669" }
+  - when: { state: Disabled }
+    figmaNode: "773:71"
+    elements:
+      root:
+        background: { token: number-field/disabled/background, value: "#171717" }
+        outline-color: { token: number-field/disabled/edge, value: "#3a3a3a" }
+      decrement:
+        cursor: { value: default, assert: false }
+      decrement-glyph:
+        background: { token: number-field/disabled/step, value: "#b6ffda" }
+        opacity: { token: opacity/soft, value: "0.16", notes: "As Input's icon does when it's disabled." }
+      input:
+        color: { token: number-field/disabled/value, value: "#555555" }
+      increment:
+        cursor: { value: default, assert: false }
+      increment-glyph:
+        background: { token: number-field/disabled/step, value: "#b6ffda" }
+        opacity: { token: opacity/soft, value: "0.16" }
+  - when: { state: DecrementHover }
+    elements:
+      decrement:
+        background: { token: number-field/step-hover/background, value: "#006f27" }
+  - when: { state: IncrementHover }
+    elements:
+      increment:
+        background: { token: number-field/step-hover/background, value: "#006f27" }
+  - when: { state: DecrementOff }
+    elements:
+      decrement:
+        cursor: { value: default, assert: false }
+      decrement-glyph:
+        background: { token: number-field/disabled/step, value: "#b6ffda" }
+        opacity: { token: opacity/soft, value: "0.16", notes: "At `min`, minus looks like a disabled field's." }
+  - when: { state: IncrementOff }
+    elements:
+      increment:
+        cursor: { value: default, assert: false }
+      increment-glyph:
+        background: { token: number-field/disabled/step, value: "#b6ffda" }
+        opacity: { token: opacity/soft, value: "0.16" }
+guidance:
+  status: proposed
+  use:
+    - title: Small counts
+      text: "Seats on a plan, copies to print, nights in a stay: whole numbers people change by one or two."
+      show: "state=Default"
+  avoid:
+    - title: Money and long numbers
+      text: "A price, an IBAN, a phone number: nobody nudges those by one. That's an **Input**."
+    - title: A rough amount
+      text: "When near enough is fine and the range is wide, a **Slider** is quicker."
+  behaviour: "Minus and plus move it by `step`, and switch off at `min` and `max`. You can type into it too: when you leave the field, what you typed is read as a number and kept inside `min` and `max`, and anything that isn't a number puts the last good value back."
+  accessibility:
+    element: "The input is `role=\"spinbutton\"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, the ARIA pattern for a number you step through. Minus and plus are `<button>`s with `tabindex=\"-1\"`, since the keys below do what they do."
+    name: "`label`, as `aria-label` on the input. The buttons say Decrease and Increase."
+    keyboard: "Up and Down step by one `step`, Page Up and Page Down by ten, Home and End go to `min` and `max` when there are any."
+    focus: "`focus-ring` around the box, on `:focus-visible`."
+    colour: "Input's: the edge is 4.3:1 on the dark page, the number 11:1."
+  content: "Whole numbers. Put the unit in the label (Nights), not in the field."

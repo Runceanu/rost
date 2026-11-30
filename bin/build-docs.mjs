@@ -43,8 +43,8 @@ function page(e) {
   // Built components are in the registry on rost.build.
   if (existsSync(new URL(`../src/components/${e.id}/`, import.meta.url))) lines.push(
     '## Install', '',
-    `It lands in \`src/rost/${e.id}/\`, with what it needs and its contract. In an app that uses shadcn:`, '',
-    '```sh', `npx shadcn add https://rost.build/r/${e.id}.json`, '```', '',
+    `It lands in \`src/rost/${e.id}/\`, with what it needs and its contract:`, '',
+    '```sh', `npx github:Runceanu/rost add ${e.id}`, '```', '',
     `Then import \`src/rost/fonts.css\` and \`src/rost/tokens.css\` once, at the root of the app. More on this in [Install](../INSTALL.md).`, '',
   )
 
