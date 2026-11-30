@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro'
+import { blocks } from '../../lib/blocks'
+import { Text } from '../../../../src/components/text/Text'
+import { Thumbs } from '../../../../src/components/thumbs/Thumbs'
+import { ListItem } from '../../../../src/components/list-item/ListItem'
+---
+<Base title="Blocks · Rost" description="Whole screens made only of Rost's components: a sidebar frame, a sign-in page and a dashboard." sidebar sideLabel="Blocks">
+  <div slot="side" class="side-group">
+    <Text variant="eyebrow" className="side-title">Blocks</Text>
+    {blocks.map((x) => <ListItem href={`/blocks/${x.id}/`}>{x.name}</ListItem>)}
+  </div>
+  <Text variant="eyebrow" className="kicker">Blocks</Text>
+  <Text variant="display" as="h1" tone="primary">Whole screens</Text>
+  <Text variant="lede" tone="primary" className="lede">A block is a screen put together from Rost's components, ready to copy into an app and fill with its own data.</Text>
+  <Text tone="secondary" className="muted">They have no look of their own. Every colour, size and state comes from the components inside, so a block changes when they do. Their CSS is layout, in tokens.</Text>
+  <ul class="cards" role="list">
+    {blocks.map((b, i) => (
+      <li>
+        <Thumbs className="card-thumb" href={`/blocks/${b.id}/`} number={String(i + 1).padStart(2, '0')} name={b.name} industry="block" kind="In code" showPeriod={false}>
+          <span class="glimpse" aria-hidden="true">
+            <iframe src={`/blocks/${b.id}/view/`} tabindex="-1" title="" loading="lazy"></iframe>
+          </span>
+        </Thumbs>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .cards { list-style: none; margin: var(--spacing-gap-xlarge) 0 0; padding: 0; display: grid; gap: var(--spacing-gap-medium); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .cards :global(.card-thumb) { width: 100%; aspect-ratio: 384 / 334; }
+  /* A 1280 by 800 screen, shrunk to fit the card, and not something to use. */
+  .glimpse { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; pointer-events: none; container-type: inline-size; }
+  .glimpse iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1280px)); }
+</style>

@@ -1,0 +1,8 @@
+/* Layout only. Every colour and shape comes from the components inside. */
+.rost-block-dashboard { display: grid; gap: var(--spacing-gap-large); max-width: 1120px; }
+.rost-block-dashboard__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small-medium); }
+.rost-block-dashboard__tools { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-small); }
+.rost-block-dashboard__stats { display: grid; gap: var(--spacing-gap-medium); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.rost-block-dashboard__body { display: grid; gap: var(--spacing-gap-medium); grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+.rost-block-dashboard__chart { display: grid; gap: var(--spacing-gap-medium); }
+@media (max-width: 1023px) { .rost-block-dashboard__body { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,36 @@
+/* Layout only. Every colour and shape comes from the components inside. */
+.rost-block-sidebar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100%;
+  background: var(--non-interactive-background-primary);
+}
+.rost-block-sidebar__nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  max-height: 100%;
+  width: 224px;
+  padding: var(--spacing-gap-small-medium);
+}
+.rost-block-sidebar__nav > * { height: 100%; }
+.rost-block-sidebar__page { min-width: 0; padding: var(--spacing-gap-xlarge); }
+.rost-block-sidebar__bar { display: none; }
+.rost-block-sidebar__sheet-links { display: grid; gap: var(--spacing-gap-3xsmall); }
+.rost-block-sidebar__sheet-action { margin-top: var(--spacing-gap-large); }
+
+/* A phone: a top bar instead, and the links in a Sheet. */
+@media (max-width: 719px) {
+  .rost-block-sidebar { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rost-block-sidebar__nav { display: none; }
+  .rost-block-sidebar__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-gap-small-medium) var(--spacing-gap-medium);
+  }
+  .rost-block-sidebar__mark { display: flex; width: var(--spacing-size-medium); height: var(--spacing-size-medium); }
+  .rost-block-sidebar__mark > * { width: 100%; height: 100%; }
+  .rost-block-sidebar__page { padding: var(--spacing-gap-medium); }
+}

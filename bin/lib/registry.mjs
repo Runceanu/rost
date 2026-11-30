@@ -84,12 +84,39 @@ export function componentItem(repo, id, base = `${SITE}/r`) {
   }
 }
 
+/** The blocks: screens made only of Rost's components, from src/blocks/blocks.json. */
+export function blocks(repo) {
+  return JSON.parse(readFileSync(join(repo, 'src/blocks/blocks.json'), 'utf8'))
+}
+
+/**
+ * One block as a registry item. It lands in src/rost/<id>/ next to the
+ * components, so its imports lose the `components/` step on the way:
+ * `../../components/button/Button` becomes `../button/Button`.
+ */
+export function blockItem(repo, id, base = `${SITE}/r`) {
+  const b = blocks(repo).find((x) => x.id === id)
+  const dir = join(repo, 'src/blocks', id)
+  const names = filesIn(dir).filter((f) => !f.endsWith('.example.tsx'))
+  const read = (f) => readFileSync(join(dir, f), 'utf8').replaceAll("from '../../components/", "from '../")
+  const needs = new Set(names.filter((f) => f.endsWith('.tsx')).flatMap((f) => [...read(f).matchAll(/from '\.\.\/([\w-]+)\//g)].map((m) => m[1])))
+  return {
+    name: id,
+    type: 'registry:block',
+    title: b.name,
+    description: b.summary,
+    docs: `${SITE}/blocks/${id}/`,
+    registryDependencies: [`${base}/rost.json`, ...[...needs].sort().map((n) => `${base}/${n}.json`)],
+    files: names.map((f) => file(`rost/${id}/${f}`, `src/rost/${id}/${f}`, read(f))),
+  }
+}
+
 /** The index at /r/registry.json: every item, without its files. */
 export function registryIndex(repo, base = `${SITE}/r`) {
   const strip = ({ $schema, files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })
   return {
     name: 'rost',
     homepage: SITE,
-    items: [strip(baseItem(repo)), ...builtIds(repo).map((id) => strip(componentItem(repo, id, base)))],
+    items: [strip(baseItem(repo)), ...builtIds(repo).map((id) => strip(componentItem(repo, id, base))), ...blocks(repo).map((b) => strip(blockItem(repo, b.id, base)))],
   }
 }

@@ -25,6 +25,9 @@
     "src/assets.d.ts",
     "src/components/",
     "!src/components/**/*.fixtures.tsx",
+    "src/blocks/",
+    "!src/blocks/**/*.example.tsx",
+    "!src/blocks/example-data.tsx",
     "README.md",
     "LICENSE"
   ],

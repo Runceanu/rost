@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Snippet from '../../../components/Snippet.astro'
+import { blocks, blockById, blockUsage, blockSource } from '../../../lib/blocks'
+import { Text } from '../../../../../src/components/text/Text'
+import { Code } from '../../../../../src/components/code/Code'
+import { Link } from '../../../../../src/components/link/Link'
+import { Toggle } from '../../../../../src/components/toggle/Toggle'
+import { ToggleGroup } from '../../../../../src/components/toggle-group/ToggleGroup'
+import { Disclosure } from '../../../../../src/components/disclosure/Disclosure'
+import { ListItem } from '../../../../../src/components/list-item/ListItem'
+import { Tag } from '../../../../../src/components/tags/Tag'
+import { createElement as h } from 'react'
+import { GITHUB, byId, title } from '../../../lib/kit'
+export function getStaticPaths() { return blocks.map((b) => ({ params: { id: b.id } })) }
+const { id } = Astro.params as { id: string }
+const b = blockById(id)
+const source = blockSource(id)
+// The components it's made of, from its imports, each a link to its page.
+const uses = [...new Set([...source.code.matchAll(/from '\.\.\/\.\.\/components\/([\w-]+)\//g)].map((m) => m[1]))]
+const blocksUsed = [...new Set([...source.code.matchAll(/from '\.\.\/([\w-]+)\//g)].map((m) => m[1]))].filter((x) => x !== 'components')
+---
+<Base title={`${b.name} block · Rost`} description={b.summary} sidebar sideLabel="Blocks">
+  <div slot="side" class="side-group">
+    <Text variant="eyebrow" className="side-title">Blocks</Text>
+    {blocks.map((x) => <ListItem href={`/blocks/${x.id}/`} selected={x.id === id} aria-current={x.id === id ? 'page' : undefined}>{x.name}</ListItem>)}
+  </div>
+  <Text variant="eyebrow" className="kicker">Block</Text>
+  <Text variant="display" as="h1" tone="primary">{b.name}</Text>
+  <Text variant="lede" tone="primary" className="lede">{b.summary}</Text>
+  <div class="meta">
+    <Tag href={`${GITHUB}/tree/master/src/blocks/${id}`} target="_blank" rel="noreferrer">Source on GitHub</Tag>
+    <Tag href={`/blocks/${id}/view/`} target="_blank">Open on its own</Tag>
+  </div>
+
+  <div class="frame-bar">
+    <ToggleGroup label="Width">
+      <Toggle role="radio" selected aria-checked="true" data-width="100%">Desktop</Toggle>
+      <Toggle role="radio" aria-checked="false" data-width="390px">Phone</Toggle>
+    </ToggleGroup>
+  </div>
+  <div class="frame-wrap">
+    <iframe class="frame" src={`/blocks/${id}/view/`} title={`${b.name} block, working`} loading="lazy"></iframe>
+  </div>
+
+  <Text variant="sub-headline" as="h2" tone="primary">Made of</Text>
+  <Text tone="secondary" className="muted">
+    {[...blocksUsed.map((x) => ({ href: `/blocks/${x}/`, label: blockById(x)?.name ?? x })), ...uses.map((u) => ({ href: `/components/${byId(u)?.c.partOf ?? u}/`, label: title(byId(u)) }))]
+      .map((l, i, all) => <><Link href={l.href}>{l.label}</Link>{i < all.length - 1 ? ', ' : '.'}</>)}
+    {' '}Nothing else: the block's own CSS is layout, and every value in it is a token.
+  </Text>
+
+  <Text variant="sub-headline" as="h2" tone="primary">Use it</Text>
+  <Snippet code={blockUsage(id)} lang="tsx" />
+  <Disclosure className="source" summary={h(Code, null, source.file)}>
+    <Snippet code={source.code} lang="tsx" />
+  </Disclosure>
+
+  <Text variant="sub-headline" as="h2" tone="primary">Install</Text>
+  <Snippet code={`npx github:Runceanu/rost add ${id}`} lang="sh" />
+  <Text tone="secondary" className="muted">It lands in <Code>src/rost/{id}/</Code>, with every component it's made of. It's yours from there: change it as much as the app needs. <Link href="/docs/install/">Install</Link> has the rest.</Text>
+</Base>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-small); margin: var(--spacing-gap-medium) 0 var(--spacing-gap-xlarge); }
+  .frame-bar { display: flex; justify-content: flex-end; margin-bottom: var(--spacing-gap-small-medium); }
+  .frame-wrap { display: flex; justify-content: center; border: 1px solid var(--line); border-radius: var(--spacing-radius-large); overflow: hidden; background: var(--non-interactive-background-primary); }
+  .frame { display: block; width: 100%; height: 760px; border: 0; transition: width 200ms ease; }
+  @media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
+  @media (max-width: 719px) { .frame-bar { display: none; } .frame { height: 680px; } }
+  :global(.main h2.rost-text) { margin: var(--spacing-gap-2xlarge) 0 var(--spacing-gap-small-medium); }
+</style>
+
+<script>
+  // Desktop or phone: the frame's width, so the block's own layout answers.
+  const frame = document.querySelector<HTMLIFrameElement>('.frame')!
+  const toggles = [...document.querySelectorAll<HTMLButtonElement>('.frame-bar [data-width]')]
+  const pick = (t: HTMLButtonElement) => {
+    for (const x of toggles) { const on = x === t; x.classList.toggle('rost-toggle--selected', on); x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1 }
+    frame.style.width = t.dataset.width!
+  }
+  toggles.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t))
+    t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (d) { e.preventDefault(); const n = toggles[(i + d + toggles.length) % toggles.length]; pick(n); n.focus() } })
+  })
+  // The frame follows the site's theme switch.
+  new MutationObserver(() => { try { frame.contentDocument!.documentElement.dataset.theme = document.documentElement.dataset.theme ?? '' } catch {} })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  frame.addEventListener('load', () => { const t = document.documentElement.dataset.theme; if (t) frame.contentDocument!.documentElement.dataset.theme = t })
+</script>

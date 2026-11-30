@@ -13,6 +13,8 @@ Add as many as you like in one go. A component brings what it needs: Input bring
 
 Run `add` with no names to bring every component the app already has up to the current version.
 
+Blocks install the same way. A block is a whole screen made only of Rost's components: `sidebar`, `login` and `dashboard` so far ([Blocks](https://rost.build/blocks/)). `npx github:Runceanu/rost add dashboard` brings the Dashboard, the Sidebar block it sits in, and every component either uses. It lands in `src/rost/dashboard/`, next to them, and it's yours to change from there.
+
 Rost isn't on npm yet. When it is, that's `npx rost add button`.
 
 ## What lands where

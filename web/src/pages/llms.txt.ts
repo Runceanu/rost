@@ -5,6 +5,7 @@ import { kit, title, inCode } from '../lib/kit'
 import { DOCS } from '../lib/docs'
 import { componentDocIds } from '../lib/markdown'
 import { registryIds } from '../lib/registry'
+import { blocks } from '../lib/blocks'
 
 const SITE = 'https://rost.build'
 const line = (s: unknown) => String(s ?? '').trim().replace(/\s+/g, ' ')
@@ -25,6 +26,10 @@ export const GET: APIRoute = () => {
     '## Components',
     '',
     ...entries.map((e: any) => `- [${title(e)}](${SITE}/components/${e.id}.md): ${line(e.c.summary)}${registryIds.includes(e.id) ? ` Install: ${SITE}/r/${e.id}.json` : inCode(e.id) ? '' : ' Not in code yet.'}`),
+    '',
+    '## Blocks',
+    '',
+    ...blocks.map((b) => `- [${b.name}](${SITE}/blocks/${b.id}/): ${b.summary} Install: ${SITE}/r/${b.id}.json`),
     '',
     '## Optional',
     '',

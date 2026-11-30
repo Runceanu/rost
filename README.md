@@ -39,6 +39,7 @@ In any app, from rost.build's registry (more in [Install](docs/INSTALL.md)):
 
 ```bash
 npx github:Runceanu/rost add button     # copy Button, what it needs and its contract into this app
+npx github:Runceanu/rost add dashboard  # a whole screen, a block, with every component it's made of
 npx github:Runceanu/rost list           # what there is
 ```
 

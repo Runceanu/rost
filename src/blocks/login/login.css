@@ -1,0 +1,16 @@
+/* Layout only. Every colour and shape comes from the components inside. */
+.rost-block-login {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--spacing-gap-large) var(--spacing-gap-medium);
+  background: var(--non-interactive-background-primary);
+}
+.rost-block-login__card { width: 100%; max-width: 400px; }
+.rost-block-login__form { display: grid; gap: var(--spacing-gap-medium); }
+.rost-block-login__head { display: grid; gap: var(--spacing-gap-xsmall); margin-bottom: var(--spacing-gap-xsmall); }
+.rost-block-login__mark { display: flex; width: var(--spacing-size-medium); height: var(--spacing-size-medium); margin-bottom: var(--spacing-gap-small); }
+.rost-block-login__mark > * { width: 100%; height: 100%; }
+.rost-block-login__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small) var(--spacing-gap-medium); }
+.rost-block-login__submit { width: 100%; }
+.rost-block-login__footer { text-align: center; }

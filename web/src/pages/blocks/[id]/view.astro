@@ -1,0 +1,29 @@
+---
+// A block on its own, the whole page, for the frame on its block page.
+import '../../../../../tokens/tokens.css'
+import '../../../../../tokens/fonts.css'
+import { BlockView } from '../../../components/BlockView'
+import { blocks, blockById } from '../../../lib/blocks'
+export function getStaticPaths() { return blocks.map((b) => ({ params: { id: b.id } })) }
+const { id } = Astro.params as { id: string }
+const b = blockById(id)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{b.name} block · Rost</title>
+    <script is:inline>
+      try { const t = new URLSearchParams(location.search).get('theme') || sessionStorage.getItem('rost-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+    </script>
+    <style is:global>
+      html, body { height: 100%; margin: 0; }
+      body { background: var(--non-interactive-background-primary); color: var(--non-interactive-foreground-primary); font-family: var(--font-family-base); -webkit-font-smoothing: antialiased; }
+      #block { height: 100%; }
+      #block > astro-island { display: contents; }
+    </style>
+  </head>
+  <body><div id="block"><BlockView client:load id={id} /></div></body>
+</html>
