@@ -1,6 +1,7 @@
 ---
 // A block on its own, the whole page, for the frame on its block page.
 import '../../../../../tokens/tokens.css'
+import '../../../../../tokens/brands.css'
 import '../../../../../tokens/fonts.css'
 import { BlockView } from '../../../components/BlockView'
 import { blocks, blockById } from '../../../lib/blocks'
@@ -16,7 +17,7 @@ const b = blockById(id)
     <meta name="robots" content="noindex" />
     <title>{b.name} block · Rost</title>
     <script is:inline>
-      try { const t = new URLSearchParams(location.search).get('theme') || sessionStorage.getItem('rost-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+      try { const t = new URLSearchParams(location.search).get('theme') || sessionStorage.getItem('rost-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const b = sessionStorage.getItem('rost-brand'); if (b === 'blue' || b === 'violet') document.documentElement.dataset.brand = b } catch {}
     </script>
     <style is:global>
       html, body { height: 100%; margin: 0; }

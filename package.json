@@ -17,6 +17,7 @@
   "files": [
     "bin/rost.mjs",
     "bin/audit.mjs",
+    "bin/brand.mjs",
     "skill/",
     "tokens/",
     "contracts/",
@@ -34,6 +35,7 @@
   ],
   "exports": {
     "./tokens.css": "./tokens/tokens.css",
+    "./brands.css": "./tokens/brands.css",
     "./fonts.css": "./tokens/fonts.css",
     "./tokens.json": "./tokens/tokens.json",
     "./contracts/*": "./contracts/*",
@@ -50,8 +52,8 @@
     "audit": "node bin/audit.mjs",
     "docs": "node bin/validate.mjs && node bin/build-docs.mjs",
     "build:contracts": "node bin/build-contracts.mjs",
-    "validate": "node bin/validate.mjs && node bin/build-tokens.mjs --check",
-    "tokens": "node bin/build-tokens.mjs",
+    "validate": "node bin/validate.mjs && node bin/build-tokens.mjs --check && node bin/brand.mjs --check",
+    "tokens": "node bin/build-tokens.mjs && node bin/brand.mjs",
     "illustrations": "node bin/build-illustrations.mjs",
     "site": "npm run docs && astro build --root web && node bin/check-site.mjs",
     "deploy": "npm run site && wrangler deploy",

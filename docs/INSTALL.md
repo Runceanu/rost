@@ -20,7 +20,7 @@ Rost isn't on npm yet. When it is, that's `npx rost add button`.
 ## What lands where
 
 - `src/rost/<id>/` holds the component, its CSS and its icons.
-- `src/rost/tokens.css` and `src/rost/fonts.css` are the tokens, in dark and light, and General Sans.
+- `src/rost/tokens.css` and `src/rost/fonts.css` are the tokens, in dark and light, and General Sans. `src/rost/brands.css` holds the blue and violet brands, for an app that isn't green ([Brands](TOKENS.md#brands)). `npx github:Runceanu/rost brand <name> <hex>` makes one of your own.
 - `src/rost/conform.ts` is the check that a copy still matches its contract. The apps run it in their tests.
 - `contracts/rost/<id>.contract.yaml` is the contract, the same file as in this repo.
 

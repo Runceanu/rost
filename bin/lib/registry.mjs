@@ -52,11 +52,12 @@ export function baseItem(repo) {
     name: 'rost',
     type: 'registry:lib',
     title: 'Rost',
-    description: "Rost's tokens (dark and light), its font, and conform.ts, the check that keeps a copied component true to its contract. Import src/rost/fonts.css and src/rost/tokens.css once, at the root of the app.",
+    description: "Rost's tokens (dark and light), its font, and conform.ts, the check that keeps a copied component true to its contract. Import src/rost/fonts.css and src/rost/tokens.css once, at the root of the app. src/rost/brands.css is there too, for a brand other than green.",
     docs: `${SITE}/tokens/`,
     files: [
       file('rost/tokens.css', 'src/rost/tokens.css', readFileSync(join(repo, 'tokens/tokens.css'), 'utf8')),
       file('rost/fonts.css', 'src/rost/fonts.css', readFileSync(join(repo, 'tokens/fonts.css'), 'utf8')),
+      file('rost/brands.css', 'src/rost/brands.css', readFileSync(join(repo, 'tokens/brands.css'), 'utf8')),
       file('rost/conform.ts', 'src/rost/conform.ts', readFileSync(join(repo, 'src/conform.ts'), 'utf8')),
       file('rost/assets.d.ts', 'src/rost/assets.d.ts', readFileSync(join(repo, 'src/assets.d.ts'), 'utf8')),
     ],

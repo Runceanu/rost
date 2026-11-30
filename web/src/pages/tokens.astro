@@ -7,6 +7,7 @@ import { Code } from '../../../src/components/code/Code'
 import { Table } from '../../../src/components/table/Table'
 import { TableRow } from '../../../src/components/table-row/TableRow'
 import { TableItem } from '../../../src/components/table-item/TableItem'
+import { BrandPicker } from '../components/BrandPicker'
 
 // The CSS variable is what I show and group by, since it's what code uses.
 // A theme colour has a light value too; the swatch draws the variable itself,
@@ -62,6 +63,11 @@ const isSwatches = (list: readonly { name: string; value: string; light?: string
   <Text variant="display" as="h1" tone="primary">Tokens</Text>
   <Text variant="lede" tone="primary" className="lede">{entries.length} named values. Almost every colour, space and size in Rost comes from one of these. The few that don't are listed in <Link href="/docs/tokens/">Token coverage</Link>.</Text>
   <Text tone="secondary" className="muted">The names are the CSS variables, exactly as code uses them, from <Code>tokens/tokens.css</Code>. Every Figma variable is here, plus a few of Rost's own: the effects, the shadow, the hero height and motion. Colours come in two themes, dark first and light second. The swatches show the theme you're in, so the switch at the top changes them. <Link href="/docs/tokens/">Token coverage</Link> says how the light values were picked.</Text>
+  <section class="brands" aria-labelledby="brands">
+    <Text variant="sub-headline" as="h2" tone="primary" id="brands">Brands</Text>
+    <Text tone="secondary" className="muted">Rost's accent is green. A brand swaps it for another hue and leaves everything else alone, success included, which stays green. Each step of a brand has exactly the luminance of the green step it replaces, so every contrast in Rost is the same in every brand. That's also the limit: a brand can't be darker than the green, so blue comes out as a sky blue, not a navy. Pick one and the whole site follows for this visit. <Link href="/docs/tokens/#brands">How brands work</Link>.</Text>
+    <BrandPicker client:load />
+  </section>
   <nav class="jump" aria-label="Token groups">{groups.map(([f, list]) => <Text variant="paragraph" as="span"><Link tone="quiet" href={`#${f.toLowerCase().replace(/\W+/g, '-')}`}>{f}</Link> <Text variant="label" as="span" tone="tertiary">{list.length}</Text></Text>)}</nav>
   {groups.map(([f, list]) => (
     <>
@@ -105,6 +111,7 @@ const isSwatches = (list: readonly { name: string; value: string; light?: string
 </Base>
 
 <style>
+  .brands { display: grid; gap: var(--spacing-gap-small-medium); justify-items: start; margin: var(--spacing-gap-large) 0 0; }
   .jump { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-xsmall); margin: var(--spacing-gap-large) 0 0; }
   .jump { column-gap: var(--spacing-gap-medium); }
 

@@ -9,6 +9,7 @@
  *   npx github:Runceanu/rost list               what's in the registry
  *   npx github:Runceanu/rost skill              teach the app's agents Rost (.claude/skills/rost/)
  *   npx github:Runceanu/rost audit [--strict]   find undefined tokens, raw hex and unknown names
+ *   npx github:Runceanu/rost brand <name> <hex> your own brand, from a colour's hue (src/rost/brand-<name>.css)
  *
  *   --cwd <dir>        the app (default: here)
  *   --registry <url>   somewhere other than https://rost.build/r (a folder works too)
@@ -65,8 +66,22 @@ if (command === 'audit') {
   process.exit(r.status ?? 1)
 }
 
+// A brand of the app's own: the hue of the colour given, at the luminance of
+// each of Rost's green steps, so contrast stays what it is.
+if (command === 'brand') {
+  const [name, hex] = names
+  if (!/^[a-z][a-z0-9-]*$/.test(name ?? '') || !/^#?[0-9a-f]{6}$/i.test(hex ?? '')) { console.log('Usage: npx github:Runceanu/rost brand <name> <#rrggbb>, like `brand acme #ff6a00`'); process.exit(1) }
+  const { brandCss, hueOf } = await import('./brand.mjs')
+  const to = join(cwd, `src/rost/brand-${name}.css`)
+  const color = hex.startsWith('#') ? hex : `#${hex}`
+  mkdirSync(dirname(to), { recursive: true })
+  writeFileSync(to, `/* Made by \`npx github:Runceanu/rost brand ${name} ${color}\`. Import it after tokens.css and set data-brand="${name}" on <html>. */\n\n${brandCss(name, hueOf(color), `from ${color}`)}\n`)
+  console.log(`Rost brand: wrote ${relative(cwd, to)}\nImport it after tokens.css, then set data-brand="${name}" on <html>.`)
+  process.exit(0)
+}
+
 if (command !== 'add') {
-  console.log('Usage: npx github:Runceanu/rost add [component ...] [--cwd <app>] [--registry <url>]\n       npx github:Runceanu/rost list\n       npx github:Runceanu/rost skill\n       npx github:Runceanu/rost audit [--strict]')
+  console.log('Usage: npx github:Runceanu/rost add [component ...] [--cwd <app>] [--registry <url>]\n       npx github:Runceanu/rost list\n       npx github:Runceanu/rost skill\n       npx github:Runceanu/rost audit [--strict]\n       npx github:Runceanu/rost brand <name> <#rrggbb>')
   process.exit(command ? 1 : 0)
 }
 

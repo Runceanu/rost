@@ -31,6 +31,9 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const args = process.argv.slice(2)
 const all = args.includes('--all')
 const strict = args.includes('--strict')
+// --brand blue measures with a brand from tokens/brands.css on top.
+const brandAt = args.indexOf('--brand')
+const brand = brandAt < 0 ? null : args.splice(brandAt, 2)[1]
 const ids = args.filter((a) => !a.startsWith('--'))
 const components = ids.length ? ids : readdirSync(join(root, 'src/components')).filter((d) => existsSync(join(root, 'src/components', d, `${d}.fixtures.tsx`)))
 const THEMES = ['dark', 'light']
@@ -81,8 +84,8 @@ for (const id of components) {
   await build({ entryPoints: [join(dir, 'entry.tsx')], bundle: true, outdir: dir, jsx: 'automatic', logLevel: 'error', loader: { '.svg': 'file', '.png': 'file', '.jpg': 'file', '.webp': 'file' }, plugins: [svgUrl] })
 
   for (const theme of THEMES) {
-    writeFileSync(join(dir, `${theme}.html`), `<!doctype html><html data-theme="${theme}"><meta charset="utf-8">
-      <link rel="stylesheet" href="${origin}/repo/tokens/tokens.css">
+    writeFileSync(join(dir, `${theme}.html`), `<!doctype html><html data-theme="${theme}"${brand ? ` data-brand="${brand}"` : ''}><meta charset="utf-8">
+      <link rel="stylesheet" href="${origin}/repo/tokens/tokens.css">${brand ? `<link rel="stylesheet" href="${origin}/repo/tokens/brands.css">` : ''}
       <style>body { margin: 0; background: var(--non-interactive-background-primary); } * { transition: none !important; animation: none !important; }</style>
       <link rel="stylesheet" href="entry.css"><div id="root"></div><script src="entry.js"></script>`)
     const page = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: 1400, height: 900 } })
