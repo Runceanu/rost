@@ -5,13 +5,14 @@
   min-height: 100%;
   background: var(--non-interactive-background-primary);
 }
+.rost-block-sidebar, .rost-block-sidebar * { box-sizing: border-box; }
+/* Navigation is 160px wide by its contract; the column is that and its padding. */
 .rost-block-sidebar__nav {
   position: sticky;
   top: 0;
   align-self: start;
   height: 100dvh;
   max-height: 100%;
-  width: 224px;
   padding: var(--spacing-gap-small-medium);
 }
 .rost-block-sidebar__nav > * { height: 100%; }

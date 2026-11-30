@@ -68,7 +68,7 @@ export function Login({ logo, title = 'Sign in', lede, onSignIn, forgotHref, foo
             error={passwordWrong} supportive={passwordWrong ? 'Your password, please.' : undefined} />
           <div className={`${b}__row`}>
             <Checkbox checked={remember} onCheckedChange={setRemember}>Keep me signed in</Checkbox>
-            {forgotHref && <Link href={forgotHref}>Forgot your password?</Link>}
+            {forgotHref && <Text variant="paragraph" as="span"><Link href={forgotHref}>Forgot your password?</Link></Text>}
           </div>
           <Button type="submit" disabled={busy} className={`${b}__submit`}>{busy ? 'Signing in…' : 'Sign in'}</Button>
           {footer && <Text tone="secondary" className={`${b}__footer`}>{footer}</Text>}

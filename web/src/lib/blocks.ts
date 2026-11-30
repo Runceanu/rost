@@ -2,7 +2,7 @@
 import list from '../../../src/blocks/blocks.json'
 import { readRepo } from './kit'
 
-export interface BlockMeta { id: string; name: string; summary: string }
+export interface BlockMeta { id: string; name: string; summary: string; figma?: string }
 export const blocks = list as BlockMeta[]
 export const blockById = (id: string) => blocks.find((b) => b.id === id)!
 const examples = import.meta.glob('../../../src/blocks/*/*.example.tsx', { eager: true }) as Record<string, { usage: string }>

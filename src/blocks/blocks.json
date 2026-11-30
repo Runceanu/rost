@@ -1,5 +1,5 @@
 [
-  { "id": "sidebar", "name": "Sidebar", "summary": "An app's frame: Navigation down the left and the page beside it. On a phone the links move into a Sheet behind a Menu button." },
-  { "id": "login", "name": "Login", "summary": "Signing in: email, password and keep me signed in, on a Card in the middle of the page. It checks the fields are filled and shows the app's answer when it isn't a yes." },
-  { "id": "dashboard", "name": "Dashboard", "summary": "A first page for an app: the Sidebar block, a row of Stats, a BarChart and a Table of what happened lately. Feed it numbers; it decides nothing about them." }
+  {"id": "sidebar", "name": "Sidebar", "summary": "An app's frame: Navigation down the left and the page beside it. On a phone the links move into a Sheet behind a Menu button.", "figma": "777:411"},
+  {"id": "login", "name": "Login", "summary": "Signing in: email, password and keep me signed in, on a Card in the middle of the page. It checks the fields are filled and shows the app's answer when it isn't a yes.", "figma": "777:516"},
+  {"id": "dashboard", "name": "Dashboard", "summary": "A first page for an app: the Sidebar block, a row of Stats, a BarChart and a Table of what happened lately. Feed it numbers; it decides nothing about them.", "figma": "777:268"}
 ]

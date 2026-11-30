@@ -1,4 +1,5 @@
 /* Layout only. Every colour and shape comes from the components inside. */
+.rost-block-login, .rost-block-login * { box-sizing: border-box; }
 .rost-block-login {
   display: grid;
   place-items: center;

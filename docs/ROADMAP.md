@@ -89,7 +89,7 @@ What's still missing, roughly in the order the apps will want it:
 | **Date ranges** | From and to, for a report | A range mode in Calendar |
 | **ContextMenu, a page-top Banner** | Smaller gaps | Nothing |
 
-~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~SearchField, NumberField and Rating~~: done on 2026-11-30 too. ~~Blocks~~ (Sidebar, Login, Dashboard): done on 2026-11-30, in code and on the site. Drawing them in Figma from the component instances is next for them. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
+~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~SearchField, NumberField and Rating~~: done on 2026-11-30 too. ~~Blocks~~ (Sidebar, Login, Dashboard): done on 2026-11-30, in code and on the site. They're in Figma too, drawn from the component instances, desktop and phone. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
 
 ## Later
 

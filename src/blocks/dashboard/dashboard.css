@@ -1,4 +1,5 @@
 /* Layout only. Every colour and shape comes from the components inside. */
+.rost-block-dashboard, .rost-block-dashboard * { box-sizing: border-box; }
 .rost-block-dashboard { display: grid; gap: var(--spacing-gap-large); max-width: 1120px; }
 .rost-block-dashboard__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small-medium); }
 .rost-block-dashboard__tools { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-small); }

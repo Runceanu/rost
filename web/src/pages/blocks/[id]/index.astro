@@ -31,6 +31,7 @@ const blocksUsed = [...new Set([...source.code.matchAll(/from '\.\.\/([\w-]+)\//
   <div class="meta">
     <Tag href={`${GITHUB}/tree/master/src/blocks/${id}`} target="_blank" rel="noreferrer">Source on GitHub</Tag>
     <Tag href={`/blocks/${id}/view/`} target="_blank">Open on its own</Tag>
+    {b.figma && <Tag href={`https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=${b.figma.replace(':', '-')}`} target="_blank" rel="noreferrer">Figma {b.figma}</Tag>}
   </div>
 
   <div class="frame-bar">
