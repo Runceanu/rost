@@ -33,6 +33,7 @@ export const GET: APIRoute = () => {
     '',
     '## Optional',
     '',
+    `- [Skill](${SITE}/skill.md): how an agent should build with Rost. \`npx github:Runceanu/rost skill\` puts it in an app`,
     `- [Registry index](${SITE}/r/registry.json): every installable item and its files`,
     `- [Tokens](${SITE}/r/rost.json): tokens.css, fonts.css and conform.ts as a registry item`,
     '- [Source](https://github.com/Runceanu/rost): contracts in contracts/, tokens in tokens/, components in src/components/',

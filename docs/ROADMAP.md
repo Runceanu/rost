@@ -93,7 +93,7 @@ Ideas from a workshop board I sat in on, shrunk down to a personal kit with two 
 | The idea | What it means here |
 |---|---|
 | Spec templates for every kind of issue | The template contract and `npm run validate` are there. Add GitHub issue templates for *new component*, *deviation* and *token change* |
-| One place for docs, docs in markdown, a docs skill | Partly done: `docs/components/*.md` is markdown an agent can read. Next, a Claude skill that loads the right page before building a component in either app |
+| One place for docs, docs in markdown, a docs skill | Done on 2026-11-30: `docs/components/*.md` is markdown an agent can read, and `npx github:Runceanu/rost skill` puts Rost's skill in an app ([Rost for agents](AGENTS.md)) |
 | Motion in the contract | Done on 2026-11-16: a contract can hold `keyframes`, transitions and what changes for someone who asks for less motion (`reducedMotion`). Skeleton, Spinner, Progress and ProgressRing use it. Still to do: move Projects' and Testimonials' 16px slide out of the portfolio site's deviations and into their contracts |
 | A better changelog | Started on 2026-10-27: [release notes](CHANGELOG.md), written by hand at every merge and deploy. Next, build the contract part of it from what changed in the contracts ("Badge: outline token went from X to Y"), not from commit messages |
 | Spec-driven work, PR checks | Both apps run the strict audit in CI. Since 2026-10-26 Rost has its own (`.github/workflows/check.yml`): the contracts validate, the docs and the generated CSS match them, the site builds. The visual test isn't in it yet, because Linux draws text differently from the Mac the baselines were made on |

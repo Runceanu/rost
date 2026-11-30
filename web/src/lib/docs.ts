@@ -5,6 +5,7 @@ export const DOCS = {
   contract: { file: 'docs/CONTRACT.md', title: 'How a contract works' },
   roadmap: { file: 'docs/ROADMAP.md', title: "What's next" },
   tokens: { file: 'docs/TOKENS.md', title: 'Token coverage' },
+  agents: { file: 'docs/AGENTS.md', title: 'Rost for agents' },
   accessibility: { file: 'docs/ACCESSIBILITY.md', title: 'Accessibility' },
   pen: { file: 'docs/PEN.md', title: 'Rost in pen.dev' },
   releases: { file: 'docs/CHANGELOG.md', title: 'Release notes' },

@@ -7,6 +7,8 @@
  *   npx github:Runceanu/rost add button input   add these, and what they need
  *   npx github:Runceanu/rost add                update every component the app already has
  *   npx github:Runceanu/rost list               what's in the registry
+ *   npx github:Runceanu/rost skill              teach the app's agents Rost (.claude/skills/rost/)
+ *   npx github:Runceanu/rost audit [--strict]   find undefined tokens, raw hex and unknown names
  *
  *   --cwd <dir>        the app (default: here)
  *   --registry <url>   somewhere other than https://rost.build/r (a folder works too)
@@ -16,6 +18,8 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve, dirname, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { spawnSync } from 'node:child_process'
 
 const args = process.argv.slice(2)
 const opt = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1] }
@@ -41,8 +45,28 @@ if (command === 'list') {
   process.exit(0)
 }
 
+const here = dirname(fileURLToPath(import.meta.url))
+
+// The skill is a plain file an agent reads before it touches the app's UI.
+// Running it again replaces it with the current version.
+if (command === 'skill') {
+  const to = join(cwd, '.claude/skills/rost/SKILL.md')
+  const text = readFileSync(join(here, '../skill/SKILL.md'), 'utf8')
+  const before = existsSync(to) ? readFileSync(to, 'utf8') : null
+  if (before === text) { console.log('Rost skill: already up to date'); process.exit(0) }
+  mkdirSync(dirname(to), { recursive: true })
+  writeFileSync(to, text)
+  console.log(`Rost skill: ${before === null ? 'created' : 'updated'} ${relative(cwd, to)}`)
+  process.exit(0)
+}
+
+if (command === 'audit') {
+  const r = spawnSync(process.execPath, [join(here, 'audit.mjs'), ...names, ...(names.some((n) => !n.startsWith('--')) ? [] : [cwd])], { stdio: 'inherit' })
+  process.exit(r.status ?? 1)
+}
+
 if (command !== 'add') {
-  console.log('Usage: npx github:Runceanu/rost add [component ...] [--cwd <app>] [--registry <url>]\n       npx github:Runceanu/rost list')
+  console.log('Usage: npx github:Runceanu/rost add [component ...] [--cwd <app>] [--registry <url>]\n       npx github:Runceanu/rost list\n       npx github:Runceanu/rost skill\n       npx github:Runceanu/rost audit [--strict]')
   process.exit(command ? 1 : 0)
 }
 

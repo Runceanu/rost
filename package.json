@@ -17,6 +17,7 @@
   "files": [
     "bin/rost.mjs",
     "bin/audit.mjs",
+    "skill/",
     "tokens/",
     "contracts/",
     "schema/",

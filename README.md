@@ -41,6 +41,8 @@ In any app, from rost.build's registry (more in [Install](docs/INSTALL.md)):
 npx github:Runceanu/rost add button     # copy Button, what it needs and its contract into this app
 npx github:Runceanu/rost add dashboard  # a whole screen, a block, with every component it's made of
 npx github:Runceanu/rost list           # what there is
+npx github:Runceanu/rost skill          # teach the app's agents to build with Rost (docs/AGENTS.md)
+npx github:Runceanu/rost audit          # undefined vars, raw hex, token names the kit doesn't have
 ```
 
 In an app that sits next to this repo:
