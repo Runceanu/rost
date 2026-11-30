@@ -375,7 +375,7 @@ Figma already had a light mode for every theme colour, mostly the dark scale tur
 
 On 2026-10-31 nothing fails in either theme. Twenty-one values changed that day to get there, in Figma and here, and [Accessibility](ACCESSIBILITY.md) says which. What's still wrong:
 
-- **Pictures with their colour baked in.** Badge's small dots and InlineBanner's icons are SVG files with a fill, so they don't follow the theme. I looked at both in light: they read, because the label next to them says the same thing, but the bright green and orange are under 3:1 on InlineBanner's light grey. They'd need to be masks in a theme colour, the way Icon does it.
+- **~~Pictures with their colour baked in.~~** Fixed on 2026-10-31. Badge's small dots and InlineBanner's icons are masks now, filled with the status token, the way Icon does it, so they follow the theme and pass in light.
 - **Borderless is square on purpose.** Its hover and pressed fill has no corner radius, in Figma and in code. In dark it never shows; in light it's a grey box behind the label, and that's the look.
 
 ### Illustrations
@@ -408,7 +408,7 @@ In Figma the brands are modes of the base collection: Green, Blue and Violet. Sw
 
 What isn't right yet:
 
-- Pictures with their colour baked in stay green: Navigation's logo, Badge's small dots and InlineBanner's icons.
+- Rost's own logo, in Navigation's example, is a picture and stays green. An app passes its own logo to Navigation anyway.
 
 ## Motion
 
