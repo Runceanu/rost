@@ -27,6 +27,8 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 | Prop | Type | Values | Default |
 |---|---|---|---|
 | `value` | node |  |  |
+| `range` | node |  |  |
+| `onRangeChange` | node |  |  |
 | `month` | node |  |  |
 | `today` | node |  |  |
 | `min` | node |  |  |
@@ -56,7 +58,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 ## Behaviour
 
-It shows six weeks, always, so it doesn't change height between months. The arrows change the month. In the grid, the arrow keys move a day or a week, Home and End to the week's ends, Page Up and Page Down a month, and Enter or Space picks. Moving past the month's edge turns the page. It calls `onValueChange` with the picked date and `onMonthChange` when the month changes.
+It shows six weeks, always, so it doesn't change height between months. The arrows change the month. In the grid, the arrow keys move a day or a week, Home and End to the week's ends, Page Up and Page Down a month, and Enter or Space picks. Moving past the month's edge turns the page. It calls `onValueChange` with the picked date and `onMonthChange` when the month changes. With `range` it picks two ends instead: the first press is the start, the second the end (swapped if it's earlier), and a third starts again. While only the start is picked, the days up to the one under the pointer or the focus show as the range would be.
 
 ## Accessibility
 

@@ -80,16 +80,11 @@ Next:
 
 ## Next: grow the kit
 
-Where it stands on 2026-11-17: 77 contracts, and every one of them is built. 72 are components in code, matching Figma variant for variant, in the registry and in the pen.dev library. The other 5 are effects, which are tokens. Each batch since 2026-11-16 is in the [release notes](CHANGELOG.md).
+Where it stands on 2026-11-30: 87 contracts, and every one of them is built. 82 are components in code, matching Figma variant for variant, in the registry and in the pen.dev library. The other 5 are effects, which are tokens. On top of them, three blocks. Each batch since 2026-11-16 is in the [release notes](CHANGELOG.md).
 
-What's still missing, roughly in the order the apps will want it:
+Nothing the apps have asked for is missing now. What comes next is putting the new components to work in them.
 
-| Component | Why | What it needs first |
-|---|---|---|
-| **Date ranges** | From and to, for a report | A range mode in Calendar |
-| **ContextMenu, a page-top Banner** | Smaller gaps | Nothing |
-
-~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~SearchField, NumberField and Rating~~: done on 2026-11-30 too. ~~Blocks~~ (Sidebar, Login, Dashboard): done on 2026-11-30, in code and on the site. They're in Figma too, drawn from the component instances, desktop and phone. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
+~~DropdownMenu~~, with MenuItem, ~~Combobox~~, with ComboboxOption, and ~~Command~~: done on 2026-11-17. ~~Sorting and picking rows in Table~~, with Checkbox's half-ticked state and the plus, minus, search and star icons: done on 2026-11-30. ~~SearchField, NumberField and Rating~~: done on 2026-11-30 too, and so are ~~Banner, ContextMenu and date ranges~~ in Calendar and DateField. ~~Blocks~~ (Sidebar, Login, Dashboard): done on 2026-11-30, in code and on the site. They're in Figma too, drawn from the component instances, desktop and phone. ~~The portfolio site and the accounting app on the kit's token names.~~ Done on 2026-10-26. ~~Icons as a component, Table, Switch, Textarea, Menu's current page.~~ All done, and in the apps.
 
 ## Later
 

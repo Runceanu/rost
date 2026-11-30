@@ -18,7 +18,8 @@ source:
 props:
   label: { type: slot, required: true, notes: "The field's name, small at the top, as Select's is." }
   value: { type: node, notes: "The picked date, a `Date`, or nothing." }
-  placeholder: { type: string, default: Pick a date, notes: "What the field says before there's a date." }
+  range: { type: node, notes: "For a from-and-to instead of one date: `{ start, end }`. The field shows both, like 1 Nov – 30 Nov 2026, and the Calendar picks a range. Use it or `value`, not both." }
+  placeholder: { type: string, default: Pick a date, notes: "What the field says before there's a date. Pick dates with `range`." }
   min: { type: node, notes: "The first date that can be picked. Passed to the Calendar." }
   max: { type: node, notes: "The last date that can be picked." }
   locale: { type: string, default: en, notes: "How the date is written, and the Calendar's language." }
@@ -231,6 +232,8 @@ guidance:
       text: "When choosing the day is the whole task, show the **Calendar** itself, not behind a field."
   behaviour: |-
     It looks like Select, and uses Select's colours, so a form with both reads as one. Pressing it opens a Calendar in a Popover under it, on the picked month. Picking a day closes the Popover, puts the date in the field and the focus back on it. Esc or a click outside closes it without a change. The date is written the locale's way, like Nov 17, 2026.
+
+    With `range` it takes two dates: the first press in the Calendar is the start, the second the end, and the Popover closes then. The field shows both, with the year once when they share it.
   accessibility:
     element: "A `<button>` named by its `<label>`, with `aria-haspopup=\"dialog\"` and `aria-expanded`. The Popover holds the Calendar, which has its own grid."
     name: "`label`. The button says the date too, so a screen reader hears both: Invoice date, Nov 17, 2026."

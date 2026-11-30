@@ -7,6 +7,7 @@ const VARIANTS: V[] = [
   ['outside', 'Default', '750:20'], ['outside', 'Hover', '750:22'],
   ['today', 'Default', '750:24'], ['today', 'Hover', '750:26'],
   ['selected', 'Default', '750:28'], ['disabled', 'Default', '750:30'],
+  ['range', 'Default', '782:54'], ['range', 'Hover', '782:56'],
 ]
 const FORCE = { Default: [], Hover: ['hover'], Focus: ['focus', 'focus-visible'] } as Record<string, string[]>
 export const fixtures = VARIANTS.map(([status, state, node]) => ({

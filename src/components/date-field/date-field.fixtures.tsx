@@ -1,3 +1,4 @@
+import type { DateRange } from '../calendar/Calendar'
 import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { DateField } from './DateField'
@@ -23,7 +24,10 @@ export const fixtures = [
 /** What a caller writes. Shown on the component's page. */
 export const usage = `import { DateField } from 'rost/components/date-field/DateField'
 
-<DateField label="Invoice date" value={date} onValueChange={setDate} max={new Date()} />`
+<DateField label="Invoice date" value={date} onValueChange={setDate} max={new Date()} />
+
+// From and to
+<DateField label="Report period" range={period} onRangeChange={setPeriod} />`
 
 /** What the component's card on rost.build shows. */
 export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}>{field()}</span>
@@ -31,5 +35,10 @@ export const preview = <span style={{ display: 'block', pointerEvents: 'none' }}
 /** A working example, for trying it on rost.build. */
 export function Demo() {
   const [d, setD] = useState<Date | null>(new Date())
-  return <DateField label="Invoice date" value={d} onValueChange={setD} />
+  const now = new Date()
+  const [r, setR] = useState<DateRange | null>({ start: new Date(now.getFullYear(), now.getMonth(), 1), end: new Date(now.getFullYear(), now.getMonth() + 1, 0) })
+  return <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'center' }}>
+    <DateField label="Invoice date" value={d} onValueChange={setD} />
+    <DateField label="Report period" range={r} onRangeChange={setR} />
+  </div>
 }

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/component-contract.schema.json
+schemaVersion: 2
+id: context-menu
+name: ContextMenu
+kind: component
+status: review
+summary: "DropdownMenu's plate, opened where you right-click instead of under a button. For the actions on a row or a card, as a shortcut."
+category: actions
+related: [ dropdown-menu, menu-item ]
+source:
+  tool: figma
+  fileKey: 1Zy0wiWKXQAvsfDBX3KR0d
+  nodeId: "781:5"
+  url: https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=781-5
+  extractedAt: "2026-11-30"
+  extractedBy: hand
+  frozenAt: "2026-11-30"
+props:
+  children: { type: slot, required: true, notes: "What you right-click: a row, a card, an area. It's drawn as it is; ContextMenu adds nothing around it." }
+  items: { type: slot, required: true, notes: "MenuItems, with a `MenuSeparator` between groups, as in DropdownMenu." }
+  label: { type: string, required: true, notes: "The menu's name for screen readers: Invoice actions." }
+elements:
+  root:
+    notes: "The area you right-click. It takes no room of its own."
+    styles:
+      display: { value: contents, assert: false }
+  menu:
+    notes: "DropdownMenu's plate, as the browser's popover with `role=\"menu\"`, placed where the pointer was and kept inside the window."
+    styles:
+      position: { value: fixed, assert: false }
+      inset: { value: auto, assert: false }
+      margin: { token: spacing/gap/none, value: 0px }
+      flex-direction: { value: column, assert: false }
+      min-width: { value: 180px, notes: "DropdownMenu's." }
+      padding: { token: spacing/gap/2xsmall, value: 4px }
+      border: { value: none, assert: false }
+      border-radius: { token: spacing/radius/medium, value: 12px }
+      background: { token: context-menu/background, value: "#171717" }
+      outline-style: { value: solid, assert: false }
+      outline-width: { token: spacing/outline/small, value: 1px }
+      outline-offset: { value: "calc(-1 * var(--spacing-outline-small))", untokenised: "Composed from a token: the edge sits inside the plate." }
+      outline-color: { token: context-menu/edge, value: "#3a3a3a" }
+      box-shadow: { token: shadow/floating, value: "0px 16px 24px 0px rgba(0, 0, 0, 0.16)" }
+      color: { value: inherit, assert: false }
+guidance:
+  status: proposed
+  use:
+    - title: A shortcut to a row's actions
+      text: "Right-clicking an invoice in a list for Duplicate or Delete, when the same actions are also somewhere you can see."
+  avoid:
+    - title: The only way to do something
+      text: "Nobody knows to right-click, and phones can't. Put the actions in a **DropdownMenu** on the row too."
+  behaviour: "A right-click on the area opens the menu where the pointer is, moved in if it would go off the window, with the focus on the first item. The context menu key and Shift+F10 open it at the focused element. Inside it works as DropdownMenu does: Up and Down, Home and End, Enter to act, Esc, Tab or a click outside to close, and the focus goes back to where it was."
+  accessibility:
+    element: "`role=\"menu\"` on the plate, `role=\"menuitem\"` on each item."
+    name: "`label`."
+    keyboard: "The context menu key or Shift+F10 on anything focusable inside the area opens it."
+    colour: "DropdownMenu's: the edge is drawing; the items carry their own contrast."

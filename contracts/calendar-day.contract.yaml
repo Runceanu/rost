@@ -19,9 +19,9 @@ source:
 props:
   status:
     type: enum
-    values: [ default, outside, today, selected, disabled ]
+    values: [ default, outside, today, selected, disabled, range ]
     default: default
-    notes: "`outside` is a day from the month before or after, `disabled` one outside `min` and `max`. Calendar sets it."
+    notes: "`outside` is a day from the month before or after, `disabled` one outside `min` and `max`, `range` one between the two ends of a range (the ends are `selected`). Calendar sets it."
   children: { type: slot, required: true, notes: "The day's number." }
 states: [ Default, Hover, Focus ]
 elements:
@@ -100,6 +100,25 @@ variants:
       root:
         color: { token: calendar-day/disabled/label, value: "#3a3a3a" }
         cursor: { value: default, assert: false }
+  - when: { status: range, state: Default }
+    figmaNode: "782:54"
+    elements:
+      root:
+        background: { token: calendar-day/range/background, value: "#004c19" }
+        color: { token: calendar-day/range/label, value: "#ededed" }
+  - when: { status: range, state: Hover }
+    figmaNode: "782:56"
+    elements:
+      root:
+        background: { token: calendar-day/hover/background, value: "#006f27" }
+        color: { token: calendar-day/hover/label, value: "#ededed" }
+  - when: { status: range, state: Focus }
+    elements:
+      root:
+        background: { token: calendar-day/range/background, value: "#004c19" }
+        color: { token: calendar-day/range/label, value: "#ededed" }
+        outline: { value: "var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)", untokenised: "Composed from tokens: a 2px ring in calendar-day/focus-ring." }
+        outline-offset: { value: "calc(-1 * var(--spacing-outline-medium))", untokenised: "Composed from a token: the ring sits inside the square." }
   - when: { status: outside, state: Focus }
     elements:
       root:
@@ -134,6 +153,9 @@ guidance:
     - title: Picked and today
       text: "The picked day is filled green. Today is green text in medium weight, so it's found without being mistaken for the pick."
       show: "status=today, state=Default"
+    - title: A range
+      text: "Both ends are filled green as a picked day is, and the days between them a dark green, so the stretch reads as one."
+      show: "status=range, state=Default"
   avoid:
     - title: On its own
       text: "A CalendarDay only makes sense in a Calendar, which sets its status and moves the focus between days."

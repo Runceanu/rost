@@ -4,10 +4,20 @@ import { IconButton } from '../icon-button/IconButton'
 import { Icon } from '../icon/Icon'
 import './calendar.css'
 
+/** A range of dates: `end` is null while only the first end is picked. */
+export interface DateRange {
+  readonly start: Date
+  readonly end: Date | null
+}
+
 export interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
   /** The picked date. */
   readonly value?: Date | null
   readonly onValueChange?: (date: Date) => void
+  /** Picking a range instead of a date. With it, `value` is left out. */
+  readonly range?: DateRange | null
+  /** Called after each press while picking a range: first with only `start`, then with both ends. */
+  readonly onRangeChange?: (range: DateRange) => void
   /** The month shown, any date in it. Leave it out and the Calendar keeps its own. */
   readonly month?: Date
   readonly onMonthChange?: (month: Date) => void
@@ -39,8 +49,13 @@ const key = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
  * the tab order; the arrow keys move between them. Built from
  * contracts/calendar.contract.yaml.
  */
-export function Calendar({ value = null, onValueChange, month, onMonthChange, today: todayProp, min, max, weekStartsOn = 1, locale = 'en', autoFocus = false, className, ...rest }: CalendarProps) {
+export function Calendar({ value = null, onValueChange, range, onRangeChange, month, onMonthChange, today: todayProp, min, max, weekStartsOn = 1, locale = 'en', autoFocus = false, className, ...rest }: CalendarProps) {
   const today = day(todayProp ?? new Date())
+  const ranged = range !== undefined || onRangeChange !== undefined
+  // In range mode the anchor for the month and the focus is the range's start.
+  if (ranged) value = range?.start ?? null
+  // While only one end is picked, the day under the pointer or the focus shows where the range would end.
+  const [over, setOver] = useState<Date | null>(null)
   const [ownMonth, setOwnMonth] = useState(() => day(month ?? value ?? today))
   const shown = month ?? ownMonth
   const first = new Date(shown.getFullYear(), shown.getMonth(), 1)
@@ -77,9 +92,26 @@ export function Calendar({ value = null, onValueChange, month, onMonthChange, to
   }
   const pick = (d: Date) => {
     if (disabled(d)) return
-    onValueChange?.(d)
+    if (ranged) {
+      // A first press, or a press after a full range, starts again; the second press ends it,
+      // and the two are swapped if it's before the start.
+      if (!range || range.end) onRangeChange?.({ start: d, end: null })
+      else if (d < day(range.start)) onRangeChange?.({ start: d, end: day(range.start) })
+      else onRangeChange?.({ start: day(range.start), end: d })
+      setOver(null)
+    } else onValueChange?.(d)
     moveTo(d)
   }
+  // The two ends, in order, with a provisional end while one is picked.
+  const ends = (() => {
+    if (!ranged || !range) return null
+    const a = day(range.start)
+    const z = range.end ? day(range.end) : over
+    if (!z) return [a, a] as const
+    return a <= z ? [a, z] as const : [z, a] as const
+  })()
+  const inRange = (d: Date) => !!ends && d >= ends[0] && d <= ends[1]
+  const isEnd = (d: Date) => !!ends && (same(d, ends[0]) || same(d, ends[1]))
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const pos = (focusDay.getDay() - weekStartsOn + 7) % 7
     const to = {
@@ -90,7 +122,10 @@ export function Calendar({ value = null, onValueChange, month, onMonthChange, to
   }
 
   const status = (d: Date): CalendarDayStatus =>
-    disabled(d) ? 'disabled' : same(d, value) ? 'selected' : d.getMonth() !== shown.getMonth() ? 'outside' : same(d, today) ? 'today' : 'default'
+    disabled(d) ? 'disabled'
+      : ranged ? (isEnd(d) ? 'selected' : inRange(d) ? 'range' : d.getMonth() !== shown.getMonth() ? 'outside' : same(d, today) ? 'today' : 'default')
+        : same(d, value) ? 'selected' : d.getMonth() !== shown.getMonth() ? 'outside' : same(d, today) ? 'today' : 'default'
+  const picked = (d: Date) => (ranged ? inRange(d) && !!range : same(d, value))
   const full = (d: Date) => d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
@@ -100,7 +135,7 @@ export function Calendar({ value = null, onValueChange, month, onMonthChange, to
         <h2 className={`${b}__title`} id={titleId} aria-live="polite">{first.toLocaleDateString(locale, { month: 'long', year: 'numeric' })}</h2>
         <IconButton variant="tertiary" aria-label="Next month" icon={<Icon name="chevron-right" size="small" />} onClick={() => go(addMonths(first, 1))} />
       </div>
-      <div ref={grid} className={`${b}__grid`} role="grid" aria-labelledby={titleId} onKeyDown={onKey}>
+      <div ref={grid} className={`${b}__grid`} role="grid" aria-labelledby={titleId} aria-multiselectable={ranged || undefined} onKeyDown={onKey} onMouseLeave={() => setOver(null)}>
         <div className={`${b}__row`} role="row">
           {weekdays.map((d) => (
             <span key={d.getDay()} className={`${b}__weekday`} role="columnheader" aria-label={d.toLocaleDateString(locale, { weekday: 'long' })}>
@@ -113,7 +148,7 @@ export function Calendar({ value = null, onValueChange, month, onMonthChange, to
             {days.slice(w * 7, w * 7 + 7).map((d) => {
               const s = status(d)
               return (
-                <span key={key(d)} className={`${b}__cell`} role="gridcell" aria-selected={same(d, value)}>
+                <span key={key(d)} className={`${b}__cell`} role="gridcell" aria-selected={picked(d)}>
                   <CalendarDay
                     status={s}
                     data-date={key(d)}
@@ -121,6 +156,8 @@ export function Calendar({ value = null, onValueChange, month, onMonthChange, to
                     aria-label={full(d)}
                     aria-current={same(d, today) ? 'date' : undefined}
                     onClick={() => pick(d)}
+                    onMouseEnter={ranged && range && !range.end ? () => setOver(d) : undefined}
+                    onFocus={ranged && range && !range.end ? () => setOver(d) : undefined}
                   >
                     {d.getDate()}
                   </CalendarDay>

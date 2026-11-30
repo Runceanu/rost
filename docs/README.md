@@ -14,7 +14,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Roadmap](ROADMAP.md) | What I'm doing next |
 | [Release notes](CHANGELOG.md) | What changed in each release |
 
-**85** contracts, **5** stable. **85** have guidance, and I've signed off **32** of those.
+**87** contracts, **5** stable. **87** have guidance, and I've signed off **32** of those.
 
 ## Catalogue
 
@@ -26,6 +26,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Avatar](components/avatar.md) | A person or a client as a small circle. Their photo, or their initials on grey when there's no photo. | `review` | `proposed` | · |
 | [AvatarGroup](components/avatar-group.md) | Who is involved, without a list. Medium Avatars overlapping by 8px, each ringed in the page colour, and how many more. | `review` | `proposed` | · |
 | [Badge](components/badge.md) | A small status marker: a coloured dot on its own, or an outlined label. The colour sits in the dot and the outline, never in the text. | `stable` | `agreed` | Portfolio site, Accounting app |
+| [Banner](components/banner.md) | A notice across the top of a page or a section: what happened, a line on what to do, and maybe a way to do it. In four statuses, on a tint of the status's colour. | `review` | `proposed` | · |
 | [BarChart](components/bar-chart.md) | A handful of figures side by side as bars, with a label under each: grey, and green for the one that matters now. For months, not for analysis. | `review` | `proposed` | · |
 | [Breadcrumb](components/breadcrumb.md) | Where this page sits, from the top down. Links to the pages above it, a small chevron between, and this page's name last. | `review` | `proposed` | · |
 | [Button](components/button.md) | A 48px button with a label and, if it helps, an icon in front. In four levels of emphasis. | `stable` | `agreed` | Portfolio site, Accounting app |
@@ -39,6 +40,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Combobox](components/combobox.md) | One choice from a long list, found by typing. Select's field you can type in, and the matching options in a list under it. | `review` | `proposed` | · |
 | [ComboboxOption](components/combobox-option.md) | One option in a Combobox's list: a 40px row with its name. Green when it's highlighted, a green tick when it's the one picked. | `review` | `proposed` | · |
 | [Command](components/command.md) | A palette for doing anything from the keyboard: a search field over the page, and the commands under it in groups, narrowing as you type. | `review` | `proposed` | · |
+| [ContextMenu](components/context-menu.md) | DropdownMenu's plate, opened where you right-click instead of under a button. For the actions on a row or a card, as a shortcut. | `review` | `proposed` | · |
 | [DateField](components/date-field.md) | A date, picked from a Calendar. Select's field, showing the date, and a Calendar in a Popover under it when it's pressed. | `review` | `proposed` | · |
 | [DescriptionList](components/description-list.md) | Facts about one thing, as pairs: a term and its value, a row each, with a line between. For an invoice's details or a client's. | `review` | `proposed` | · |
 | [Dialog](components/dialog.md) | A question or a short task that stops everything else until it's answered. A grey plate over the page with a title, a few words and its buttons. | `review` | `proposed` | · |

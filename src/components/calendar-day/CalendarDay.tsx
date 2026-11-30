@@ -1,7 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import './calendar-day.css'
 
-export type CalendarDayStatus = 'default' | 'outside' | 'today' | 'selected' | 'disabled'
+export type CalendarDayStatus = 'default' | 'outside' | 'today' | 'selected' | 'disabled' | 'range'
 
 export interface CalendarDayProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly status?: CalendarDayStatus

@@ -28,6 +28,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 |---|---|---|---|
 | `label` | slot |  |  |
 | `value` | node |  |  |
+| `range` | node |  |  |
 | `placeholder` | string |  | `Pick a date` |
 | `min` | node |  |  |
 | `max` | node |  |  |
@@ -61,6 +62,8 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 ## Behaviour
 
 It looks like Select, and uses Select's colours, so a form with both reads as one. Pressing it opens a Calendar in a Popover under it, on the picked month. Picking a day closes the Popover, puts the date in the field and the focus back on it. Esc or a click outside closes it without a change. The date is written the locale's way, like Nov 17, 2026.
+
+With `range` it takes two dates: the first press in the Calendar is the start, the second the end, and the Popover closes then. The field shows both, with the year once when they share it.
 
 ## Accessibility
 

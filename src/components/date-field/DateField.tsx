@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
-import { Calendar } from '../calendar/Calendar'
+import { Calendar, type DateRange } from '../calendar/Calendar'
 import { Popover } from '../popover/Popover'
 import './date-field.css'
 
@@ -9,6 +9,10 @@ export interface DateFieldProps {
   /** The picked date. */
   readonly value?: Date | null
   readonly onValueChange?: (date: Date) => void
+  /** Picking a range, from and to, instead of one date. With it, `value` is left out. */
+  readonly range?: DateRange | null
+  /** Called with the range once both ends are picked. */
+  readonly onRangeChange?: (range: DateRange) => void
   /** What the field says before there's a date. */
   readonly placeholder?: string
   readonly min?: Date
@@ -31,14 +35,20 @@ const b = 'rost-date-field'
  * A date, picked from a Calendar. Select's field as a button, and the
  * Calendar in a Popover under it. Built from contracts/date-field.contract.yaml.
  */
-export function DateField({ label, value = null, onValueChange, placeholder = 'Pick a date', min, max, today, locale = 'en', supportive, error = false, disabled = false, id, className }: DateFieldProps) {
+export function DateField({ label, value = null, onValueChange, range, onRangeChange, placeholder, min, max, today, locale = 'en', supportive, error = false, disabled = false, id, className }: DateFieldProps) {
   const made = useId()
   const fieldId = id ?? made
   const popId = `${fieldId}-calendar`
   const helpId = `${fieldId}-help`
   const button = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
-  const text = value ? value.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) : placeholder
+  const ranged = range !== undefined || onRangeChange !== undefined
+  // The range being picked in the Calendar, before both ends are in.
+  const [draft, setDraft] = useState<DateRange | null>(null)
+  const short = (d: Date, year = true) => d.toLocaleDateString(locale, { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }) })
+  const text = ranged
+    ? range?.end ? `${short(range.start, range.start.getFullYear() !== range.end.getFullYear())} – ${short(range.end)}` : placeholder ?? 'Pick dates'
+    : value ? short(value) : placeholder ?? 'Pick a date'
   return (
     <div className={[b, error && `${b}--error`, className].filter(Boolean).join(' ')}>
       <span className={`${b}__outline`} aria-hidden="true" />
@@ -65,10 +75,26 @@ export function DateField({ label, value = null, onValueChange, placeholder = 'P
         id={popId}
         role="dialog"
         aria-labelledby={fieldId}
-        onToggle={(e) => setOpen((e as unknown as ToggleEvent).newState === 'open')}
+        onToggle={(e) => { const now = (e as unknown as ToggleEvent).newState === 'open'; setOpen(now); if (!now) setDraft(null) }}
       >
         {open && (
-          <Calendar
+          ranged ? (
+            <Calendar
+              autoFocus
+              range={draft ?? range ?? null}
+              today={today}
+              min={min}
+              max={max}
+              locale={locale}
+              onRangeChange={(r) => {
+                if (!r.end) { setDraft(r); return }
+                setDraft(null)
+                onRangeChange?.(r)
+                document.getElementById(popId)?.hidePopover()
+                button.current?.focus()
+              }}
+            />
+          ) : <Calendar
             autoFocus
             value={value}
             today={today}

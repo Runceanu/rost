@@ -6,12 +6,12 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2348 | 60% | Uses a token, and the check tests it. |
+| Has a token | 2398 | 60% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 925 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 437 | 11% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 152 | 4% | Plain on purpose, and the contract says why. |
-| Open gap | 69 | 2% | No token and no reason. Each one needs a decision from me. |
+| How Figma builds it | 943 | 23% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| Figma frame size | 447 | 11% | A root size that is just the Figma frame. Written down, not checked. |
+| No token, on purpose | 160 | 4% | Plain on purpose, and the contract says why. |
+| Open gap | 71 | 2% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
 
@@ -21,11 +21,12 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Avatar](components/avatar.md) | 22 | · | 11 | 3 | · | · |
 | [AvatarGroup](components/avatar-group.md) | 11 | · | 6 | · | 4 | · |
 | [Badge](components/badge.md) | 32 | · | 23 | · | 2 | · |
+| [Banner](components/banner.md) | 37 | · | 14 | 7 | 5 | 1 |
 | [BarChart](components/bar-chart.md) | 22 | · | 12 | 3 | · | · |
 | [Breadcrumb](components/breadcrumb.md) | 13 | · | 6 | 2 | 1 | · |
 | [Button](components/button.md) | 83 | · | 38 | 9 | 5 | 1 |
 | [Calendar](components/calendar.md) | 15 | · | 9 | · | 1 | · |
-| [CalendarDay](components/calendar-day.md) | 32 | · | 3 | 6 | 10 | · |
+| [CalendarDay](components/calendar-day.md) | 38 | · | 3 | 6 | 12 | · |
 | [Card](components/card.md) | 6 | · | 2 | 2 | 1 | · |
 | [Carousel](components/carousel.md) | 43 | · | 28 | 13 | 2 | 1 |
 | [Checkbox](components/checkbox.md) | 38 | · | 14 | 13 | 1 | 1 |
@@ -34,6 +35,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Combobox](components/combobox.md) | 92 | · | 19 | 17 | 3 | 4 |
 | [ComboboxOption](components/combobox-option.md) | 22 | · | 6 | 2 | 1 | · |
 | [Command](components/command.md) | 41 | · | 10 | 12 | 1 | 2 |
+| [ContextMenu](components/context-menu.md) | 7 | · | 4 | 3 | 1 | 1 |
 | [DateField](components/date-field.md) | 76 | · | 19 | 9 | 2 | 3 |
 | [DescriptionList](components/description-list.md) | 12 | · | 2 | 1 | · | 1 |
 | [Dialog](components/dialog.md) | 23 | · | 5 | 7 | 1 | 1 |
@@ -151,6 +153,8 @@ An icon is its SVG file, drawn as a mask so it takes the text colour. The file i
 |---|---|---|
 | [Badge](components/badge.md) | `dot.mask` | `url(./dot.svg) center / contain no-repeat` |
 | [Badge](components/badge.md) | `icons-dot.mask` | `url(./icon-dot.svg) center / contain no-repeat` |
+| [Banner](components/banner.md) | `dismiss-glyph.mask` | `url(./icon-close.svg) center / contain no-repeat` |
+| [Banner](components/banner.md) | `icon.mask` | `url(./icon-alarm.svg) center / contain no-repeat` and 2 more, one per state |
 | [Breadcrumb](components/breadcrumb.md) | `separator.mask` | `url(./icon-chevron-right.svg) center / contain no-repeat` |
 | [Combobox](components/combobox.md), [DateField](components/date-field.md), [Select](components/select.md) | `chevron.mask` | `url(./icon-chevron.svg) center / contain no-repeat` |
 | [ComboboxOption](components/combobox-option.md), [Step](components/step.md) | `check.mask` | `url(./icon-check.svg) center / contain no-repeat` |
@@ -181,6 +185,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [AvatarGroup](components/avatar-group.md) | `avatar.box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
 | [AvatarGroup](components/avatar-group.md) | `more.margin-left` | `calc(-1 * var(--spacing-gap-small))` | Composed from a token: the overlap. |
 | [AvatarGroup](components/avatar-group.md) | `more.box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
+| [Banner](components/banner.md) | `dismiss.outline` | `var(--spacing-outline-medium) solid var(--banner-focus-ring)` | Composed from tokens: a 2px ring in banner/focus-ring. |
 | [Calendar](components/calendar.md) | `grid.grid-template-columns` | `repeat(7, var(--spacing-size-medium))` | Composed from a token: seven columns, each a day wide. |
 | [CalendarDay](components/calendar-day.md) | `root.outline` | `var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)` and 1 more, one per state | Composed from tokens: a 2px ring in calendar-day/focus-ring. |
 | [CalendarDay](components/calendar-day.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-medium))` and 1 more, one per state | Composed from a token: the ring sits inside the square. |
@@ -191,6 +196,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Combobox](components/combobox.md), [DateField](components/date-field.md), [Input](components/input.md), [Select](components/select.md) | `supportive.top` | `calc(var(--spacing-size-large) + var(--spacing-gap-2xsmall))` | Composed from tokens: the field's height plus spacing/gap/2xsmall. |
 | [Combobox](components/combobox.md) | `listbox.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [Command](components/command.md), [Dialog](components/dialog.md), [Popover](components/popover.md) | `panel.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
+| [ContextMenu](components/context-menu.md) | `menu.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [DropdownMenu](components/dropdown-menu.md), [Toast](components/toast.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [Dropzone](components/dropzone.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` and 1 more, one per state | Composed from a token: the edge sits inside. |
 | [Icon](components/icon.md) | `root.mask-image` | `url(./svg/arrow-down.svg)` and 21 more, one per state | The icon file, `assets/icons/arrow-down.svg`. |
@@ -240,6 +246,7 @@ The paper effect's numbers, tuned for how the dots move. Only the paper uses the
 
 ## Open gaps
 
+- [Banner](components/banner.md) `root.width` = `560px`
 - [Button](components/button.md) `focus-ring.border-style` = `solid`
 - [Carousel](components/carousel.md) `focus-ring.border-style` = `solid`
 - [Checkbox](components/checkbox.md) `focus-ring.border-style` = `solid`
@@ -250,6 +257,7 @@ The paper effect's numbers, tuned for how the dots move. Only the paper uses the
 - [Combobox](components/combobox.md) `listbox.max-height` = `240px`
 - [Command](components/command.md) `panel.width` = `480px`
 - [Command](components/command.md) `list.max-height` = `320px`
+- [ContextMenu](components/context-menu.md) `menu.min-width` = `180px`
 - [DateField](components/date-field.md) `root.width` = `208px`
 - [DateField](components/date-field.md) `outline.border-style` = `solid`
 - [DateField](components/date-field.md) `focus-ring.border-style` = `solid`
@@ -324,7 +332,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 903 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 918 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -397,4 +405,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1364** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1364** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1379** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1379** of them. `npm run tokens` builds it from that read, so they can't come apart.

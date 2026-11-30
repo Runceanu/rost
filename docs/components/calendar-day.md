@@ -26,7 +26,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 | Prop | Type | Values | Default |
 |---|---|---|---|
-| `status` | enum | `default` `outside` `today` `selected` `disabled` | `default` |
+| `status` | enum | `default` `outside` `today` `selected` `disabled` `range` | `default` |
 | `children` | slot |  |  |
 
 ## States
@@ -40,6 +40,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 ## When to use
 
 - **Picked and today.** The picked day is filled green. Today is green text in medium weight, so it's found without being mistaken for the pick.
+- **A range.** Both ends are filled green as a picked day is, and the days between them a dark green, so the stretch reads as one.
 
 ## When not to use
 
@@ -65,6 +66,8 @@ Every token this component uses, across all its variants.
 | `calendar-day/hover/background` | `#006f27` |
 | `calendar-day/hover/label` | `#ededed` |
 | `calendar-day/outside/label` | `#999999` |
+| `calendar-day/range/background` | `#004c19` |
+| `calendar-day/range/label` | `#ededed` |
 | `calendar-day/selected/background` | `#00d669` |
 | `calendar-day/selected/label` | `#060805` |
 | `calendar-day/today/label` | `#00d669` |
@@ -82,6 +85,8 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `outline` | `var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)` | Composed from tokens: a 2px ring in calendar-day/focus-ring. |
+| `root` | `outline-offset` | `calc(-1 * var(--spacing-outline-medium))` | Composed from a token: the ring sits inside the square. |
 | `root` | `outline` | `var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)` | Composed from tokens: a 2px ring in calendar-day/focus-ring. |
 | `root` | `outline-offset` | `calc(-1 * var(--spacing-outline-medium))` | Composed from a token: the ring sits inside the square. |
 | `root` | `outline` | `var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)` | Composed from tokens: a 2px ring in calendar-day/focus-ring. |

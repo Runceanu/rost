@@ -69,6 +69,23 @@
   cursor: default;
 }
 
+.rost-calendar-day.rost-calendar-day--status-range {
+  background: var(--calendar-day-range-background);
+  color: var(--calendar-day-range-label);
+}
+
+.rost-calendar-day.rost-calendar-day--status-range:hover {
+  background: var(--calendar-day-hover-background);
+  color: var(--calendar-day-hover-label);
+}
+
+.rost-calendar-day.rost-calendar-day--status-range:focus-visible {
+  background: var(--calendar-day-range-background);
+  color: var(--calendar-day-range-label);
+  outline: var(--spacing-outline-medium) solid var(--calendar-day-focus-ring);
+  outline-offset: calc(-1 * var(--spacing-outline-medium));
+}
+
 .rost-calendar-day.rost-calendar-day--status-outside:focus-visible {
   color: var(--calendar-day-outside-label);
   outline: var(--spacing-outline-medium) solid var(--calendar-day-focus-ring);

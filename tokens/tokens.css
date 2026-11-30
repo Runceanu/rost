@@ -1306,6 +1306,8 @@
   --calendar-day-hover-background: #006f27;
   --calendar-day-hover-label: #ededed;
   --calendar-day-outside-label: #999999;
+  --calendar-day-range-background: #004c19;
+  --calendar-day-range-label: #ededed;
   --calendar-day-selected-background: #00d669;
   --calendar-day-selected-focus-ring: #060805;
   --calendar-day-selected-label: #060805;
@@ -1392,6 +1394,23 @@
   --rating-focus-ring: #00d669;
   --rating-off: #747573;
   --rating-on: #fda50d;
+
+  /* ── Component: banner ───────────────────────────────────────────────────── */
+  --banner-default-background: #171717;
+  --banner-description: #d3d9d5;
+  --banner-dismiss-hover: #3a3a3a;
+  --banner-focus-ring: #00d669;
+  --banner-negative-background: #48050c;
+  --banner-negative-icon: #f2705f;
+  --banner-positive-background: #004c19;
+  --banner-positive-icon: #00d669;
+  --banner-title: #ededed;
+  --banner-warning-background: #492604;
+  --banner-warning-icon: #fda50d;
+
+  /* ── Component: context-menu ─────────────────────────────────────────────── */
+  --context-menu-background: #171717;
+  --context-menu-edge: #3a3a3a;
 
   /* ── Generic colours (no family in Figma) ────────────────────────────────── */
   --background: #3a3a3a;
@@ -1549,7 +1568,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 903 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 918 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -1722,6 +1741,17 @@
   --avatar-background: #d3d9d5;
   --avatar-initials: #060805;
   --background: #c2c7c3;
+  --banner-default-background: #ededed;
+  --banner-description: #171717;
+  --banner-dismiss-hover: #d3d9d5;
+  --banner-focus-ring: #006f27;
+  --banner-negative-background: #fee6e1;
+  --banner-negative-icon: #ae1b13;
+  --banner-positive-background: #b6ffda;
+  --banner-positive-icon: #0e7118;
+  --banner-title: #060805;
+  --banner-warning-background: #fef8e1;
+  --banner-warning-icon: #7a4805;
   --bar-chart-current-label: #060805;
   --bar-chart-label: #6a6b69;
   --breadcrumb-current: #060805;
@@ -1771,6 +1801,8 @@
   --calendar-day-hover-background: #7bffc0;
   --calendar-day-hover-label: #060805;
   --calendar-day-outside-label: #6a6b69;
+  --calendar-day-range-background: #7bffc0;
+  --calendar-day-range-label: #060805;
   --calendar-day-today-label: #0e7118;
   --calendar-title: #060805;
   --calendar-weekday: #6a6b69;
@@ -1837,6 +1869,8 @@
   --command-placeholder: #6a6b69;
   --command-search: #060805;
   --command-search-line-focus: #060805;
+  --context-menu-background: #ededed;
+  --context-menu-edge: #d3d9d5;
   --description-list-detail: #060805;
   --description-list-divider: #d3d9d5;
   --description-list-term: #171717;
@@ -2629,6 +2663,17 @@
   --avatar-background: #3a3a3a;
   --avatar-initials: #ededed;
   --background: #3a3a3a;
+  --banner-default-background: #171717;
+  --banner-description: #d3d9d5;
+  --banner-dismiss-hover: #3a3a3a;
+  --banner-focus-ring: #00d669;
+  --banner-negative-background: #48050c;
+  --banner-negative-icon: #f2705f;
+  --banner-positive-background: #004c19;
+  --banner-positive-icon: #00d669;
+  --banner-title: #ededed;
+  --banner-warning-background: #492604;
+  --banner-warning-icon: #fda50d;
   --bar-chart-current-label: #ededed;
   --bar-chart-label: #999999;
   --breadcrumb-current: #ededed;
@@ -2678,6 +2723,8 @@
   --calendar-day-hover-background: #006f27;
   --calendar-day-hover-label: #ededed;
   --calendar-day-outside-label: #999999;
+  --calendar-day-range-background: #004c19;
+  --calendar-day-range-label: #ededed;
   --calendar-day-today-label: #00d669;
   --calendar-title: #ededed;
   --calendar-weekday: #999999;
@@ -2744,6 +2791,8 @@
   --command-placeholder: #999999;
   --command-search: #ededed;
   --command-search-line-focus: #ededed;
+  --context-menu-background: #171717;
+  --context-menu-edge: #3a3a3a;
   --description-list-detail: #ededed;
   --description-list-divider: #3a3a3a;
   --description-list-term: #d3d9d5;

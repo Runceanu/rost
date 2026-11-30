@@ -763,7 +763,9 @@
       { "nodeId": "750:24", "name": "status=today, state=Default", "width": 40, "height": 40 },
       { "nodeId": "750:26", "name": "status=today, state=Hover", "width": 40, "height": 40 },
       { "nodeId": "750:28", "name": "status=selected, state=Default", "width": 40, "height": 40 },
-      { "nodeId": "750:30", "name": "status=disabled, state=Default", "width": 40, "height": 40 }
+      { "nodeId": "750:30", "name": "status=disabled, state=Default", "width": 40, "height": 40 },
+      { "nodeId": "782:54", "name": "status=range, state=Default", "width": 40, "height": 40 },
+      { "nodeId": "782:56", "name": "status=range, state=Hover", "width": 40, "height": 40 }
     ]
   },
   "calendar": {
@@ -877,6 +879,23 @@
     "variants": [
       { "nodeId": "773:84", "name": "state=Default", "width": 120, "height": 24 },
       { "nodeId": "773:105", "name": "state=Focus", "width": 128, "height": 32 }
+    ]
+  },
+  "banner": {
+    "name": "Banner",
+    "setNodeId": "780:54",
+    "variants": [
+      { "nodeId": "780:14", "name": "status=Default", "width": 560, "height": 76 },
+      { "nodeId": "780:21", "name": "status=Negative", "width": 560, "height": 104 },
+      { "nodeId": "780:33", "name": "status=Positive", "width": 560, "height": 76 },
+      { "nodeId": "780:42", "name": "status=Warning", "width": 560, "height": 104 }
+    ]
+  },
+  "context-menu": {
+    "name": "ContextMenu",
+    "setNodeId": "781:5",
+    "variants": [
+      { "nodeId": "781:5", "name": "context-menu", "width": 180, "height": 177 }
     ]
   }
 }

@@ -2632,6 +2632,20 @@
       "file": "750-30.png",
       "width": 40,
       "height": 40
+    },
+    {
+      "nodeId": "782:54",
+      "name": "status=range, state=Default",
+      "file": "782-54.png",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "nodeId": "782:56",
+      "name": "status=range, state=Hover",
+      "file": "782-56.png",
+      "width": 40,
+      "height": 40
     }
   ],
   "calendar": [
@@ -2943,6 +2957,45 @@
       "file": "773-105.png",
       "width": 128,
       "height": 32
+    }
+  ],
+  "banner": [
+    {
+      "nodeId": "780:14",
+      "name": "status=Default",
+      "file": "780-14.png",
+      "width": 560,
+      "height": 76
+    },
+    {
+      "nodeId": "780:21",
+      "name": "status=Negative",
+      "file": "780-21.png",
+      "width": 560,
+      "height": 104
+    },
+    {
+      "nodeId": "780:33",
+      "name": "status=Positive",
+      "file": "780-33.png",
+      "width": 560,
+      "height": 76
+    },
+    {
+      "nodeId": "780:42",
+      "name": "status=Warning",
+      "file": "780-42.png",
+      "width": 560,
+      "height": 104
+    }
+  ],
+  "context-menu": [
+    {
+      "nodeId": "781:5",
+      "name": "context-menu",
+      "file": "781-5.png",
+      "width": 180,
+      "height": 177
     }
   ]
 }
