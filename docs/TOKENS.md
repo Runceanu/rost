@@ -382,6 +382,33 @@ On 2026-10-31 nothing fails in either theme. Twenty-one values changed that day 
 
 Every drawing is made of three colours, and since 2026-10-31 each is a token: `illustration/shade`, the darkest, a step off the page; `illustration/form`, the mid grey; and `illustration/accent`, the green. Dark keeps Figma's own values. For light I picked the step that sits as far from the white page as the dark one does from the black: shade is 1.27:1 off the page in dark and `light/neutral/250` is 1.26 in light, form takes `light/neutral/400`, and the green goes one step deeper, `light/primary/700`, where the bright one read as a sticker. The drawings are inline SVG now (`bin/build-illustrations.mjs`), so their shapes take those tokens.
 
+## Brands
+
+Rost's accent is green. A brand swaps it for another hue. Two come with Rost, `blue` and `violet`, in `tokens/brands.css`. Load it after `tokens.css` and set `data-brand` next to `data-theme`:
+
+```html
+<html data-theme="light" data-brand="blue">
+```
+
+A brand is only a hue. `bin/brand.mjs` rebuilds each of the nine green steps in that hue with exactly the luminance of the green step it replaces. Contrast ratios come from luminance and nothing else, so every ratio in Rost is the same in every brand: a label that passes on the green button passes on the blue one. On 2026-11-30 I ran the contrast check with each brand on top (`node bin/contrast.mjs --brand blue`): no failures, in either theme.
+
+The cost is that a brand can't be darker or lighter than Rost's green. The green's main step is bright, so blue comes out as a sky blue and violet as a lavender, never a navy or a plum. The top steps are paler than the green's too, because a blue that bright can't hold as much colour. I'd rather have that than a brand that quietly fails contrast.
+
+What changes: the 229 tokens that point at the green scale (`color/*/primary/*` and everything aliased to it). What doesn't: anything that means positive. Success stays green whatever the brand, so a tick in a blue app still reads as a tick.
+
+An app can make its own from any colour. Only its hue is used:
+
+```sh
+npx github:Runceanu/rost brand acme '#ff6a00'
+```
+
+That writes `src/rost/brand-acme.css`. Import it after `tokens.css` and set `data-brand="acme"`. Pick a hue away from red and orange, or the brand will look like Rost's warnings and errors.
+
+What isn't right yet:
+
+- Figma doesn't have the brands. They're only in code.
+- Pictures with their colour baked in stay green: Navigation's logo, Badge's small dots and InlineBanner's icons.
+
 ## Motion
 
 Rost had no motion tokens. Durations and easings were plain numbers, mostly on the portfolio site, a few on rost.build. I went through both and they fall into a handful of values, so those are the tokens. They're in Figma too, in the base collection: durations as numbers (milliseconds), easings as strings, since Figma has no easing type. No layer property in Figma takes either, so they're hidden from every property picker and are there to be read, by people and by the token build.
