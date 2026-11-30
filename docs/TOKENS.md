@@ -332,7 +332,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 918 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 920 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -394,7 +394,7 @@ A brand is only a hue. `bin/brand.mjs` rebuilds each of the nine green steps in 
 
 The cost is that a brand can't be darker or lighter than Rost's green. The green's main step is bright, so blue comes out as a sky blue and violet as a lavender, never a navy or a plum. The top steps are paler than the green's too, because a blue that bright can't hold as much colour. I'd rather have that than a brand that quietly fails contrast.
 
-What changes: the 229 tokens that point at the green scale (`color/*/primary/*` and everything aliased to it). What doesn't: anything that means positive. Success stays green whatever the brand, so a tick in a blue app still reads as a tick.
+What changes: every token that points at the green scale, `color/*/primary/*`, about 230 of them. What doesn't: anything that means positive. Success stays green whatever the brand, so a tick in a blue app still reads as a tick. Positive points at `color/*/green/*`, a copy of Rost's green that no brand touches. Accents that only happened to be green, like a picked Chip's edge, a Toggle's edge or Spinner's arc, used to borrow positive's tokens. They have their own now, `non-interactive/foreground/brand` and `non-interactive/background/brand/*`, so they follow the brand. In light that moved them from `#0e7118` to `#006f27`, the same kind of dark green.
 
 An app can make its own from any colour. Only its hue is used:
 
@@ -404,9 +404,10 @@ npx github:Runceanu/rost brand acme '#ff6a00'
 
 That writes `src/rost/brand-acme.css`. Import it after `tokens.css` and set `data-brand="acme"`. Pick a hue away from red and orange, or the brand will look like Rost's warnings and errors.
 
+In Figma the brands are modes of the base collection: Green, Blue and Violet. Switch an instance or a frame's base mode and it changes the same way the code does. `registry/figma-variables.json` keeps Green's values; the other modes come from `registry/brands.json` through `bin/brand.mjs`, so a new brand means running that and setting the new mode's values in Figma by hand.
+
 What isn't right yet:
 
-- Figma doesn't have the brands. They're only in code.
 - Pictures with their colour baked in stay green: Navigation's logo, Badge's small dots and InlineBanner's icons.
 
 ## Motion
@@ -432,4 +433,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1379** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1379** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1400** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1400** of them. `npm run tokens` builds it from that read, so they can't come apart.

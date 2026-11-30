@@ -1,5 +1,5 @@
 {
-  "$comment": "Brands for bin/brand.mjs. A brand is a hue (OKLCH degrees), or `from`, a colour to take the hue from. Rost's green is hue 151 and needs no entry: it's what you get with no data-brand.",
+  "$comment": "Brands for bin/brand.mjs. A brand is a hue (OKLCH degrees), or `from`, a colour to take the hue from. Rost's green is hue 151 and needs no entry: it's what you get with no data-brand. In Figma each brand is a mode of the base collection, with the scale bin/brand.mjs makes.",
   "brands": {
     "blue": { "hue": 255, "note": "a sky blue" },
     "violet": { "hue": 295, "note": "a lavender" }

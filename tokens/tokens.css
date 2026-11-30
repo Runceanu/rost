@@ -104,6 +104,15 @@
 
   /* ── Colour primitives (base) ────────────────────────────────────────────── */
   --base-black: #000000;
+  --color-dark-green-100: #004c19;
+  --color-dark-green-200: #006f27;
+  --color-dark-green-300: #00913a;
+  --color-dark-green-400: #00b450;
+  --color-dark-green-500: #00d669;
+  --color-dark-green-600: #00f882;
+  --color-dark-green-700: #10ffa4;
+  --color-dark-green-800: #7bffc0;
+  --color-dark-green-900: #b6ffda;
   --color-dark-negative-100: #48050c;
   --color-dark-negative-200: #5e080d;
   --color-dark-negative-300: #740b0d;
@@ -150,6 +159,15 @@
   --color-dark-warning-700: #fde1a1;
   --color-dark-warning-800: #fdeec3;
   --color-dark-warning-900: #fef8e1;
+  --color-light-green-100: #b6ffda;
+  --color-light-green-200: #7bffc0;
+  --color-light-green-300: #10ffa4;
+  --color-light-green-400: #00f882;
+  --color-light-green-500: #00d669;
+  --color-light-green-600: #00b450;
+  --color-light-green-700: #00913a;
+  --color-light-green-800: #006f27;
+  --color-light-green-900: #004c19;
   --color-light-negative-100: #fee6e1;
   --color-light-negative-200: #fdcdc4;
   --color-light-negative-300: #faafa3;
@@ -200,6 +218,8 @@
 
   /* ── Surfaces and text ───────────────────────────────────────────────────── */
   --non-interactive-background-brand: #004c19;
+  --non-interactive-background-brand-base: #00d669;
+  --non-interactive-background-brand-light: #004c19;
   --non-interactive-background-contrast: #ededed;
   --non-interactive-background-negative-base: #e93120;
   --non-interactive-background-negative-dark: #fee6e1;
@@ -213,6 +233,7 @@
   --non-interactive-background-warning-base: #fda50d;
   --non-interactive-background-warning-dark: #fef8e1;
   --non-interactive-background-warning-light: #492604;
+  --non-interactive-foreground-brand: #00d669;
   --non-interactive-foreground-contrast: #060805;
   --non-interactive-foreground-negative-base: #f2705f;
   --non-interactive-foreground-negative-dark: #fee6e1;
@@ -1568,7 +1589,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 918 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 920 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -1803,7 +1824,7 @@
   --calendar-day-outside-label: #6a6b69;
   --calendar-day-range-background: #7bffc0;
   --calendar-day-range-label: #060805;
-  --calendar-day-today-label: #0e7118;
+  --calendar-day-today-label: #006f27;
   --calendar-title: #060805;
   --calendar-weekday: #6a6b69;
   --card-filled-background: #ededed;
@@ -1834,15 +1855,15 @@
   --checkbox-off-hover-edge: #747573;
   --checkbox-off-pressed-box: #ededed;
   --checkbox-off-pressed-edge: #747573;
-  --checkbox-on-edge: #0e7118;
+  --checkbox-on-edge: #006f27;
   --checkbox-on-focus-focus-ring: #006f27;
   --chip-focus-ring: #747573;
-  --chip-selected-default-edge: #0e7118;
-  --chip-selected-disabled-edge: #0e7118;
-  --chip-selected-focus-edge: #0e7118;
+  --chip-selected-default-edge: #006f27;
+  --chip-selected-disabled-edge: #006f27;
+  --chip-selected-focus-edge: #006f27;
   --chip-selected-focus-focus-ring: #006f27;
-  --chip-selected-hover-edge: #0e7118;
-  --chip-selected-pressed-edge: #0e7118;
+  --chip-selected-hover-edge: #006f27;
+  --chip-selected-pressed-edge: #006f27;
   --chip-unselected-default-label: #171717;
   --chip-unselected-default-outline: #fcfcfc;
   --chip-unselected-disabled-label: #171717;
@@ -1856,7 +1877,7 @@
   --combobox-option-active-background: #7bffc0;
   --combobox-option-active-check: #060805;
   --combobox-option-active-label: #060805;
-  --combobox-option-check: #0e7118;
+  --combobox-option-check: #006f27;
   --combobox-option-default-label: #060805;
   --combobox-empty: #6a6b69;
   --combobox-listbox-background: #ededed;
@@ -1887,7 +1908,7 @@
   --dropzone-help: #6a6b69;
   --dropzone-icon: #171717;
   --dropzone-over-background: #ededed;
-  --dropzone-over-edge: #0e7118;
+  --dropzone-over-edge: #006f27;
   --dropzone-title: #060805;
   --empty-state-body: #171717;
   --empty-state-title: #060805;
@@ -2087,6 +2108,7 @@
   --menu-pressed-label: #060805;
   --menu-pressed-sub-label: #060805;
   --non-interactive-background-brand: #b6ffda;
+  --non-interactive-background-brand-light: #7bffc0;
   --non-interactive-background-contrast: #060805;
   --non-interactive-background-negative-dark: #48050c;
   --non-interactive-background-negative-light: #fdcdc4;
@@ -2097,6 +2119,7 @@
   --non-interactive-background-tertiary: #d3d9d5;
   --non-interactive-background-warning-dark: #492604;
   --non-interactive-background-warning-light: #fdeec3;
+  --non-interactive-foreground-brand: #006f27;
   --non-interactive-foreground-contrast: #fcfcfc;
   --non-interactive-foreground-negative-base: #ae1b13;
   --non-interactive-foreground-negative-dark: #48050c;
@@ -2201,7 +2224,7 @@
   --projects-pressed-outline: #00913a;
   --projects-pressed-sub-label: #454545;
   --quote-cite: #6a6b69;
-  --quote-rule: #0e7118;
+  --quote-rule: #006f27;
   --quote-text: #060805;
   --radio-label: #171717;
   --radio-off-default-box: #fcfcfc;
@@ -2212,7 +2235,7 @@
   --radio-off-hover-edge: #747573;
   --radio-off-pressed-box: #ededed;
   --radio-off-pressed-edge: #747573;
-  --radio-on-edge: #0e7118;
+  --radio-on-edge: #006f27;
   --radio-on-focus-focus-ring: #006f27;
   --rating-focus-ring: #006f27;
   --rating-on: #7a4805;
@@ -2277,16 +2300,16 @@
   --sparkline-negative: #ae1b13;
   --sparkline-neutral: #6a6b69;
   --sparkline-positive: #0e7118;
-  --spinner-arc: #0e7118;
+  --spinner-arc: #006f27;
   --spinner-track: #d3d9d5;
   --stat-delta-negative: #ae1b13;
   --stat-delta-neutral: #6a6b69;
   --stat-delta-positive: #0e7118;
   --stat-label: #171717;
   --stat-value: #060805;
-  --step-current-edge: #0e7118;
+  --step-current-edge: #006f27;
   --step-current-label: #060805;
-  --step-current-number: #0e7118;
+  --step-current-number: #006f27;
   --step-done-label: #171717;
   --step-upcoming-label: #6a6b69;
   --step-upcoming-number: #6a6b69;
@@ -2304,7 +2327,7 @@
   --switch-off-hover-track: #c2c7c3;
   --switch-off-pressed-thumb: #171717;
   --switch-off-pressed-track: #999999;
-  --switch-on-edge: #0e7118;
+  --switch-on-edge: #006f27;
   --switch-on-focus-focus-ring: #006f27;
   --tab-item-selected-default-label: #060805;
   --tab-item-selected-default-underline: #00913a;
@@ -2326,7 +2349,7 @@
   --tab-item-unselected-pressed-label: #171717;
   --tab-item-unselected-pressed-underline: #999999;
   --table-item-highlighted-sub-label: #060805;
-  --table-item-selected-row-edge: #0e7118;
+  --table-item-selected-row-edge: #006f27;
   --table-item-sort-focus-ring: #747573;
   --table-item-sub-label: #6a6b69;
   --table-row-divider: #e0e3e1;
@@ -2447,7 +2470,7 @@
   --thumbs-shade: #fcfcfc;
   --thumbs-slot: #ededed;
   --timeline-item-body: #171717;
-  --timeline-item-current-dot: #0e7118;
+  --timeline-item-current-dot: #006f27;
   --timeline-item-line: #d3d9d5;
   --timeline-item-time: #6a6b69;
   --timeline-item-title: #060805;
@@ -2475,20 +2498,20 @@
   --toggle-off-pressed-icon: #006f27;
   --toggle-off-pressed-label: #171717;
   --toggle-off-pressed-outline: #fcfcfc;
-  --toggle-on-default-edge: #0e7118;
+  --toggle-on-default-edge: #006f27;
   --toggle-on-default-icon: #171717;
   --toggle-on-default-outline: #fcfcfc8f;
-  --toggle-on-disabled-edge: #0e7118;
+  --toggle-on-disabled-edge: #006f27;
   --toggle-on-disabled-icon: #171717;
   --toggle-on-disabled-outline: #fcfcfc8f;
-  --toggle-on-focus-edge: #0e7118;
+  --toggle-on-focus-edge: #006f27;
   --toggle-on-focus-focus-ring: #006f27;
   --toggle-on-focus-icon: #171717;
   --toggle-on-focus-outline: #fcfcfc8f;
-  --toggle-on-hover-edge: #0e7118;
+  --toggle-on-hover-edge: #006f27;
   --toggle-on-hover-icon: #171717;
   --toggle-on-hover-outline: #fcfcfc8f;
-  --toggle-on-pressed-edge: #0e7118;
+  --toggle-on-pressed-edge: #006f27;
   --toggle-on-pressed-outline: #fcfcfc8f;
   --toolbar-background: #ededed;
   --toolbar-edge: #d3d9d5;
@@ -3009,6 +3032,7 @@
   --menu-pressed-label: #ededed;
   --menu-pressed-sub-label: #ededed;
   --non-interactive-background-brand: #004c19;
+  --non-interactive-background-brand-light: #004c19;
   --non-interactive-background-contrast: #ededed;
   --non-interactive-background-negative-dark: #fee6e1;
   --non-interactive-background-negative-light: #48050c;
@@ -3019,6 +3043,7 @@
   --non-interactive-background-tertiary: #3a3a3a;
   --non-interactive-background-warning-dark: #fef8e1;
   --non-interactive-background-warning-light: #492604;
+  --non-interactive-foreground-brand: #00d669;
   --non-interactive-foreground-contrast: #060805;
   --non-interactive-foreground-negative-base: #f2705f;
   --non-interactive-foreground-negative-dark: #fee6e1;
