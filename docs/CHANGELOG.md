@@ -2,6 +2,10 @@
 
 What changed each time I merged into `master` and put rost.build live. Newest first. The commits have the details; this is what it means for a component or an app.
 
+## 2026-12-02
+
+- **The skill works outside an app, and the tokens are on rost.build.** `https://rost.build/tokens.css` and `https://rost.build/brands.css` serve the same files as `tokens/`. The skill now says how to make a page that has no build step look like Rost, a single HTML file or an artifact: link the tokens, take a component's CSS and class names from `/r/<id>.json`. It also says to use Rost when a tool finds no design system among claude.ai artifacts, which is what sent another session of mine looking in the wrong place. I keep a copy in `~/.claude/skills/` so every session has it.
+
 ## 2026-11-30
 
 - **The docs said three things were still open that weren't.** Badge's dots and InlineBanner's icons have been masks in theme colours since 2026-10-31, and Thumbs and the illustrations have read in light since then too. Token coverage and the roadmap still listed them as open. They don't any more. The only picture with its colour baked in is Rost's own logo in Navigation's example.

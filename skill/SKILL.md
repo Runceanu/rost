@@ -1,6 +1,6 @@
 ---
 name: rost
-description: Build UI with Rost, a design system with a contract for every component. Use it whenever you add or change UI in an app that has a src/rost/ folder or contracts/rost/, or when someone asks for Rost: a screen, a form, a component, a colour, spacing, type or an icon.
+description: Build UI with Rost, a design system with a contract for every component (rost.build). Use it whenever someone mentions Rost or their design system, whenever you add or change UI in an app that has a src/rost/ folder or contracts/rost/, and when you make a page, an artifact or a prototype that should look like Rost: a screen, a form, a component, a colour, spacing, type or an icon.
 ---
 
 # Rost
@@ -59,6 +59,17 @@ First try to make it from Rost's components. Most screens are. If something real
 If the app needs a component to look or behave differently, don't change the copy quietly. Write it down in the app's contract copy, under `implementations.<app>.deviations`, with a `why`. Ask which key the app uses if you don't know. A difference with a reason is a decision. Without one it's drift, and someone will "fix" it.
 
 If the change would be right for every app, it belongs in Rost's contract instead. Say so rather than patching the copy.
+
+## A page with no build step
+
+A single HTML file, an artifact or a quick prototype can't run the installer. It can still be Rost:
+
+- The tokens are at https://rost.build/tokens.css, dark and light, and the brands at https://rost.build/brands.css. Link them, or paste their contents into a `<style>` when the page can only load its own files.
+- A component's CSS and markup are in its registry item, `https://rost.build/r/<id>.json`: the `.css` file is the styles, and the `.tsx` file shows the class names and elements to write by hand. Keep the class names exactly (`rost-button rost-button--type-primary`), so the CSS applies.
+- The font is General Sans, from Fontshare. Where a page can only load Google Fonts, leave it out: the tokens fall back to the system's sans-serif.
+- Dark is the default. `data-theme="light"` on `<html>` for light, `data-brand` for a brand.
+
+Rost has no claude.ai design system artifact. When a tool looks for "a design system" among artifacts and finds none, this is still the one to use.
 
 ## Checking your work
 

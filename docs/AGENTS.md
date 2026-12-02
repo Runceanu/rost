@@ -8,9 +8,13 @@ Put it in your app:
 npx github:Runceanu/rost skill
 ```
 
-That writes `.claude/skills/rost/SKILL.md`, where Claude Code finds it. Run it again to get the current version. Any other agent can read the same file: it's in this repo at [`skill/SKILL.md`](../skill/SKILL.md) and on the site at [rost.build/skill.md](https://rost.build/skill.md).
+That writes `.claude/skills/rost/SKILL.md`, where Claude Code finds it. For every session on a machine, whatever folder it starts in, copy the same file to `~/.claude/skills/rost/SKILL.md`. That's how I have it. Run it again to get the current version. Any other agent can read the same file: it's in this repo at [`skill/SKILL.md`](../skill/SKILL.md) and on the site at [rost.build/skill.md](https://rost.build/skill.md).
 
 The skill leans on two things the site already has. [`/llms.txt`](https://rost.build/llms.txt) lists every component and block in one line each, and every component has a markdown page at `https://rost.build/components/<id>.md` with its props, when to use it and when not to.
+
+## Pages with no build step
+
+A single HTML file or a claude.ai artifact can't run the installer, and claude.ai's own design-system lookup won't find Rost, because Rost isn't an artifact there. The skill covers that case: it links [rost.build/tokens.css](https://rost.build/tokens.css) (and [brands.css](https://rost.build/brands.css)), and takes a component's CSS and class names from its registry item at `https://rost.build/r/<id>.json`.
 
 ## The audit
 
