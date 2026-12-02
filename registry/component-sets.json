@@ -100,7 +100,8 @@
       { "nodeId": "765:4", "name": "icons/plus", "width": 24, "height": 24 },
       { "nodeId": "765:8", "name": "icons/minus", "width": 24, "height": 24 },
       { "nodeId": "765:13", "name": "icons/search", "width": 24, "height": 24 },
-      { "nodeId": "765:17", "name": "icons/star", "width": 24, "height": 24 }
+      { "nodeId": "765:17", "name": "icons/star", "width": 24, "height": 24 },
+      { "nodeId": "208:84", "name": "icons/lock", "width": 24, "height": 24 }
     ]
   },
   "icon-button": {

@@ -4,6 +4,7 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 
 ## 2026-12-02
 
+- **A lock icon.** Icon has `lock` now, 23 glyphs. It was in Figma already, drawn for Input, but sat in a frame of its own outside the Icons set and never made it into code. I moved it into the set, same node, so Input's 18 instances of it didn't change. The accounting app's own Icon was there only for this lock.
 - **The skill works outside an app, and the tokens are on rost.build.** `https://rost.build/tokens.css` and `https://rost.build/brands.css` serve the same files as `tokens/`. The skill now says how to make a page that has no build step look like Rost, a single HTML file or an artifact: link the tokens, take a component's CSS and class names from `/r/<id>.json`. It also says to use Rost when a tool finds no design system among claude.ai artifacts, which is what sent another session of mine looking in the wrong place. I keep a copy in `~/.claude/skills/` so every session has it.
 
 ## 2026-11-30

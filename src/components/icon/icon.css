@@ -85,6 +85,10 @@
   mask-image: url(./svg/drag.svg);
 }
 
+.rost-icon.rost-icon--name-lock {
+  mask-image: url(./svg/lock.svg);
+}
+
 .rost-icon.rost-icon--name-minus {
   mask-image: url(./svg/minus.svg);
 }

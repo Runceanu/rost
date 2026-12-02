@@ -1247,6 +1247,13 @@
       "file": "765-17.png",
       "width": 24,
       "height": 24
+    },
+    {
+      "nodeId": "208:84",
+      "name": "icons/lock",
+      "file": "208-84.png",
+      "width": 24,
+      "height": 24
     }
   ],
   "testimonials-pics": [

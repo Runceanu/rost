@@ -51,7 +51,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [EmptyState](components/empty-state.md) | What a screen says when there's nothing on it yet. One of Rost's drawings, a line saying why, a sentence on what to do, and the button that does it. | `review` | `proposed` | · |
 | [Fieldset](components/fieldset.md) | A question with its choices: the question in medium paragraph type, the Radios or Checkboxes under it, and a line of help. | `review` | `proposed` | · |
 | [Figure](components/figure.md) | A picture, a chart or a drawing with a line about it underneath: the media on a grey plate with 12px corners, the caption in label type. | `review` | `proposed` | · |
-| [Icon](components/icon.md) | One of Rost's 22 glyphs, 24px, in the colour of the text around it. | `review` | `proposed` | · |
+| [Icon](components/icon.md) | One of Rost's 23 glyphs, 24px, in the colour of the text around it. | `review` | `proposed` | · |
 | [IconButton](components/icon-button.md) | A round button with only an icon, including a Project type for sitting on top of images. | `review` | `agreed` | Portfolio site |
 | [Illustration](components/illustration.md) | One of Rost's 24 small drawings, 72px, in two greys and a green that follow the theme. | `review` | `proposed` | · |
 | [InlineBanner](components/inline-banner.md) | A filled status pill with an icon and a label, in four statuses and two sizes. | `stable` | `agreed` | Portfolio site, Accounting app |

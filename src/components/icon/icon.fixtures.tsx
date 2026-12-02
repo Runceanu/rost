@@ -24,6 +24,7 @@ export const fixtures = [
   { node: '136:68', name: 'icons/scroll', element: <span style={tint}><Icon name="scroll" /></span> },
   { node: '765:13', name: 'icons/search', element: <span style={tint}><Icon name="search" /></span> },
   { node: '765:17', name: 'icons/star', element: <span style={tint}><Icon name="star" /></span> },
+  { node: '208:84', name: 'icons/lock', element: <span style={tint}><Icon name="lock" /></span> },
   { node: '93:784', name: 'icons/up-left', element: <span style={tint}><Icon name="up-left" /></span> },
   { node: '93:780', name: 'icons/up-right', element: <span style={tint}><Icon name="up-right" /></span> },
 ]

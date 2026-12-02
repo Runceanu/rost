@@ -1,5 +1,5 @@
 {
-  "$comment": "Every icon in UI Kit v01 (page 41:372), 24x24. Only 'lock' has been exported to code so far.",
+  "$comment": "Every icon in UI Kit v01 (page 41:372), 24x24. The ones in Rost's Icon are listed in contracts/icon.contract.yaml.",
   "size": "24x24",
   "icons": {
     "alarm": {
