@@ -135993,8 +135993,7 @@
                  "fontSize": "$typography-label-font-size",
                  "fontWeight": "$typography-label-font-weight-medium",
                  "lineHeight": 1.167,
-                 "letterSpacing": "$typography-label-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-label-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136109,8 +136108,7 @@
                  "fontSize": "$typography-body-font-size",
                  "fontWeight": "$typography-body-font-weight-medium",
                  "lineHeight": 1.375,
-                 "letterSpacing": "$typography-body-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-body-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136238,8 +136236,7 @@
                  "fontSize": "$typography-label-font-size",
                  "fontWeight": "$typography-label-font-weight-medium",
                  "lineHeight": 1.167,
-                 "letterSpacing": "$typography-label-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-label-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136342,8 +136339,7 @@
                  "fontSize": "$typography-body-font-size",
                  "fontWeight": "$typography-body-font-weight-medium",
                  "lineHeight": 1.375,
-                 "letterSpacing": "$typography-body-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-body-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136471,8 +136467,7 @@
                  "fontSize": "$typography-label-font-size",
                  "fontWeight": "$typography-label-font-weight-medium",
                  "lineHeight": 1.167,
-                 "letterSpacing": "$typography-label-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-label-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136575,8 +136570,7 @@
                  "fontSize": "$typography-body-font-size",
                  "fontWeight": "$typography-body-font-weight-medium",
                  "lineHeight": 1.375,
-                 "letterSpacing": "$typography-body-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-body-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136704,8 +136698,7 @@
                  "fontSize": "$typography-label-font-size",
                  "fontWeight": "$typography-label-font-weight-medium",
                  "lineHeight": 1.167,
-                 "letterSpacing": "$typography-label-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-label-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -136808,8 +136801,7 @@
                  "fontSize": "$typography-body-font-size",
                  "fontWeight": "$typography-body-font-weight-medium",
                  "lineHeight": 1.375,
-                 "letterSpacing": "$typography-body-letter-spacing",
-                 "textAlign": "center"
+                 "letterSpacing": "$typography-body-letter-spacing"
                 }
                ],
                "width": "fit_content",
@@ -162566,7 +162558,7 @@
                       24
                      ],
                      "geometry": "M9.29307 5.29308C9.6836 4.90257 10.3166 4.90256 10.7071 5.29308L16.0001 10.5861C16.7809 11.3671 16.781 12.6332 16.0001 13.4142L10.7071 18.7071C10.3167 19.0976 9.68361 19.0975 9.29307 18.7071C8.90255 18.3166 8.90255 17.6836 9.29307 17.2931L14.586 12.0001L9.29307 6.70715C8.90255 6.31662 8.90255 5.68361 9.29307 5.29308Z",
-                     "fill": "#dce0dd"
+                     "fill": "#e2e5e3"
                     }
                    ],
                    "width": 20,
@@ -176051,7 +176043,7 @@
              "name": "Skeleton/shape=text",
              "fill": "$skeleton-background",
              "cornerRadius": "$spacing-radius-xsmall",
-             "opacity": 0.996892,
+             "opacity": 0.995752,
              "layout": "none",
              "width": 240,
              "height": 12,
@@ -176081,7 +176073,7 @@
              "name": "Skeleton/shape=circle",
              "fill": "$skeleton-background",
              "cornerRadius": "$spacing-radius-full",
-             "opacity": 0.987278,
+             "opacity": 0.985021,
              "layout": "none",
              "width": 40,
              "height": 40,
@@ -176111,7 +176103,7 @@
              "name": "Skeleton/shape=block",
              "fill": "$skeleton-background",
              "cornerRadius": "$spacing-radius-medium",
-             "opacity": 0.974044,
+             "opacity": 0.970816,
              "layout": "none",
              "width": 240,
              "height": 80,
@@ -176956,10 +176948,10 @@
                "strokeWidth": "$spacing-outline-medium",
                "strokeAlignment": "inner",
                "layout": "none",
-               "width": 21.86,
-               "height": 21.86,
-               "x": -2.93,
-               "y": -2.93
+               "width": 20.5,
+               "height": 20.5,
+               "x": -2.25,
+               "y": -2.25
               }
              ],
              "width": 16,
@@ -177013,10 +177005,10 @@
                "strokeWidth": "$spacing-outline-medium",
                "strokeAlignment": "inner",
                "layout": "none",
-               "width": 28.18,
-               "height": 28.18,
-               "x": -4.09,
-               "y": -4.09
+               "width": 27.32,
+               "height": 27.32,
+               "x": -3.66,
+               "y": -3.66
               }
              ],
              "width": 20,

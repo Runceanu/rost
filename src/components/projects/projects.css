@@ -12,6 +12,9 @@
   padding-top: var(--spacing-gap-large);
   padding-bottom: var(--spacing-gap-large);
   padding-left: var(--spacing-gap-none);
+  transition-property: padding-left;
+  transition-duration: var(--motion-duration-base);
+  transition-timing-function: var(--motion-easing-out);
   padding-right: var(--spacing-gap-none);
   text-decoration: none;
   color: inherit;
@@ -46,7 +49,9 @@
 }
 
 .rost-projects__text {
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0px;
+  white-space: normal;
   font-family: var(--font-family-base);
   font-weight: var(--typography-sub-headline-font-weight-medium);
   line-height: var(--typography-sub-headline-line-height);
@@ -269,4 +274,8 @@
 
 .rost-projects.rost-projects--state-locked .rost-projects__dot {
   background: var(--projects-locked-dot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rost-projects { transition-duration: 0s; }
 }

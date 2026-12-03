@@ -341,12 +341,6 @@ guidance:
       I'd rather use `aria-disabled="true"` with a short reason nearby than `disabled`. `disabled` drops the button out of the tab order and nobody can find out why it doesn't work.
   content: |-
     A verb, sentence case, two or three words. "Save changes", not "OK" or "SUBMIT". Say what will happen. An icon has to match the words: an arrow pointing left only on "Back".
-deviations:
-  - what: |-
-      Figma has Button twice: the set at 20:14 (PillButton, with a `leading` icon slot that's off by default) and the one at 39:38 (Button, label only). Rost has one Button with an optional icon, built from 20:14.
-    why: |-
-      They have the same height, types, states and tokens. The other differences were layer names (`text` against `label`) and the Primary stroke, which is an inset shadow here because it takes no space. 20:14's screenshots all match; 39:38's came back empty. Merged on 2026-10-23.
-    raisedWithDesign: false
 implementations:
   portfolio-site:
     component: src/rost/button/Button.tsx
@@ -356,7 +350,7 @@ implementations:
           On a phone the homepage hero's two Buttons stretch to the full width of the column. Under 420px the nav drops its Book an intro Button, which every page has in its own body.
         why: |-
           Two hugging buttons side by side don't fit a phone, and the nav's three Buttons need 384px. Rost's Button doesn't shrink, so the layout gives way instead.
-        raisedWithDesign: false
+        raisedWithDesign: true
   accounting-app:
     component: src/rost/button/Button.tsx
     root: .rost-button

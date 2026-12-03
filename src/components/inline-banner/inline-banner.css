@@ -6,6 +6,7 @@
 
 .rost-inline-banner {
   display: inline-flex;
+  max-width: 100%;
   vertical-align: middle;
   align-items: center;
   position: relative;
@@ -31,14 +32,16 @@
   justify-content: center;
   align-items: center;
   display: flex;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0px;
   position: relative;
 }
 
 .rost-inline-banner__text {
-  flex-shrink: 0;
-  white-space: nowrap;
-  text-align: center;
+  flex-shrink: 1;
+  min-width: 0px;
+  white-space: normal;
+  text-align: left;
   position: relative;
   font-family: var(--font-family-base);
   color: var(--non-interactive-foreground-secondary);

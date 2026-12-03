@@ -50,7 +50,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - `outline`: The divider under the row.
 - `left`
 - `number`: At least two digits wide, the width of Figma's "00". Figma hugs the digits, and in General Sans a "1" is narrower than a "0" (it has no tabular figures), so a row numbered "01" pulled its name about 3px left of the rest.
-- `text`: The name.
+- `text`: The name. One line when it fits; a name too long for the row wraps, at the same size.
 - `icons-lock` (optional): Locked only, after the name. Figma's lock, drawn as a mask in the lock colour.
 - `badge` (optional): Disabled only, after the name. The pill is the Badge component.
 - `right`
@@ -90,8 +90,8 @@ The name is the client or the product, as people know it. Details are a word or 
 
 | App | What | Why | Taken to design |
 |---|---|---|---|
-| Portfolio site | The last row in the Work list has no line at rest; hover and press still draw it. The 16px slide takes `motion/duration/base` with `motion/easing/out`. | The list ends at the footer, and a line there reads as a stray border. Motion isn't in the contract. | not yet |
-| Portfolio site | Under 768px the Work list hides the right side (industry, type and period), and a name too long for the row wraps instead of staying on one line. The name keeps `typography/sub-headline` at every width. | A phone has no room for both sides, and a 40px name like Paladin Software doesn't fit on one line there. Shrinking the type would leave Rost's scale. | not yet |
+| Portfolio site | The last row in the Work list has no line at rest; hover and press still draw it. | The list ends at the footer, and a line there reads as a stray border. Decided on 2026-12-03: it stays the site's. | yes |
+| Portfolio site | Under 768px the Work list hides the right side (industry, type and period). | A phone has no room for both sides, and the name matters more. Decided on 2026-12-03: it stays the site's. | yes |
 
 ## Tokens
 
@@ -100,6 +100,8 @@ Every token this component uses, across all its variants.
 | Token | Resolves to |
 |---|---|
 | `font-family/base` | `'General Sans Variable'` |
+| `motion/duration/base` | `200ms` |
+| `motion/easing/out` | `ease-out` |
 | `opacity/gentle` | `0.24` |
 | `projects/default/label` | `#d3d9d5` |
 | `projects/default/number` | `#999` |

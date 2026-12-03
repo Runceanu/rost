@@ -58,7 +58,7 @@ elements:
         token: opacity/medium
         value: "0.48"
         notes: |-
-          The one dim for every hero, decided on 2026-10-18. Figma still says 32% (`opacity/mild`), I went with 0.48. What you see is opacity times the colour underneath, so this only works together with the frame's #171717.
+          The one dim for every hero, decided on 2026-10-18. Figma's media slot is bound to `opacity/medium` too, since 2026-12-03. What you see is opacity times the colour underneath, so this only works together with the frame's #171717.
   content:
     notes: The slot for what sits on top of the artwork. It fills the frame and is never dimmed.
     styles:
@@ -73,7 +73,7 @@ implementations:
           Each case study makes the hero full-bleed (`width: 100vw`, negative margin) and brings its own artwork, sized and positioned for that collage.
         why: |-
           The page has side padding and the hero ignores it. Where the artwork sits is content, not the component.
-        raisedWithDesign: false
+        raisedWithDesign: true
 guidance:
   status: agreed
   use:
@@ -90,8 +90,3 @@ guidance:
     contrast: check the text against the dimmed artwork, not the colour underneath.
     motion: |-
       the pinned effect switches off with `prefers-reduced-motion`.
-deviations:
-  - what: |-
-      The artwork is dimmed with `opacity/medium` (0.48) on a #171717 frame. Figma's node says 32% (`opacity/mild`).
-    why: I set one dim for every case study on 2026-10-18. What you see is opacity times what's underneath, and three heroes looked darker at the same opacity. Figma never caught up.
-    raisedWithDesign: false

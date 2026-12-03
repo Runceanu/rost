@@ -6,10 +6,10 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2414 | 60% | Uses a token, and the check tests it. |
+| Has a token | 2418 | 59% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 955 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 451 | 11% | A root size that is just the Figma frame. Written down, not checked. |
+| How Figma builds it | 956 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| Figma frame size | 459 | 11% | A root size that is just the Figma frame. Written down, not checked. |
 | No token, on purpose | 161 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 71 | 2% | No token and no reason. Each one needs a decision from me. |
 
@@ -51,7 +51,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Icon](components/icon.md) | 6 | · | 3 | 3 | 23 | 1 |
 | [IconButton](components/icon-button.md) | 87 | · | 32 | 7 | 6 | 2 |
 | [Illustration](components/illustration.md) | 5 | · | 6 | · | · | · |
-| [InlineBanner](components/inline-banner.md) | 48 | · | 38 | · | 8 | · |
+| [InlineBanner](components/inline-banner.md) | 48 | · | 38 | 3 | 8 | · |
 | [Input](components/input.md) | 155 | · | 35 | 20 | 4 | 3 |
 | [Kbd](components/kbd.md) | 12 | · | 4 | 1 | 1 | 1 |
 | [Legend](components/legend.md) | 25 | · | 7 | 2 | · | · |
@@ -69,7 +69,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Popover](components/popover.md) | 9 | · | 3 | 7 | 1 | 1 |
 | [Progress](components/progress.md) | 9 | · | 6 | 1 | · | · |
 | [ProgressRing](components/progress-ring.md) | 10 | · | 5 | 5 | · | · |
-| [Projects](components/projects.md) | 77 | · | 33 | 8 | 5 | 4 |
+| [Projects](components/projects.md) | 79 | · | 34 | 10 | 5 | 4 |
 | [Quote](components/quote.md) | 19 | · | 5 | 2 | · | · |
 | [Radio](components/radio.md) | 39 | · | 14 | 9 | 1 | 1 |
 | [Rating](components/rating.md) | 6 | · | 19 | 9 | 2 | 1 |
@@ -92,11 +92,11 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Tabs](components/tabs.md) | · | · | 2 | 1 | 1 | · |
 | [Tag](components/tags.md) | 26 | · | 13 | 3 | · | 1 |
 | [TestimonialPicture](components/testimonials-pics.md) | 2 | · | 8 | 1 | · | · |
-| [Testimonials](components/testimonials.md) | 81 | · | 37 | 13 | 2 | 4 |
+| [Testimonials](components/testimonials.md) | 83 | · | 37 | 15 | 2 | 4 |
 | [Text](components/text.md) | 45 | · | · | 7 | · | 3 |
 | [Textarea](components/textarea.md) | 72 | · | 21 | 9 | 2 | 2 |
 | [Thumb effect](components/effect-thumb.md) | 1 | · | · | · | · | · |
-| [Thumbs](components/thumbs.md) | 77 | · | 51 | 9 | 6 | 5 |
+| [Thumbs](components/thumbs.md) | 77 | · | 51 | 10 | 6 | 5 |
 | [Timeline](components/timeline.md) | 2 | · | 2 | 1 | · | · |
 | [TimelineItem](components/timeline-item.md) | 37 | · | 12 | 2 | · | · |
 | [Toast](components/toast.md) | 18 | · | 7 | 1 | 2 | 1 |

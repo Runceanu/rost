@@ -225,4 +225,4 @@ implementations:
           Drawn as a `<span>` (`as="span"`) in the case-study meta, with no hover, press or cursor.
         why: |-
           Nobody clicks those. The guidance says a static topic is a Tag, but the site's design has the outlined chip there, so I kept the look and took the states off.
-        raisedWithDesign: false
+        raisedWithDesign: true

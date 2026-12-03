@@ -43,6 +43,9 @@ elements:
       padding-top: { token: spacing/gap/large, value: 24px }
       padding-bottom: { token: spacing/gap/large, value: 24px }
       padding-left: { token: spacing/gap/none, value: 0px }
+      transition-property: { value: padding-left, assert: false }
+      transition-duration: { token: motion/duration/base, value: 200ms, notes: "The 16px slide on hover and press eases in rather than jumping." }
+      transition-timing-function: { token: motion/easing/out, value: ease-out }
       padding-right: { token: spacing/gap/none, value: 0px }
       width:
         value: 976px
@@ -95,7 +98,8 @@ elements:
       align-items: { value: flex-start }
       justify-content: { value: center }
       gap: { token: spacing/gap/2xsmall, value: 4px }
-      white-space: { value: nowrap, assert: false }
+      white-space: { value: normal, assert: false, notes: "The name and job line stay on one line when they fit and wrap on a narrow screen." }
+      min-width: { value: 0px, assert: false }
   text:
     notes: The name.
     styles:
@@ -153,6 +157,11 @@ elements:
       border-width: { token: spacing/outline/medium, value: 2px }
       border-color: { token: testimonials/focus-ring, value: "#999" }
       pointer-events: { value: none, assert: false }
+reducedMotion:
+  notes: "It jumps for someone who asks for less motion."
+  elements:
+    root:
+      transition-duration: { value: 0s, assert: false }
 variants:
   - when: { expanded: true }
     elements:
@@ -290,17 +299,12 @@ implementations:
           The open quote is `non-interactive/foreground/tertiary`, with key phrases in `non-interactive/foreground/primary`. Figma has the whole quote in `non-interactive/foreground/secondary`.
         why: |-
           I pick out what matters in each quote, the same way the footer headline does. It's an editorial choice on the site, not a change to the component.
-        raisedWithDesign: false
+        raisedWithDesign: true
       - what: |-
-          Under 768px the name and job line wrap instead of staying on one line. The last row has no line at rest.
+          The last row has no line at rest; hover, press and opening still draw it.
         why: |-
-          Figma only has the desktop row, and a long job title runs off a phone screen. The list ends at the next section.
-        raisedWithDesign: false
-      - what: |-
-          The 16px slide on hover, press and opening takes `motion/duration/base` with `motion/easing/out`, the same as the Work list's projects.
-        why: |-
-          Without it the row jumps. Motion isn't in the contract yet, so it's the site's, and it matches Projects'.
-        raisedWithDesign: false
+          The list ends at the next section, and a line there reads as a stray border. Decided on 2026-12-03: it stays the site's.
+        raisedWithDesign: true
 guidance:
   status: agreed
   use:

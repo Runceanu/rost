@@ -42,6 +42,9 @@ elements:
       padding-top: { token: spacing/gap/large, value: 24px }
       padding-bottom: { token: spacing/gap/large, value: 24px }
       padding-left: { token: spacing/gap/none, value: 0px }
+      transition-property: { value: padding-left, assert: false }
+      transition-duration: { token: motion/duration/base, value: 200ms, notes: "The 16px slide on hover and press eases in rather than jumping." }
+      transition-timing-function: { token: motion/easing/out, value: ease-out }
       padding-right: { token: spacing/gap/none, value: 0px }
       text-decoration: { value: none, assert: false, notes: "It's a link. The whole row is the target." }
       color: { value: inherit, assert: false }
@@ -77,9 +80,11 @@ elements:
       font-size: { token: typography/label/font-size, value: 12px }
       letter-spacing: { token: typography/label/letter-spacing, value: 0px }
   text:
-    notes: The name.
+    notes: "The name. One line when it fits; a name too long for the row wraps, at the same size."
     styles:
-      flex-shrink: { value: "0", assert: false }
+      flex-shrink: { value: "1", assert: false }
+      min-width: { value: 0px, assert: false }
+      white-space: { value: normal, assert: false }
       font-family: { token: font-family/base, value: "'General Sans Variable'" }
       font-weight: { token: typography/sub-headline/font-weight/medium, value: "500" }
       line-height: { token: typography/sub-headline/line-height, value: 48px }
@@ -160,6 +165,11 @@ elements:
       border-width: { token: spacing/outline/medium, value: 2px }
       border-color: { token: projects/focus-ring, value: "#999" }
       pointer-events: { value: none, assert: false }
+reducedMotion:
+  notes: "It jumps for someone who asks for less motion."
+  elements:
+    root:
+      transition-duration: { value: 0s, assert: false }
 variants:
   - when: { state: Default }
     figmaNode: "100:184"
@@ -263,15 +273,15 @@ implementations:
     root: .rost-projects
     deviations:
       - what: |-
-          The last row in the Work list has no line at rest; hover and press still draw it. The 16px slide takes `motion/duration/base` with `motion/easing/out`.
+          The last row in the Work list has no line at rest; hover and press still draw it.
         why: |-
-          The list ends at the footer, and a line there reads as a stray border. Motion isn't in the contract.
-        raisedWithDesign: false
+          The list ends at the footer, and a line there reads as a stray border. Decided on 2026-12-03: it stays the site's.
+        raisedWithDesign: true
       - what: |-
-          Under 768px the Work list hides the right side (industry, type and period), and a name too long for the row wraps instead of staying on one line. The name keeps `typography/sub-headline` at every width.
+          Under 768px the Work list hides the right side (industry, type and period).
         why: |-
-          A phone has no room for both sides, and a 40px name like Paladin Software doesn't fit on one line there. Shrinking the type would leave Rost's scale.
-        raisedWithDesign: false
+          A phone has no room for both sides, and the name matters more. Decided on 2026-12-03: it stays the site's.
+        raisedWithDesign: true
 guidance:
   status: agreed
   use:

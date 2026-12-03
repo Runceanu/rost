@@ -12,6 +12,9 @@
   padding-top: var(--spacing-gap-large);
   padding-bottom: var(--spacing-gap-large);
   padding-left: var(--spacing-gap-none);
+  transition-property: padding-left;
+  transition-duration: var(--motion-duration-base);
+  transition-timing-function: var(--motion-easing-out);
   padding-right: var(--spacing-gap-none);
 }
 
@@ -62,7 +65,8 @@
   align-items: flex-start;
   justify-content: center;
   gap: var(--spacing-gap-2xsmall);
-  white-space: nowrap;
+  white-space: normal;
+  min-width: 0px;
 }
 
 .rost-testimonials__text {
@@ -357,4 +361,8 @@
 
 .rost-testimonials:has(> .rost-testimonials__top:is(:disabled, [aria-disabled="true"])).rost-testimonials--expanded .rost-testimonials__job-description {
   color: var(--testimonials-disabled-sub-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rost-testimonials { transition-duration: 0s; }
 }

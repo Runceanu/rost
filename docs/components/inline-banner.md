@@ -39,7 +39,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - `slot`
 - `icons-plus`: The glyph, as a mask in its status colour, so it follows the theme. It was an SVG file with its colour in it.
 - `label`
-- `text`
+- `text`: One line when it fits, centred in the label. A label longer than the space wraps, and then it reads from the left.
 - `icons-alarm`: The glyph, as a mask in its status colour, so it follows the theme. It was an SVG file with its colour in it.
 - `icons-positive`: The glyph, as a mask in its status colour, so it follows the theme. It was an SVG file with its colour in it.
 - `icons-warning`: The glyph, as a mask in its status colour, so it follows the theme. It was an SVG file with its colour in it.
@@ -67,13 +67,6 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 ## Content
 
 One short sentence, no full stop if it's a fragment. Lead with what happened: "Saved just now", "Payment failed: card expired".
-
-## Where code differs on purpose
-
-| App | What | Why | Taken to design |
-|---|---|---|---|
-| Portfolio site | A client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and sits left-aligned instead of staying on one centred line. | It's a disclaimer, not a status, and it's longer than a phone is wide. | not yet |
-| Accounting app | Every banner's label wraps and sits left-aligned on a narrow screen, instead of staying on one centred line. | Its banners are sentences, a due date and an amount, and on a phone one line ran wider than the screen and widened the whole page. | not yet |
 
 ## Tokens
 

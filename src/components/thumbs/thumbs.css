@@ -81,8 +81,9 @@
 }
 
 .rost-thumbs__text {
-  flex-shrink: 0;
-  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0px;
+  white-space: normal;
   position: relative;
   font-family: var(--font-family-base);
   font-weight: var(--typography-title-font-weight-medium);

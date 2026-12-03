@@ -70,7 +70,7 @@ One or two words, sentence case.
 
 | App | What | Why | Taken to design |
 |---|---|---|---|
-| Portfolio site | Drawn as a `<span>` (`as="span"`) in the case-study meta, with no hover, press or cursor. | Nobody clicks those. The guidance says a static topic is a Tag, but the site's design has the outlined chip there, so I kept the look and took the states off. | not yet |
+| Portfolio site | Drawn as a `<span>` (`as="span"`) in the case-study meta, with no hover, press or cursor. | Nobody clicks those. The guidance says a static topic is a Tag, but the site's design has the outlined chip there, so I kept the look and took the states off. | yes |
 
 ## Tokens
 

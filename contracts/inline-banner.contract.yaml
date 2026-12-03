@@ -39,6 +39,7 @@ elements:
   root:
     styles:
       display: { value: inline-flex, assert: false }
+      max-width: { value: 100%, assert: false, notes: "Never wider than where it sits, so a long label wraps instead of widening the page." }
       vertical-align: { value: middle, assert: false }
       align-items: { value: center }
       position: { value: relative, assert: false }
@@ -63,13 +64,16 @@ elements:
       justify-content: { value: center }
       align-items: { value: center }
       display: { value: flex, assert: false }
-      flex-shrink: { value: "0", assert: false }
+      flex-shrink: { value: "1", assert: false }
+      min-width: { value: 0px, assert: false }
       position: { value: relative, assert: false }
   text:
+    notes: "One line when it fits, centred in the label. A label longer than the space wraps, and then it reads from the left."
     styles:
-      flex-shrink: { value: "0", assert: false }
-      white-space: { value: nowrap, assert: false }
-      text-align: { value: center }
+      flex-shrink: { value: "1", assert: false }
+      min-width: { value: 0px, assert: false }
+      white-space: { value: normal, assert: false }
+      text-align: { value: left, assert: false }
       position: { value: relative, assert: false }
       font-family: { token: font-family/base, value: "'General Sans Variable'" }
       color: { token: non-interactive/foreground/secondary, value: "#d3d9d5" }
@@ -232,18 +236,6 @@ implementations:
   portfolio-site:
     component: src/rost/inline-banner/InlineBanner.tsx
     root: .rost-inline-banner
-    deviations:
-      - what: |-
-          A client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and sits left-aligned instead of staying on one centred line.
-        why: |-
-          It's a disclaimer, not a status, and it's longer than a phone is wide.
-        raisedWithDesign: false
   accounting-app:
     component: src/rost/inline-banner/InlineBanner.tsx
     root: .rost-inline-banner
-    deviations:
-      - what: |-
-          Every banner's label wraps and sits left-aligned on a narrow screen, instead of staying on one centred line.
-        why: |-
-          Its banners are sentences, a due date and an amount, and on a phone one line ran wider than the screen and widened the whole page.
-        raisedWithDesign: false

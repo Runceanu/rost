@@ -51,7 +51,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - `content`
 - `title`
 - `number`
-- `text`
+- `text`: The name. One line when it fits; a name too long for the card wraps, at the same size.
 - `bottom`
 - `detail`: Industry, type and period. Figma calls each one a label; the number's label is styled apart, because on hover the two go different colours.
 - `icons-dot`: Figma's 12px `icons/dot`, a 3px dot in the middle. Drawn in CSS so its colour can follow the state.
@@ -86,12 +86,6 @@ The picture fills the card, and the frosted panel sits on its bottom edge with t
 ## Content
 
 The name is the client or the product, as people know it. Details are a word or two each, the period like "2024" or "2023 to 2025".
-
-## Where code differs on purpose
-
-| App | What | Why | Taken to design |
-|---|---|---|---|
-| Portfolio site | Under 480px a name too long for its card wraps instead of staying on one line. It keeps `typography/title` at every width. The /built page does the same at every width. | Names like OneDS Instruments Artboard Creator don't fit a phone-width card on one line, and shrinking the type would leave Rost's scale. | not yet |
 
 ## Tokens
 

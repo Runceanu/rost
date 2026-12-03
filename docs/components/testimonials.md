@@ -84,9 +84,8 @@ The name as the person writes it. The role in a few words. The quote in their wo
 
 | App | What | Why | Taken to design |
 |---|---|---|---|
-| Portfolio site | The open quote is `non-interactive/foreground/tertiary`, with key phrases in `non-interactive/foreground/primary`. Figma has the whole quote in `non-interactive/foreground/secondary`. | I pick out what matters in each quote, the same way the footer headline does. It's an editorial choice on the site, not a change to the component. | not yet |
-| Portfolio site | Under 768px the name and job line wrap instead of staying on one line. The last row has no line at rest. | Figma only has the desktop row, and a long job title runs off a phone screen. The list ends at the next section. | not yet |
-| Portfolio site | The 16px slide on hover, press and opening takes `motion/duration/base` with `motion/easing/out`, the same as the Work list's projects. | Without it the row jumps. Motion isn't in the contract yet, so it's the site's, and it matches Projects'. | not yet |
+| Portfolio site | The open quote is `non-interactive/foreground/tertiary`, with key phrases in `non-interactive/foreground/primary`. Figma has the whole quote in `non-interactive/foreground/secondary`. | I pick out what matters in each quote, the same way the footer headline does. It's an editorial choice on the site, not a change to the component. | yes |
+| Portfolio site | The last row has no line at rest; hover, press and opening still draw it. | The list ends at the next section, and a line there reads as a stray border. Decided on 2026-12-03: it stays the site's. | yes |
 
 ## Tokens
 
@@ -95,6 +94,8 @@ Every token this component uses, across all its variants.
 | Token | Resolves to |
 |---|---|
 | `font-family/base` | `'General Sans Variable'` |
+| `motion/duration/base` | `200ms` |
+| `motion/easing/out` | `ease-out` |
 | `opacity/gentle` | `0.24` |
 | `spacing/gap/2xlarge` | `40px` |
 | `spacing/gap/2xsmall` | `4px` |
