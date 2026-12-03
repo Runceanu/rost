@@ -4,6 +4,7 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 
 ## 2026-12-03
 
+- **The roadmap caught up.** It still said the portfolio site used none of Rost's components. It uses about a dozen, and the accounting app now uses nothing else.
 - **ListRow.** A row in a list you read, not pick: something small at the start (a Badge, an Avatar, an icon), a title over a line of detail, a value at the end and a line under it. It's an `<li>`, so the rows go in a `<ul>`. ListItem is the one you press; this one has nothing to press. The accounting app's payment schedule was drawing its own, and now uses this. Four new variables, `list-row/*`, and a page of its own in Figma. It matches Figma, with no accessibility or contrast findings.
 
 ## 2026-12-02

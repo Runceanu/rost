@@ -63,7 +63,7 @@ Building them turned up four things to fix:
 
 Next:
 
-- **The portfolio site onto Rost's components**, with `npm run add`. It copies a component, what it imports, its contract and the check into an app, and updates them on a second run. The accounting app uses it for Badge, InlineBanner, Divider and Button since 2026-10-22. The portfolio site uses Rost's tokens everywhere now, but none of its components yet. A real `npx rost add` waits until Rost is published to npm.
+- **~~Both apps on Rost's components.~~** Done by 2026-12-03, with `npm run add`. The accounting app draws nothing of its own any more: the last two pieces, its lock icon and the rows of its payment schedule, became Icon's `lock` and ListRow. The portfolio site uses Button, Chips, Divider, Hero Media, Carousel, Projects, Testimonials, TestimonialPicture, Thumbs, Tooltip and a few more. What's left there are sections only that site has (the hero, the footer, the availability bar), and those are pages, not components. A real `npx rost add` waits until Rost is published to npm.
 
 ## Now: make the contracts something I can trust
 
