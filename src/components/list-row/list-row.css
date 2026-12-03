@@ -1,0 +1,55 @@
+/* Generated from contracts/list-row.contract.yaml by bin/build-css.mjs. Don't edit: change the contract and rebuild. */
+
+.rost-list-row, .rost-list-row :where(:not([class*="rost-"]), [class*="rost-list-row__"]) { box-sizing: border-box; margin: 0; }
+.rost-list-row > img, .rost-list-row [class*="__icons-"] > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rost-list-row ::placeholder { color: inherit; opacity: 1; }
+
+.rost-list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-large);
+  padding-top: var(--spacing-gap-small-medium);
+  padding-bottom: var(--spacing-gap-small-medium);
+  border-bottom-style: solid;
+  border-bottom-width: var(--spacing-outline-small);
+  border-bottom-color: var(--list-row-divider);
+  font-family: var(--font-family-base);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  list-style: none;
+}
+
+.rost-list-row__leading {
+  display: flex;
+  flex: none;
+}
+
+.rost-list-row__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0px;
+}
+
+.rost-list-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-gap-small);
+  font-weight: var(--typography-body-font-weight-medium);
+  color: var(--list-row-title);
+}
+
+.rost-list-row__description {
+  font-weight: var(--typography-body-font-weight-regular);
+  color: var(--list-row-description);
+}
+
+.rost-list-row__trailing {
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: var(--typography-body-font-weight-medium);
+  color: var(--list-row-trailing);
+}

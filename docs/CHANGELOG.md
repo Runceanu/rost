@@ -2,6 +2,10 @@
 
 What changed each time I merged into `master` and put rost.build live. Newest first. The commits have the details; this is what it means for a component or an app.
 
+## 2026-12-03
+
+- **ListRow.** A row in a list you read, not pick: something small at the start (a Badge, an Avatar, an icon), a title over a line of detail, a value at the end and a line under it. It's an `<li>`, so the rows go in a `<ul>`. ListItem is the one you press; this one has nothing to press. The accounting app's payment schedule was drawing its own, and now uses this. Four new variables, `list-row/*`, and a page of its own in Figma. It matches Figma, with no accessibility or contrast findings.
+
 ## 2026-12-02
 
 - **A lock icon.** Icon has `lock` now, 23 glyphs. It was in Figma already, drawn for Input, but sat in a frame of its own outside the Icons set and never made it into code. I moved it into the set, same node, so Input's 18 instances of it didn't change. The accounting app's own Icon was there only for this lock.

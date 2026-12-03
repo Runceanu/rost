@@ -14,7 +14,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Roadmap](ROADMAP.md) | What I'm doing next |
 | [Release notes](CHANGELOG.md) | What changed in each release |
 
-**87** contracts, **5** stable. **87** have guidance, and I've signed off **32** of those.
+**88** contracts, **5** stable. **88** have guidance, and I've signed off **32** of those.
 
 ## Catalogue
 
@@ -60,6 +60,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. | `review` | `proposed` | · |
 | [Link](components/link.md) | A link inside text. Green and underlined, or quiet in the text's own colour. | `review` | `proposed` | · |
 | [ListItem](components/list-item.md) | One row you can pick in a list or a nav. A label, an optional line under it, and optional icons and a status dot. | `review` | `agreed` | · |
+| [ListRow](components/list-row.md) | One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files. | `review` | `proposed` | · |
 | [Menu](components/menu.md) | A navigation item: a label with a line underneath, used in the main nav. | `review` | `agreed` | · |
 | [MenuItem](components/menu-item.md) | One action in a DropdownMenu: a 40px row with its words. Green when it's pointed at or has the focus, red for one that can't be undone. | `review` | `proposed` | · |
 | [Navigation](components/navigation.md) | A side navigation on frosted glass. The logo at the top, the main items below it, one action at the bottom. Collapsed to icons, or open with labels. | `review` | `agreed` | · |

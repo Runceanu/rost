@@ -898,5 +898,12 @@
     "variants": [
       { "nodeId": "781:5", "name": "context-menu", "width": 180, "height": 177 }
     ]
+  },
+  "list-row": {
+    "name": "ListRow",
+    "setNodeId": "935:58",
+    "variants": [
+      { "nodeId": "935:58", "name": "ListRow", "width": 400, "height": 69 }
+    ]
   }
 }

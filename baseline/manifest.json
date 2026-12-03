@@ -3004,5 +3004,14 @@
       "width": 180,
       "height": 177
     }
+  ],
+  "list-row": [
+    {
+      "nodeId": "935:58",
+      "name": "ListRow",
+      "file": "935-58.png",
+      "width": 400,
+      "height": 69
+    }
   ]
 }

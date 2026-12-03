@@ -1235,6 +1235,12 @@
   --description-list-divider: #3a3a3a;
   --description-list-term: #d3d9d5;
 
+  /* ── Component: list-row ─────────────────────────────────────────────────── */
+  --list-row-description: #999999;
+  --list-row-divider: #282828;
+  --list-row-title: #ededed;
+  --list-row-trailing: #ededed;
+
   /* ── Component: sheet ────────────────────────────────────────────────────── */
   --sheet-backdrop: #060805;
   --sheet-background: #171717;
@@ -1589,7 +1595,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 920 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 924 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -2086,6 +2092,10 @@
   --list-item-unselected-pressed-icon: #006f27;
   --list-item-unselected-pressed-label: #171717;
   --list-item-unselected-pressed-sub-label: #454545;
+  --list-row-description: #6a6b69;
+  --list-row-divider: #e0e3e1;
+  --list-row-title: #060805;
+  --list-row-trailing: #060805;
   --menu-item-default-label: #060805;
   --menu-item-disabled-label: #c2c7c3;
   --menu-item-hover-background: #7bffc0;
@@ -3010,6 +3020,10 @@
   --list-item-unselected-pressed-icon: #00d669;
   --list-item-unselected-pressed-label: #d3d9d5;
   --list-item-unselected-pressed-sub-label: #c2c7c3;
+  --list-row-description: #999999;
+  --list-row-divider: #282828;
+  --list-row-title: #ededed;
+  --list-row-trailing: #ededed;
   --menu-item-default-label: #ededed;
   --menu-item-disabled-label: #555555;
   --menu-item-hover-background: #006f27;
