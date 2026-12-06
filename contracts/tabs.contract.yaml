@@ -23,6 +23,8 @@ elements:
       display: { value: flex, assert: false }
       align-items: { value: flex-start }
       gap: { value: 0px, assert: false }
+      overflow-x: { value: auto, assert: false, notes: "When the tabs don't fit, the row scrolls sideways instead of squeezing them. The line stays put along the bottom, because it's drawn inside the row." }
+      overscroll-behavior-x: { value: contain, assert: false, notes: "A sideways swipe at the end of the row doesn't drag the page with it." }
       box-shadow:
         value: inset 0 calc(-1 * var(--spacing-outline-small)) 0 0 var(--tabs-line)
         untokenised: "Figma's 1px line along the bottom, drawn inside so the row stays 40px tall and the selected tab's underline sits on top of it. The width and colour are tokens (spacing/outline/small, tabs/line)."
@@ -34,10 +36,12 @@ guidance:
       show: tabs
   avoid:
     - title: Too many tabs
-      text: More tabs than fit on one line. Fewer, or a menu.
+      text: "More tabs than fit on one line on a laptop. Fewer, or a menu. On a phone five or six short tabs won't fit either, and that's fine: the row scrolls."
       show: tabs
   behaviour: |-
     One tab is selected at a time. Changing it swaps the panel below; nothing else on the page moves.
+
+    When the row is wider than its container, as it often is on a phone, it scrolls sideways. The tabs keep their full labels, and the one cut off at the edge shows there's more. If the selected tab can end up out of view, scroll it in when it changes.
   accessibility:
     element: "`role=\"tablist\"` holding the tabs. Each panel is a `role=\"tabpanel\"` labelled by its tab."
     name: an `aria-label` on the tablist that says what it switches, like "Example".
