@@ -19,11 +19,13 @@
  * too. Headless Chromium says its system is light, so the page sets
  * data-theme="dark" rather than follow it.
  *
- * A fixture can ask for two more things. `force` holds pseudo-classes
+ * A fixture can ask for three more things. `force` holds pseudo-classes
  * (hover, active, focus-visible) put on the component's root through the
  * DevTools protocol, the way DevTools' own :hov panel does: interaction states
  * are the browser's, not props. `mask` lists boxes, in Figma's pixels, that
- * aren't compared, for a sample text that can't be published.
+ * aren't compared, for a sample text that can't be published. `roundText`
+ * lists parts whose text Figma rounds up to a whole pixel, like a Legend's
+ * labels: four of them in a row drift 3px otherwise.
  *
  * Font: the same General Sans Variable that Figma renders with, from
  * ROST_FONT (default ~/Library/Fonts/GeneralSans-Variable.ttf), with the
@@ -177,7 +179,7 @@ for (const id of ids) {
     import { createRoot } from 'react-dom/client'
     import { fixtures } from '${join(root, 'src/components', id, `${id}.fixtures.tsx`)}'
     createRoot(document.getElementById('root')).render(
-      <>{fixtures.map((f) => <div key={f.node} data-node={f.node} data-force={(f.force ?? []).join(' ')} data-force-on={f.forceOn ?? ''} data-mask={JSON.stringify(f.mask ?? [])} style={{ margin: 8 }}>{f.element}</div>)}</>
+      <>{fixtures.map((f) => <div key={f.node} data-node={f.node} data-force={(f.force ?? []).join(' ')} data-force-on={f.forceOn ?? ''} data-mask={JSON.stringify(f.mask ?? [])} data-round-text={(f.roundText ?? []).join(',')} style={{ margin: 8 }}>{f.element}</div>)}</>
     )`)
   await build({ entryPoints: [join(work, 'entry.tsx')], bundle: true, outdir: work, jsx: 'automatic', logLevel: 'error', loader: { '.svg': 'file' }, plugins: [svgUrl] })
   const face = `@font-face { font-family: 'General Sans Variable'; font-weight: 200 700; src: url('${origin}/font') format('truetype');${metrics} }`
@@ -196,6 +198,13 @@ for (const id of ids) {
   // It does that to every instance inside too (each Tab in a Tabs bar), so
   // round the innermost Rost roots first, then the ones around them.
   await page.evaluate(() => {
+    for (const box of document.querySelectorAll('[data-round-text]')) {
+      if (!box.dataset.roundText) continue
+      for (const el of box.querySelectorAll(box.dataset.roundText)) {
+        const w = el.getBoundingClientRect().width
+        if (!Number.isInteger(w)) Object.assign(el.style, { display: 'inline-block', width: `${Math.ceil(w)}px` })
+      }
+    }
     const roots = [...document.querySelectorAll('[data-node] [class^="rost-"], [data-node] [class*=" rost-"]')]
       .filter((el) => [...el.classList].some((c) => /^rost-[a-z0-9-]+$/.test(c)))
       // Except a table's rows and cells: the table sizes them, and a row owns

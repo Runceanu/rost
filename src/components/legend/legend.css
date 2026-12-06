@@ -38,6 +38,78 @@
   background: var(--legend-current-swatch);
 }
 
+.rost-legend__series-1-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-1);
+}
+
+.rost-legend__series-2-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-2);
+}
+
+.rost-legend__series-3-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-3);
+}
+
+.rost-legend__series-4-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-4);
+}
+
+.rost-legend__series-5-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-5);
+}
+
+.rost-legend__series-6-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-6);
+}
+
+.rost-legend__series-7-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-7);
+}
+
+.rost-legend__series-8-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: var(--chart-series-8);
+}
+
 .rost-legend__label {
   font-family: var(--font-family-base);
   font-weight: var(--typography-label-font-weight-regular);

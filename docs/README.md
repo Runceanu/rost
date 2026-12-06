@@ -57,7 +57,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [InlineBanner](components/inline-banner.md) | A filled status pill with an icon and a label, in four statuses and two sizes. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [Input](components/input.md) | A 56px text field with a floating label, an optional lock icon, a line of help text and an error state. | `review` | `agreed` | Portfolio site, Accounting app |
 | [Kbd](components/kbd.md) | A key on the keyboard, written in the text. A small grey cap with the key's name in mono. | `review` | `proposed` | · |
-| [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. | `review` | `proposed` | · |
+| [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each. | `review` | `proposed` | · |
 | [Link](components/link.md) | A link inside text. Green and underlined, or quiet in the text's own colour. | `review` | `proposed` | · |
 | [ListItem](components/list-item.md) | One row you can pick in a list or a nav. A label, an optional line under it, and optional icons and a status dot. | `review` | `agreed` | · |
 | [ListRow](components/list-row.md) | One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files. | `review` | `proposed` | · |

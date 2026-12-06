@@ -150,6 +150,14 @@
   --color-dark-primary-700: #10ffa4;
   --color-dark-primary-800: #7bffc0;
   --color-dark-primary-900: #b6ffda;
+  --color-dark-series-aqua: #00aeae;
+  --color-dark-series-blue: #4693f1;
+  --color-dark-series-green: #3bb360;
+  --color-dark-series-magenta: #db5fa1;
+  --color-dark-series-ochre: #c39308;
+  --color-dark-series-orange: #dd6f23;
+  --color-dark-series-rose: #db5c6c;
+  --color-dark-series-violet: #9b79ee;
   --color-dark-warning-100: #492604;
   --color-dark-warning-200: #613605;
   --color-dark-warning-300: #7a4805;
@@ -206,6 +214,14 @@
   --color-light-primary-700: #00913a;
   --color-light-primary-800: #006f27;
   --color-light-primary-900: #004c19;
+  --color-light-series-aqua: #029393;
+  --color-light-series-blue: #2474cf;
+  --color-light-series-green: #139948;
+  --color-light-series-magenta: #cd5394;
+  --color-light-series-ochre: #a77d00;
+  --color-light-series-orange: #cd6108;
+  --color-light-series-rose: #c6495b;
+  --color-light-series-violet: #734dbe;
   --color-light-warning-100: #fef8e1;
   --color-light-warning-200: #fdeec3;
   --color-light-warning-300: #fde1a1;
@@ -604,6 +620,16 @@
   --illustration-accent: #37d273;
   --illustration-form: #454545;
   --illustration-shade: #232423;
+
+  /* ── Charts (one colour per series, in this order) ───────────────────────── */
+  --chart-series-1: #3bb360;
+  --chart-series-2: #db5fa1;
+  --chart-series-3: #4693f1;
+  --chart-series-4: #dd6f23;
+  --chart-series-5: #00aeae;
+  --chart-series-6: #c39308;
+  --chart-series-7: #9b79ee;
+  --chart-series-8: #db5c6c;
 
   /* ── Component: button ───────────────────────────────────────────────────── */
   --button-borderless-default-label: #d3d9d5;
@@ -1595,7 +1621,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 924 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 932 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -1852,6 +1878,14 @@
   --carousel-pressed-label: #006f27;
   --carousel-pressed-number: #006f27;
   --carousel-pressed-sub-label: #454545;
+  --chart-series-1: #139948;
+  --chart-series-2: #cd5394;
+  --chart-series-3: #2474cf;
+  --chart-series-4: #cd6108;
+  --chart-series-5: #029393;
+  --chart-series-6: #a77d00;
+  --chart-series-7: #734dbe;
+  --chart-series-8: #c6495b;
   --checkbox-label: #171717;
   --checkbox-off-default-box: #fcfcfc;
   --checkbox-off-disabled-box: #fcfcfc;
@@ -2780,6 +2814,14 @@
   --carousel-pressed-label: #00d669;
   --carousel-pressed-number: #00d669;
   --carousel-pressed-sub-label: #c2c7c3;
+  --chart-series-1: #3bb360;
+  --chart-series-2: #db5fa1;
+  --chart-series-3: #4693f1;
+  --chart-series-4: #dd6f23;
+  --chart-series-5: #00aeae;
+  --chart-series-6: #c39308;
+  --chart-series-7: #9b79ee;
+  --chart-series-8: #db5c6c;
   --checkbox-label: #d3d9d5;
   --checkbox-off-default-box: #060805;
   --checkbox-off-disabled-box: #060805;

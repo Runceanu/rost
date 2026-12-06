@@ -6,6 +6,8 @@ export interface LegendItem {
   readonly value?: ReactNode
   /** The green one, as in BarChart. */
   readonly current?: boolean
+  /** A series colour, 1 to 8 (`chart/series/N`), for a chart with several series. */
+  readonly series?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 }
 
 export interface LegendProps extends Omit<HTMLAttributes<HTMLUListElement>, 'children'> {
@@ -21,7 +23,7 @@ export function Legend({ items, className, ...rest }: LegendProps) {
     <ul className={[b, className].filter(Boolean).join(' ')} {...rest}>
       {items.map((it, i) => (
         <li key={i} className={`${b}__item`}>
-          <span className={`${b}__${it.current ? 'current-swatch' : 'swatch'}`} aria-hidden="true" />
+          <span className={`${b}__${it.series ? `series-${it.series}-swatch` : it.current ? 'current-swatch' : 'swatch'}`} aria-hidden="true" />
           <span className={`${b}__label`}>{it.label}</span>
           {it.value != null && <span className={`${b}__value`}>{it.value}</span>}
         </li>

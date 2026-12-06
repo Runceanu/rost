@@ -2,7 +2,7 @@
 
 # Legend
 
-> What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps.
+> What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each.
 
 | | |
 |---|---|
@@ -34,16 +34,27 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - `item`: An `<li>`: the square, the name and the value, 6px apart.
 - `swatch`: An 8px square with 2px corners, in BarChart's grey.
 - `current-swatch`: The same square in BarChart's green.
+- `series-1-swatch` (optional): The same square in a series colour, `chart/series/1` to `chart/series/8`. One part each, so every colour is a token and the check can see it.
+- `series-2-swatch` (optional): The same square in series 2's colour.
+- `series-3-swatch` (optional): The same square in series 3's colour.
+- `series-4-swatch` (optional): The same square in series 4's colour.
+- `series-5-swatch` (optional): The same square in series 5's colour.
+- `series-6-swatch` (optional): The same square in series 6's colour.
+- `series-7-swatch` (optional): The same square in series 7's colour.
+- `series-8-swatch` (optional): The same square in series 8's colour.
 - `label`: Label type, in the secondary text colour.
 - `value` (optional): Label type, medium weight, the main text colour.
 
 ## When to use
 
 - **Under a chart.** Under a BarChart, saying that green is this month and grey the ones before, with this month's total.
+- **Under a chart with several series.** Spending by category, one colour each. Give the series their numbers in the order the chart draws them, 1 first, and keep a series on its number when a filter hides others: a colour follows its thing, not its place.
 
 ## When not to use
 
 - **One colour.** A chart with one colour needs a title, not a legend.
+- **More than eight.** There's no ninth colour. Put the smallest into one, Other, or draw a small chart each.
+- **Good and bad.** When a series means good or bad (paid, overdue), it takes the status colours with a label, not a series colour.
 
 ## Behaviour
 
@@ -52,7 +63,7 @@ It lists what each colour means, in the order the chart uses them. It doesn't dr
 ## Accessibility
 
 - **Element**: `<ul>`; the squares are drawing, hidden from screen readers, so each item reads as its name and value.
-- **Colour**: The names are 11:1 and the values 17:1 on the dark page. The squares are 4.3:1 and 10:1.
+- **Colour**: The names are 11:1 and the values 17:1 on the dark page. The squares are 4.3:1 and 10:1. The series colours are at least 4.9:1 on the dark page and on a card, and at least 3.2:1 in light, on the page or a grey card (WCAG 1.4.11 asks 3:1). Next to each other they stay apart for red-green colour blindness, and any two of the first three do, so a scatter of three series reads too. I checked them with a colour-blindness simulation, not by eye.
 
 ## Content
 
@@ -64,6 +75,14 @@ Every token this component uses, across all its variants.
 
 | Token | Resolves to |
 |---|---|
+| `chart/series/1` | `#3bb360` |
+| `chart/series/2` | `#db5fa1` |
+| `chart/series/3` | `#4693f1` |
+| `chart/series/4` | `#dd6f23` |
+| `chart/series/5` | `#00aeae` |
+| `chart/series/6` | `#c39308` |
+| `chart/series/7` | `#9b79ee` |
+| `chart/series/8` | `#db5c6c` |
 | `font-family/base` | `'General Sans Variable'` |
 | `legend/current-swatch` | `#00d669` |
 | `legend/label` | `#d3d9d5` |

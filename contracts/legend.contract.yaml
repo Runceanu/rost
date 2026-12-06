@@ -4,7 +4,7 @@ id: legend
 name: Legend
 kind: component
 status: review
-summary: "What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps."
+summary: "What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each."
 category: display
 related: [ bar-chart, sparkline, stat ]
 source:
@@ -16,7 +16,7 @@ source:
   extractedBy: hand
   frozenAt: "2026-11-17"
 props:
-  items: { type: node, required: true, notes: "`{ label, value?, current? }`, one per colour. `current` is the green one, as in BarChart." }
+  items: { type: node, required: true, notes: "`{ label, value?, current?, series? }`, one per colour. `current` is the green one, as in BarChart. `series` is 1 to 8, the chart's series colour (`chart/series/N`) in the order the chart uses them; Figma's Legend series has four." }
 elements:
   root:
     notes: "A `<ul>`: the items in a row, 16px apart, wrapping when there's no room."
@@ -52,6 +52,86 @@ elements:
       height: { token: spacing/gap/small, value: 8px }
       border-radius: { token: spacing/radius/2xsmall, value: 2px }
       background: { token: legend/current-swatch, value: "#00d669" }
+  series-1-swatch:
+    optional: true
+    notes: "The same square in a series colour, `chart/series/1` to `chart/series/8`. One part each, so every colour is a token and the check can see it."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/1, value: "#3bb360" }
+  series-2-swatch:
+    optional: true
+    notes: "The same square in series 2's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/2, value: "#db5fa1" }
+  series-3-swatch:
+    optional: true
+    notes: "The same square in series 3's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/3, value: "#4693f1" }
+  series-4-swatch:
+    optional: true
+    notes: "The same square in series 4's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/4, value: "#dd6f23" }
+  series-5-swatch:
+    optional: true
+    notes: "The same square in series 5's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/5, value: "#00aeae" }
+  series-6-swatch:
+    optional: true
+    notes: "The same square in series 6's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/6, value: "#c39308" }
+  series-7-swatch:
+    optional: true
+    notes: "The same square in series 7's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/7, value: "#9b79ee" }
+  series-8-swatch:
+    optional: true
+    notes: "The same square in series 8's colour."
+    styles:
+      display: { value: block, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { token: chart/series/8, value: "#db5c6c" }
   label:
     notes: "Label type, in the secondary text colour."
     styles:
@@ -76,11 +156,17 @@ guidance:
   use:
     - title: Under a chart
       text: "Under a BarChart, saying that green is this month and grey the ones before, with this month's total."
+    - title: Under a chart with several series
+      text: "Spending by category, one colour each. Give the series their numbers in the order the chart draws them, 1 first, and keep a series on its number when a filter hides others: a colour follows its thing, not its place."
   avoid:
     - title: One colour
       text: "A chart with one colour needs a title, not a legend."
+    - title: More than eight
+      text: "There's no ninth colour. Put the smallest into one, Other, or draw a small chart each."
+    - title: Good and bad
+      text: "When a series means good or bad (paid, overdue), it takes the status colours with a label, not a series colour."
   behaviour: "It lists what each colour means, in the order the chart uses them. It doesn't draw the chart or know about it."
   accessibility:
     element: "`<ul>`; the squares are drawing, hidden from screen readers, so each item reads as its name and value."
-    colour: "The names are 11:1 and the values 17:1 on the dark page. The squares are 4.3:1 and 10:1."
+    colour: "The names are 11:1 and the values 17:1 on the dark page. The squares are 4.3:1 and 10:1. The series colours are at least 4.9:1 on the dark page and on a card, and at least 3.2:1 in light, on the page or a grey card (WCAG 1.4.11 asks 3:1). Next to each other they stay apart for red-green colour blindness, and any two of the first three do, so a scatter of three series reads too. I checked them with a colour-blindness simulation, not by eye."
   content: "Name what the colour stands for (This month, Earlier), not the colour."

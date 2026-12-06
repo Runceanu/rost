@@ -2745,6 +2745,13 @@
       "file": "753-25.png",
       "width": 222,
       "height": 14
+    },
+    {
+      "nodeId": "1001:2",
+      "name": "legend series",
+      "file": "1001-2.png",
+      "width": 212,
+      "height": 14
     }
   ],
   "menu-item": [

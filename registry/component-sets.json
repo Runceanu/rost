@@ -802,7 +802,8 @@
     "name": "Legend",
     "setNodeId": "753:25",
     "variants": [
-      { "nodeId": "753:25", "name": "legend", "width": 222, "height": 14 }
+      { "nodeId": "753:25", "name": "legend", "width": 222, "height": 14 },
+      { "nodeId": "1001:2", "name": "legend series", "width": 212, "height": 14 }
     ]
   },
   "menu-item": {

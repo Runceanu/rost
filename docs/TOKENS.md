@@ -6,9 +6,9 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2418 | 59% | Uses a token, and the check tests it. |
+| Has a token | 2450 | 60% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 957 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| How Figma builds it | 973 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
 | Figma frame size | 461 | 11% | A root size that is just the Figma frame. Written down, not checked. |
 | No token, on purpose | 161 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 71 | 2% | No token and no reason. Each one needs a decision from me. |
@@ -54,7 +54,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [InlineBanner](components/inline-banner.md) | 48 | · | 38 | 3 | 8 | · |
 | [Input](components/input.md) | 155 | · | 35 | 20 | 4 | 3 |
 | [Kbd](components/kbd.md) | 12 | · | 4 | 1 | 1 | 1 |
-| [Legend](components/legend.md) | 25 | · | 7 | 2 | · | · |
+| [Legend](components/legend.md) | 57 | · | 23 | 2 | · | · |
 | [Link](components/link.md) | 11 | · | 3 | 9 | 1 | 3 |
 | [ListItem](components/list-item.md) | 99 | · | 32 | 10 | 2 | 1 |
 | [ListRow](components/list-row.md) | 16 | · | 12 | 4 | · | · |
@@ -333,7 +333,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 924 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 932 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -411,6 +411,34 @@ What isn't right yet:
 
 - Rost's own logo, in Navigation's example, is a picture and stays green. An app passes its own logo to Navigation anyway.
 
+## Chart colours
+
+BarChart only needs two colours, grey for the rest and green for now. A chart with several series needs one colour each, so there are eight, `chart/series/1` to `chart/series/8`. They're in Figma too: the hues are primitives in the base collection (`color/*/series/*`), and the order is the theme collection's.
+
+| Slot | Hue | Dark | Light |
+|---|---|---|---|
+| 1 | green | `#3bb360` | `#139948` |
+| 2 | magenta | `#db5fa1` | `#cd5394` |
+| 3 | blue | `#4693f1` | `#2474cf` |
+| 4 | orange | `#dd6f23` | `#cd6108` |
+| 5 | aqua | `#00aeae` | `#029393` |
+| 6 | ochre | `#c39308` | `#a77d00` |
+| 7 | violet | `#9b79ee` | `#734dbe` |
+| 8 | rose | `#db5c6c` | `#c6495b` |
+
+I didn't pick them by eye. Each hue sits at a lightness that works on its theme's page, and the order is the one, out of all 5,040 with green first, where neighbours stay furthest apart for someone who can't tell red from green. The check simulates protanopia and deuteranopia and measures the distance between each pair. Every pair of neighbours passes in both themes, and so does any two of the first three, so a scatter of three series reads too. Every colour is at least 3:1 on the page and on a grey card, in both themes.
+
+How to use them:
+
+- Give the series their numbers in the order the chart draws them, 1 first. Never skip one, never start again at 1 after 8.
+- A colour follows its thing. If a filter hides series 2, series 3 keeps its colour.
+- There's no ninth. Put the smallest into one, Other, or draw a small chart each.
+- More than three series where any two can touch (a scatter, a map) is too many. Fold them, or draw a chart each.
+- A series that means good or bad (paid, overdue) takes the status colours with a label, not a series colour.
+- The names next to the colours stay in the text colours. Legend does that: `series` on an item gives it the square.
+
+They don't change with the brand. A blue brand would put two blues in a chart, so the series stay where they are and only BarChart's green follows the brand.
+
 ## Motion
 
 Rost had no motion tokens. Durations and easings were plain numbers, mostly on the portfolio site, a few on rost.build. I went through both and they fall into a handful of values, so those are the tokens. They're in Figma too, in the base collection: durations as numbers (milliseconds), easings as strings, since Figma has no easing type. No layer property in Figma takes either, so they're hidden from every property picker and are there to be read, by people and by the token build.
@@ -434,4 +462,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1404** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1404** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1428** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1428** of them. `npm run tokens` builds it from that read, so they can't come apart.

@@ -180,6 +180,7 @@ const SECTIONS = [
   ['Projects', (n) => n.startsWith('project/')],
   ['Tabs', (n) => n.startsWith('tabs/')],
   ['Illustrations (the three colours every drawing is made of)', (n) => n.startsWith('illustration/')],
+  ['Charts (one colour per series, in this order)', (n) => n.startsWith('chart/')],
   // One family per interactive component, each aliasing the semantic tokens
   // above, so a component can change without taking its neighbours with it.
   ...COMPONENT_FAMILIES.map((c) => [`Component: ${c}`, (n) => n.startsWith(`${c}/`)]),

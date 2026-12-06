@@ -292,6 +292,34 @@ What isn't right yet:
 
 - Rost's own logo, in Navigation's example, is a picture and stays green. An app passes its own logo to Navigation anyway.
 
+## Chart colours
+
+BarChart only needs two colours, grey for the rest and green for now. A chart with several series needs one colour each, so there are eight, \`chart/series/1\` to \`chart/series/8\`. They're in Figma too: the hues are primitives in the base collection (\`color/*/series/*\`), and the order is the theme collection's.
+
+| Slot | Hue | Dark | Light |
+|---|---|---|---|
+| 1 | green | \`#3bb360\` | \`#139948\` |
+| 2 | magenta | \`#db5fa1\` | \`#cd5394\` |
+| 3 | blue | \`#4693f1\` | \`#2474cf\` |
+| 4 | orange | \`#dd6f23\` | \`#cd6108\` |
+| 5 | aqua | \`#00aeae\` | \`#029393\` |
+| 6 | ochre | \`#c39308\` | \`#a77d00\` |
+| 7 | violet | \`#9b79ee\` | \`#734dbe\` |
+| 8 | rose | \`#db5c6c\` | \`#c6495b\` |
+
+I didn't pick them by eye. Each hue sits at a lightness that works on its theme's page, and the order is the one, out of all 5,040 with green first, where neighbours stay furthest apart for someone who can't tell red from green. The check simulates protanopia and deuteranopia and measures the distance between each pair. Every pair of neighbours passes in both themes, and so does any two of the first three, so a scatter of three series reads too. Every colour is at least 3:1 on the page and on a grey card, in both themes.
+
+How to use them:
+
+- Give the series their numbers in the order the chart draws them, 1 first. Never skip one, never start again at 1 after 8.
+- A colour follows its thing. If a filter hides series 2, series 3 keeps its colour.
+- There's no ninth. Put the smallest into one, Other, or draw a small chart each.
+- More than three series where any two can touch (a scatter, a map) is too many. Fold them, or draw a chart each.
+- A series that means good or bad (paid, overdue) takes the status colours with a label, not a series colour.
+- The names next to the colours stay in the text colours. Legend does that: \`series\` on an item gives it the square.
+
+They don't change with the brand. A blue brand would put two blues in a chart, so the series stay where they are and only BarChart's green follows the brand.
+
 ## Motion
 
 Rost had no motion tokens. Durations and easings were plain numbers, mostly on the portfolio site, a few on rost.build. I went through both and they fall into a handful of values, so those are the tokens. They're in Figma too, in the base collection: durations as numbers (milliseconds), easings as strings, since Figma has no easing type. No layer property in Figma takes either, so they're hidden from every property picker and are there to be read, by people and by the token build.
