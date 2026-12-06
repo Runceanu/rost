@@ -50,7 +50,8 @@
   "scripts": {
     "add": "node bin/add.mjs",
     "audit": "node bin/audit.mjs",
-    "docs": "node bin/validate.mjs && node bin/build-docs.mjs",
+    "docs": "node bin/validate.mjs && node bin/changes.mjs --write && node bin/build-docs.mjs",
+    "changes": "node bin/changes.mjs",
     "build:contracts": "node bin/build-contracts.mjs",
     "validate": "node bin/validate.mjs && node bin/build-tokens.mjs --check && node bin/brand.mjs --check",
     "tokens": "node bin/build-tokens.mjs && node bin/brand.mjs",

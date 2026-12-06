@@ -2,8 +2,11 @@
 
 What changed each time I merged into `master` and put rost.build live. Newest first. The commits have the details; this is what it means for a component or an app.
 
+The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs` reads the contracts from git as they were before that day and after it, and lists what changed, with layers applied, so moving a value into a layer doesn't count. `npm run docs` writes it. `npm run changes` shows today's before I write the notes, and `npm run changes -- --date 2026-12-03` any day's.
+
 ## 2026-12-06
 
+- **Release notes say what changed in the contracts.** Under each date there's now a folded list, "In the contracts", written from git by `bin/changes.mjs` and not by me: every component whose YAML changed that day, with the values and tokens before and after, new props and variants, motion, apps and deviations. It compares what each variant ends up with, so a contract rewritten in layers without changing anything shows nothing. Tokens swapped for others with the same value are one line, not forty. I ran it back over every date in these notes.
 - **Issue templates.** A new issue on GitHub asks which kind it is: a new component, a deviation or a token change. Each form asks for what I'd need to act on it. A component asks what it's for and the closest thing Rost already has. A deviation asks for both values, why and whether every app would need it. A token asks for both themes and what it points at. A blank issue still works.
 - **The roadmap had one more stale line.** It said Projects' and Testimonials' slide still had to move into their contracts. That happened on 2026-12-03.
 
@@ -13,10 +16,58 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **The roadmap caught up.** It still said the portfolio site used none of Rost's components. It uses about a dozen, and the accounting app now uses nothing else.
 - **ListRow.** A row in a list you read, not pick: something small at the start (a Badge, an Avatar, an icon), a title over a line of detail, a value at the end and a line under it. It's an `<li>`, so the rows go in a `<ul>`. ListItem is the one you press; this one has nothing to press. The accounting app's payment schedule was drawing its own, and now uses this. Four new variables, `list-row/*`, and a page of its own in Figma. It matches Figma, with no accessibility or contrast findings.
 
+<!-- contracts 2026-12-03: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Button**:
+  - deviation decided (portfolio site): On a phone the homepage hero's two Buttons stretch to the full width of the column.
+  - deviation gone: Figma has Button twice: the set at 20:14 (PillButton, with a `leading` icon slot that's off by…
+- **Chip**: deviation decided (portfolio site): Drawn as a `<span>` (`as="span"`) in the case-study meta, with no hover, press or cursor.
+- **Hero Media**:
+  - deviation decided (portfolio site): Each case study makes the hero full-bleed (`width: 100vw`, negative margin) and brings its own…
+  - deviation gone: The artwork is dimmed with `opacity/medium` (0.48) on a #171717 frame.
+- **InlineBanner**:
+  - `label`: `flex-shrink` `0` → `1`, new `min-width` `0px`.
+  - `text`: `flex-shrink` `0` → `1`, `white-space` `nowrap` → `normal`, `text-align` `center` → `left`, new `min-width` `0px`.
+  - `root`: new `max-width` `100%`.
+  - deviation gone (portfolio site): A client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
+  - deviation gone (accounting app): Every banner's label wraps and sits left-aligned on a narrow screen, instead of staying on one…
+- **ListRow**: new, `review`.
+- **Projects**:
+  - `text`: `flex-shrink` `0` → `1`, new `min-width` `0px`, new `white-space` `normal`.
+  - `root`: new `transition-property` `padding-left`, new `transition-duration` `motion/duration/base` (200ms), new `transition-timing-function` `motion/easing/out` (ease-out).
+  - says what changes for someone who asks for less motion.
+  - deviation rewritten and decided (portfolio site): The last row in the Work list has no line at rest; hover and press still draw it.
+  - deviation rewritten and decided (portfolio site): Under 768px the Work list hides the right side (industry, type and period).
+- **Testimonials**:
+  - `content`: `white-space` `nowrap` → `normal`, new `min-width` `0px`.
+  - `root`: new `transition-property` `padding-left`, new `transition-duration` `motion/duration/base` (200ms), new `transition-timing-function` `motion/easing/out` (ease-out).
+  - says what changes for someone who asks for less motion.
+  - deviation decided (portfolio site): The open quote is `non-interactive/foreground/tertiary`, with key phrases in…
+  - new deviation (portfolio site), decided: The last row has no line at rest; hover, press and opening still draw it.
+  - deviation gone (portfolio site): Under 768px the name and job line wrap instead of staying on one line.
+  - deviation gone (portfolio site): The 16px slide on hover, press and opening takes `motion/duration/base` with `motion/easing/out`,…
+- **Thumbs**:
+  - `text`: `flex-shrink` `0` → `1`, `white-space` `nowrap` → `normal`, new `min-width` `0px`.
+  - deviation gone (portfolio site): Under 480px a name too long for its card wraps instead of staying on one line.
+
+</details>
+<!-- /contracts -->
+
 ## 2026-12-02
 
 - **A lock icon.** Icon has `lock` now, 23 glyphs. It was in Figma already, drawn for Input, but sat in a frame of its own outside the Icons set and never made it into code. I moved it into the set, same node, so Input's 18 instances of it didn't change. The accounting app's own Icon was there only for this lock.
 - **The skill works outside an app, and the tokens are on rost.build.** `https://rost.build/tokens.css` and `https://rost.build/brands.css` serve the same files as `tokens/`. The skill now says how to make a page that has no build step look like Rost, a single HTML file or an artifact: link the tokens, take a component's CSS and class names from `/r/<id>.json`. It also says to use Rost when a tool finds no design system among claude.ai artifacts, which is what sent another session of mine looking in the wrong place. I keep a copy in `~/.claude/skills/` so every session has it.
+
+<!-- contracts 2026-12-02: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Icon**:
+  - `name` takes `lock`.
+  - new variant (name: lock).
+
+</details>
+<!-- /contracts -->
 
 ## 2026-11-30
 
@@ -35,6 +86,38 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **Table sorts and picks rows.** A column header with `sort` and `onSort` becomes a button: it underlines on hover, takes the focus ring, and shows a 16px arrow up or down on the sorted column, with `aria-sort` on its `<th>` so a screen reader says how the table is ordered. The sorting itself stays the app's. To pick several rows, put a Checkbox in each row's first cell and mark the row `selected` while it's ticked; a Checkbox in the first column header picks them all. I drove it in a real browser: sorting flips and moves between columns, one picked row makes "select all" half-ticked, pressing it picks them all. Table's page has the example.
 - **Checkbox can be half-ticked.** `indeterminate` draws the ticked look with a dash from the new minus icon, in every state, and sets the input's own indeterminate, which screen readers read as "mixed". Five new variants in Figma; Checkbox's existing ten are now named `indeterminate=False` there and here.
 - All 53 variants of Icon, Checkbox, Table, TableRow and TableItem match Figma, with no accessibility findings and no contrast failures.
+
+<!-- contracts 2026-11-30: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **AvatarGroup**: now part of `avatar`.
+- **Banner**: new, `review`.
+- **Calendar**: new props `range` and `onRangeChange`.
+- **CalendarDay**:
+  - `status` takes `range`.
+  - new variants (status: range, state: Default), (status: range, state: Hover) and (status: range, state: Focus).
+- **Checkbox**:
+  - new prop `indeterminate`.
+  - new variant (indeterminate: on).
+- **ContextMenu**: new, `review`.
+- **DateField**: new prop `range`.
+- **Icon**:
+  - `name` takes `minus`, `plus`, `search` and `star`.
+  - 4 new variants.
+- **NumberField**: new, `review`.
+- **ProgressRing**: now part of `progress`.
+- **Rating**: new, `review`.
+- **SearchField**: new, `review`.
+- **SwitchField**: now part of `switch`.
+- **TableItem**:
+  - new prop `sort`.
+  - 5 new variants.
+  - new parts `sort` and `sort-icon`.
+- **TestimonialPicture**: now part of `testimonials`.
+- **ToggleGroup**: now part of `toggle`.
+
+</details>
+<!-- /contracts -->
 
 ## 2026-11-17
 
@@ -57,6 +140,37 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **Slider, Figure and Quote.** Slider is the one I skipped before because the browser's range input can only be styled with pseudo-elements that each browser names differently. This one isn't that input: the thumb is a `role="slider"` with its values, the track and fill are drawing, and the arrow keys, Page Up and Down, Home and End, a press or a drag all move it. Figure is a picture or a chart on a grey plate with a caption under it, in a real `<figure>`. Quote is someone's words in sub-title type next to a green rule, with who said them under it. 9 new variables, 5 variants, all matching Figma. I also drove Slider, last batch's Toolbar and Dropzone with a real keyboard and pointer this time, which the static site can't do. Slider and Toolbar did what their contracts say. Dropzone didn't: a drop that came in before React had redrawn could leave the edge green. That's fixed.
 - **Three more: Timeline (with TimelineItem), Dropzone and Toolbar.** Timeline is what happened to something, in order: an `<ol>` of TimelineItems, each a 12px dot on a thin line with what happened, when (in a `<time>`), and a sentence if it needs one. The latest one is green. Timeline tells the last item it's last, so its line stops there. Dropzone is a place to drop a file, with Choose a file as a real button next to it, because not everyone can drag. Its edge turns green while a file is over it and red with `error`, and the help says what to fix. Toolbar is tertiary IconButtons on a raised strip, with thin lines between groups: Tab lands on one button and the arrow keys move between them. All drawn in Figma with the kit's own Button, IconButtons and arrow icon as instances, on 17 new variables. All nine variants match. Dropzone's edge is solid, not dashed: a dashed edge draws differently in the browser and in Figma, and I'd rather it matched.
 
+<!-- contracts 2026-11-17: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **BarChart**: new, `review`.
+- **Calendar**: new, `review`.
+- **CalendarDay**: new, `review`.
+- **Combobox**: new, `review`.
+- **ComboboxOption**: new, `review`.
+- **Command**: new, `review`.
+- **DateField**: new, `review`.
+- **Dialog**: `root`: new `margin` `auto`.
+- **DropdownMenu**: new, `review`.
+- **Dropzone**: new, `review`.
+- **Figure**: new, `review`.
+- **Legend**: new, `review`.
+- **MenuItem**: new, `review`.
+- **Popover**:
+  - new prop `fit`.
+  - new variant (fit: on).
+  - variant () gone.
+- **ProgressRing**: new, `review`.
+- **Quote**: new, `review`.
+- **Slider**: new, `review`.
+- **Sparkline**: new, `review`.
+- **Timeline**: new, `review`.
+- **TimelineItem**: new, `review`.
+- **Toolbar**: new, `review`.
+
+</details>
+<!-- /contracts -->
+
 ## 2026-11-16
 
 - **Fieldset and Accordion.** Fieldset is a question with its choices: the `<legend>` in medium paragraph type, the Radios or Checkboxes under it, and a line of help, drawn in Figma with the kit's own Radios. Accordion is Disclosures in a column with a line under each, drawn with the kit's own Disclosures. Both match Figma. The accessibility check learned how radio groups work along the way: a radio that isn't picked, in a group where one is, is reached with the arrow keys, so it no longer counts as missing from Tab.
@@ -75,6 +189,43 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **Rost is ready for npm, not on it yet.** The package ships the `rost` CLI, `rost-audit`, the tokens, the contracts and the components without their fixtures: 184 files, 159 kB. It needs nothing at run time, so `npx rost add` doesn't install React or anything else. I tried it from the packed file in an empty folder: `add`, `list` and the audit all work. It waits on a licence.
 - **Rost is MIT-0.** Anyone can copy, change and sell what they build with it, without keeping my name in the files. It covers the code, tokens, contracts, icons and illustrations, not the Rost name and logo, and not General Sans, which is Fontshare's.
 - **Rost reads as markdown too.** `/llms.txt` lists every doc and component with a line on what it is and where to install it from, and every component page and doc has a `.md` twin (`/components/input.md`, `/docs/install.md`), with its links made absolute. The component pages link to theirs. A part's docs (Tab Item, Table Item, Table Row) pointed at a page that doesn't exist; they point at the parent's page now.
+
+<!-- contracts 2026-11-16: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Accordion**: new, `review`.
+- **Avatar**: new, `review`.
+- **AvatarGroup**: new, `review`.
+- **Breadcrumb**: new, `review`.
+- **Card**: new, `review`.
+- **Checkbox**: new, `review`.
+- **DescriptionList**: new, `review`.
+- **Dialog**: new, `review`.
+- **EmptyState**: new, `review`.
+- **Fieldset**: new, `review`.
+- **InlineBanner**:
+  - new deviation (portfolio site): A client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
+  - deviation gone (portfolio site): The Roche case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
+- **Kbd**: new, `review`.
+- **Link**:
+  - new variants (tone: accent, state: Pressed) and (tone: quiet, state: Pressed).
+  - variant (state: Pressed) gone.
+- **Pagination**: new, `review`.
+- **Popover**: new, `review`.
+- **Progress**: new, `review`.
+- **Radio**: new, `review`.
+- **Select**: new, `review`.
+- **Sheet**: new, `review`.
+- **Skeleton**: new, `review`.
+- **Spinner**: new, `review`.
+- **Stat**: new, `review`.
+- **Step**: new, `review`.
+- **Stepper**: new, `review`.
+- **Toast**: new, `review`.
+- **ToastStack**: new, `review`.
+
+</details>
+<!-- /contracts -->
 
 ## 2026-11-04
 
@@ -109,6 +260,54 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **Long values don't crush their names.** On a component page a value as long as Switch's `calc()` for the thumb squeezed its property name down to one letter a line. The name keeps its width now, up to half the card, and the value wraps beside it.
 - **The Figma screenshots are fresh.** I recaptured 200 of the 232 from Figma before its daily limit stopped me; the other 32 (TableRow onwards) keep their copies from before. Most came back identical, a handful moved by a few antialiased pixels, and Navigation and Thumbs changed more, but every variant of every component still matches Figma in the visual test. Two I kept as they were: TabItem's component set is at 30% opacity in Figma, which fades its screenshots but not its instances, and Table came back at the wrong size, 1024 by 687 for a 360 by 187 component.
 
+<!-- contracts 2026-11-04: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Badge**: `dot` when status: Negative, size: Small: `background` `non-interactive/foreground/negative/base` (#e93120) → `non-interactive/foreground/negative/base` (#f2705f).
+- **Button**:
+  - `background` when type: Secondary, state: Hover: `background` `button/secondary/hover/background` (#747573) → `button/secondary/hover/background` (#555555).
+  - `background` when type: Secondary, state: Pressed: `background` `button/secondary/pressed/background` (#999) → `button/secondary/pressed/background` (#282828).
+- **Code**: new, `review`.
+- **Disclosure**: new, `review`.
+- **IconButton**:
+  - `background` when type: Secondary, state: Hover: `background` `icon-button/secondary/hover/background` (#747573) → `icon-button/secondary/hover/background` (#555555).
+  - `icons-arrow-left` when type: Primary, state: Pressed: `color` `icon-button/primary/pressed/icon` (#3a3a3a) → `icon-button/primary/pressed/icon` (#060805).
+  - `background` when type: Secondary, state: Pressed: `background` `icon-button/secondary/pressed/background` (#999) → `icon-button/secondary/pressed/background` (#282828).
+- **InlineBanner**: `icons-alarm`: `background` `non-interactive/foreground/negative/base` (#e93120) → `non-interactive/foreground/negative/base` (#f2705f).
+- **Input**:
+  - `outline` when state: Default, selected: off, error: off: `border-color` `input/regular/default/outline` (#555555) → `input/regular/default/outline` (#747573).
+  - `outline` when state: Default, selected: on, error: off: `border-color` `input/regular/focus/outline` (#555555) → `input/regular/focus/outline` (#747573).
+  - `label` when state: Hover, selected: off, error: on: `color` `input/negative/hover/label` (#e93120) → `input/negative/hover/label` (#f2705f).
+  - `icons-lock` when state: Hover, selected: off, error: on: `background` `input/negative/hover/icon` (#ae1b13) → `input/negative/hover/icon` (#e93120).
+  - `supportive` when state: Hover, selected: off, error: on: `color` `input/negative/hover/supportive` (#ae1b13) → `input/negative/hover/supportive` (#e93120).
+  - `icons-alarm` when state: Hover, selected: off, error: on: `background` `input/negative/hover/icon` (#ae1b13) → `input/negative/hover/icon` (#e93120).
+  - `value` when state: Hover, configuration: Filled, selected: off, error: on: `color` `input/negative/hover/placeholder` (#555555) → `input/negative/hover/placeholder` (#999999).
+- **Link**: new, `review`.
+- **ListItem**:
+  - `description` when state: Hover, selected: on: `color` `list-item/selected/hover/sub-label` (#3a3a3a) → `list-item/selected/hover/sub-label` (#060805).
+  - `description` when state: Pressed, selected: on: `color` `list-item/selected/pressed/sub-label` (#3a3a3a) → `list-item/selected/pressed/sub-label` (#060805).
+- **Switch**:
+  - `background` when state: Hover, checked: off: `background` `switch/off/hover/track` (#747573) → `switch/off/hover/track` (#555555).
+  - `background` when state: Pressed, checked: off: `background` `switch/off/pressed/track` (#999) → `switch/off/pressed/track` (#282828).
+- **Tag**:
+  - `root` when type: Primary, state: Hover: `background` `tag/hover/background` (#747573) → `tag/hover/background` (#555555).
+  - `root` when type: Primary, state: Pressed: `background` `tag/pressed/background` (#999) → `tag/pressed/background` (#282828).
+- **Text**: new, `review`.
+- **Textarea**:
+  - `outline` when state: Default, selected: off, error: off: `border-color` `textarea/regular/default/outline` (#555555) → `textarea/regular/default/outline` (#747573).
+  - `outline` when state: Default, selected: on, error: off: `border-color` `textarea/regular/focus/outline` (#555555) → `textarea/regular/focus/outline` (#747573).
+  - `label` when state: Hover, selected: off, error: on: `color` `textarea/negative/hover/label` (#e93120) → `textarea/negative/hover/label` (#f2705f).
+  - `value` when state: Hover, selected: off, error: on: `color` `textarea/negative/hover/placeholder` (#555555) → `textarea/negative/hover/placeholder` (#999999).
+  - `supportive` when state: Hover, selected: off, error: on: `color` `textarea/negative/hover/supportive` (#ae1b13) → `textarea/negative/hover/supportive` (#e93120).
+  - `icons-alarm` when state: Hover, selected: off, error: on: `background` `textarea/negative/hover/icon` (#ae1b13) → `textarea/negative/hover/icon` (#e93120).
+- **Toggle**:
+  - `background` when state: Hover, selected: off: `background` `toggle/off/hover/background` (#747573) → `toggle/off/hover/background` (#555555).
+  - `icons-arrow-left` when state: Pressed, selected: on: `color` `toggle/on/pressed/icon` (#3a3a3a) → `toggle/on/pressed/icon` (#060805).
+  - `background` when state: Pressed, selected: off: `background` `toggle/off/pressed/background` (#999) → `toggle/off/pressed/background` (#282828).
+
+</details>
+<!-- /contracts -->
+
 ## 2026-10-31
 
 - **Illustrations follow the theme.** Every drawing is made of three colours, and each is a token now: `illustration/shade`, `illustration/form` and `illustration/accent`, in Figma and in code. Dark keeps Figma's own values, so nothing moves there. For light I matched how far each sits from the page: shade is `light/neutral/250` (1.26:1 off the white page, as it's 1.27 off the black), form `light/neutral/400`, and the green one step deeper, `light/primary/700`, where the bright one read as a sticker. The drawings are inline SVG now, made by `node bin/build-illustrations.mjs`, so their shapes can take the tokens. The Icons page shows that markup for plain HTML.
@@ -130,6 +329,93 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
   - **Chip** and **Toggle**, selected or on, have a 1px ring in the positive green. It's the plate's own colour in dark, and dark green in light.
   - **TableItem** takes the label's colour for its description on a highlighted row, and a selected row's first cell has a 2px green bar.
   - `bin/a11y.mjs` also measures what marks the current or selected item now, takes the best side of a control's edge, and lets an off toggle be named by its glyph.
+
+<!-- contracts 2026-10-31: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Badge**:
+  - new part `dot`.
+  - `icons-dot` when size: Medium: new `display` `block`, new `background` `non-interactive/foreground/tertiary` (#999), new `mask` `url(./icon-dot.svg) center / contain no-repeat`.
+- **Button**:
+  - 43 values moved to other tokens with the same value, like `actions/primary/default/background` → `button/primary/default/background`.
+  - `root` when type: Primary: `box-shadow` changed.
+- **Carousel**:
+  - 16 values moved to other tokens with the same value, like `project/focus/focus-ring` → `carousel/focus-ring`.
+  - `background`: `background` `color-mix(in srgb, var(--non-interactive-background-terti…` → `color-mix(in srgb, var(--carousel-background) calc(var(--…`.
+- **Chip**:
+  - 17 values moved to other tokens with the same value, like `actions/secondary/regular/focus/focus-ring` → `chip/focus-ring`.
+  - `outline` when status: Default: `box-shadow` `inset 0 0 0 var(--spacing-outline-small) var(--actions-se…` → `inset 0 0 0 var(--spacing-outline-small) var(--chip-unsel…`.
+  - `outline` when selected: on: `opacity` `opacity/transparent` (0) → `opacity/solid` (1), new `box-shadow` `inset 0 0 0 var(--spacing-outline-small) var(--chip-selec…`.
+- **IconButton**:
+  - 43 values moved to other tokens with the same value, like `actions/primary/default/background` → `icon-button/primary/default/background`.
+  - `root` when type: Primary: `box-shadow` changed.
+- **Illustration**:
+  - has no variants any more.
+  - new parts `drawing`, `shade`, `form` and `accent`.
+- **InlineBanner**:
+  - `icons-plus`: new `display` `block`, new `background` `non-interactive/foreground/tertiary` (#999).
+  - `icons-alarm`: new `display` `block`, new `background` `non-interactive/foreground/negative/base` (#e93120).
+  - `icons-positive`: new `display` `block`, new `background` `non-interactive/foreground/positive/base` (#00d669).
+  - `icons-warning`: new `display` `block`, new `background` `non-interactive/foreground/warning/base` (#fda50d).
+  - `icons-plus` when status: Default, size: Small: new `mask` `url(./icons/plus-small.svg) center / contain no-repeat`.
+  - `icons-alarm` when status: Negative, size: Small: new `mask` `url(./icons/alarm-small.svg) center / contain no-repeat`.
+  - `icons-positive` when status: Positive, size: Small: new `mask` `url(./icons/positive-small.svg) center / contain no-repeat`.
+  - `icons-warning` when status: Warning, size: Small: new `mask` `url(./icons/warning-small.svg) center / contain no-repeat`.
+  - `icons-plus` when status: Default, size: Medium: new `mask` `url(./icons/plus-medium.svg) center / contain no-repeat`.
+  - `icons-alarm` when status: Negative, size: Medium: new `mask` `url(./icons/alarm-medium.svg) center / contain no-repeat`.
+  - `icons-positive` when status: Positive, size: Medium: new `mask` `url(./icons/positive-medium.svg) center / contain no-repeat`.
+  - `icons-warning` when status: Warning, size: Medium: new `mask` `url(./icons/warning-medium.svg) center / contain no-repeat`.
+- **ListItem**: 48 values moved to other tokens with the same value, like `non-interactive/background/primary` → `list-item/selected/default/dot`.
+- **Menu**: 14 values moved to other tokens with the same value, like `actions/primary/focus/focus-ring` → `menu/focus-ring`.
+- **Projects**: 31 values moved to other tokens with the same value, like `project/lock/icon` → `projects/lock`.
+- **Switch**:
+  - went from `draft` to `review`.
+  - guidance signed off.
+  - prop `label` gone.
+  - part `label` gone.
+  - 22 values moved to other tokens with the same value, like `actions/secondary/regular/default/background` → `switch/off/default/track`.
+  - `root`: no `gap` (was `spacing/gap/small` (8px)), no `text-align` (was `start`).
+  - `background` when checked: off: no `box-shadow` (was `inset 0 0 0 var(--spacing-outline-small) var(--actions-se…`).
+  - `track`: new `outline-style` `solid`, new `outline-width` `spacing/outline/small` (1px), new `outline-offset` `calc(-1 * var(--spacing-outline-small))`, new `isolation` `isolate`.
+  - `background`: new `z-index` `-1`.
+  - `track` when checked: off: new `outline-color` `switch/off/edge` (#747573).
+  - `track` when checked: on: new `outline-color` `switch/on/edge` (#00d669).
+- **SwitchField**: new, `review`.
+- **TabItem**: 19 values moved to other tokens with the same value, like `tabs/selected/default/label` → `tab-item/selected/default/label`.
+- **Table**:
+  - went from `draft` to `review`.
+  - guidance signed off.
+- **TableItem**:
+  - went from `draft` to `review`.
+  - guidance signed off.
+  - new variants (state: Highlighted) and (state: SelectedRow).
+  - `description`: `color` `non-interactive/foreground/tertiary` (#999999) → `table-item/sub-label` (#999999).
+- **TableRow**:
+  - went from `draft` to `review`.
+  - guidance signed off.
+  - 6 values moved to other tokens with the same value, like `non-interactive/foreground/quinary` → `table-row/divider`.
+- **Tag**: 11 values moved to other tokens with the same value, like `actions/secondary/regular/default/background` → `tag/background`.
+- **Testimonials**: 18 values moved to other tokens with the same value, like `actions/borderless/default/icon` → `testimonials/icon`.
+- **Textarea**:
+  - went from `draft` to `review`.
+  - guidance signed off.
+  - 40 values moved to other tokens with the same value, like `input/regular/default/background` → `textarea/regular/default/background`.
+- **Thumbs**:
+  - 27 values moved to other tokens with the same value, like `non-interactive/background/secondary` → `thumbs/slot`.
+  - `shadow`: `background` `linear-gradient(to bottom, rgba(6,8,5,0), var(--non-inter…` → `linear-gradient(to bottom, transparent, var(--thumbs-shade))`.
+  - `content`: `background` `color-mix(in srgb, var(--non-interactive-background-prima…` → `color-mix(in srgb, var(--thumbs-panel) calc(var(--opacity…`.
+- **Toggle**:
+  - 37 values moved to other tokens with the same value, like `actions/primary/default/background` → `toggle/on/default/background`.
+  - `root` when selected: on: `box-shadow` changed.
+- **ToggleGroup**:
+  - went from `draft` to `review`.
+  - guidance signed off.
+- **Tooltip**:
+  - `root`: `background` `actions/secondary/regular/default/background` (#3a3a3a) → `non-interactive/background/tertiary` (#3a3a3a).
+  - `label`: `color` `actions/secondary/regular/default/label` (#d3d9d5) → `non-interactive/foreground/secondary` (#d3d9d5).
+
+</details>
+<!-- /contracts -->
 
 ## 2026-10-30
 
@@ -180,6 +466,40 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **The accounting app is on current Rost.** Every copy is up to date (the disabled-hover fix and variants as layers came with them), its tokens are Rost's whole file (its old copy had `spacing/base-8` at 8px, not 16), and its contract test checks every whole variant, 289 tests in all. Its text fields are Rost's Input now, so the label, the value, the help line and the focus ring match the contract, and the help line is tied to the field for screen readers. A mismatched passphrase marks the Confirm field, not the first one.
 - **The accounting app's signed-in screens, checked on a phone.** I walked setup, the dashboard and the past years with a throwaway vault and invented statements. Four things widened or broke the page on a phone, and they're fixed: the setup questions used whole sentences as field labels (each question is text above its field now, with a short label in it), a sentence-long InlineBanner ran off the screen (it wraps now, recorded as a deviation), an amount broke its minus sign onto its own line, and a badge sat over its date. The setup steps' numbers fit their circles too.
 - **Input says how much room its help line needs.** It hangs below the 56px field, so a layout leaves 16px under a field that has one. The accounting app's lock screen ran the line into the next field before.
+
+<!-- contracts 2026-10-30: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Button**: `type` defaults to `Primary`.
+- **Chip**:
+  - new prop `selected`.
+  - 5 new variants.
+  - new part `background`.
+- **Icon**: new, `review`.
+- **IconButton**: new prop `icon`.
+- **Illustration**: new, `review`.
+- **InlineBanner**: new deviation (accounting app): Every banner's label wraps and sits left-aligned on a narrow screen, instead of staying on one…
+- **Menu**: new variant (state: Current).
+- **Projects**:
+  - `number`: new `min-width` `2ch`.
+  - deviation rewritten (portfolio site): The last row in the Work list has no line at rest; hover and press still draw it.
+- **Switch**: new, `draft`.
+- **Table**: new, `draft`.
+- **TableItem**: new, `draft`.
+- **TableRow**: new, `draft`.
+- **Testimonials**: deviation rewritten (portfolio site): The 16px slide on hover, press and opening takes `motion/duration/base` with `motion/easing/out`,…
+- **Textarea**: new, `draft`.
+- **Thumbs**:
+  - `content`: `background` `color-mix(in srgb, var(--base-black) calc(var(--opacity-m…` → `color-mix(in srgb, var(--non-interactive-background-prima…`.
+  - `icons-lock`: `background` `non-interactive/foreground/contrast` (#060805) → `actions/primary/default/label` (#060805).
+- **Toggle**:
+  - new prop `icon`.
+  - deviation gone (accounting app): Each toggle is a `role="radio"` inside a `ToggleGroup`.
+- **ToggleGroup**: new, `draft`.
+- **Tooltip**: `root`: `height` `20px` → `spacing/size/xsmall` (20px).
+
+</details>
+<!-- /contracts -->
 
 ## 2026-10-29
 
@@ -232,3 +552,33 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 - **The portfolio site's Testimonials slide smoothly again.** The rows lost their motion on 2026-10-26, when the site moved to Rost's Testimonials, which has none. The 16px slide on hover, press and opening is eased over 0.2s now, the same as the Work list's projects. Motion isn't in the contract yet, so it's the site's own, recorded as a deviation.
 - The accounting app's contract test passes (52). If it takes ListItem or Input with `npm run add`, it gets the label fixes.
 - Not done yet: the Figma reader still mixes up two unnamed text lines in one part (Testimonials' title and the job under it) and misreads a few conditions in Tags, IconButton and Thumbs. I checked those against each node by hand this time.
+
+<!-- contracts 2026-10-27: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Button**: new deviation (portfolio site): On a phone the homepage hero's two Buttons stretch to the full width of the column.
+- **Carousel**:
+  - `root`: new `background` `none`, new `border` `none`, new `font` `inherit`, new `text-align` `left`.
+  - `root` in 4 of 5 variants: new `cursor` `pointer`.
+  - used in the portfolio site.
+- **Chip**:
+  - `outline`: no `border-sides` (was `all`), new `box-shadow` `inset 0 0 0 var(--spacing-outline-small) var(--actions-se…`.
+  - `outline` when status: Default, state: Default: no `border-color` (was `actions/secondary/regular/default/outline` (#ededed)).
+  - `outline` when status: Default, state: Hover: no `border-color` (was `actions/secondary/regular/hover/outline` (#ededed)).
+  - `outline` when status: Default, state: Pressed: no `border-color` (was `actions/secondary/regular/pressed/outline` (#ededed)).
+  - `outline` when status: Default, state: Disabled: no `border-color` (was `actions/secondary/regular/disabled/outline` (#ededed)).
+  - `outline` when status: Default, state: Focus: no `border-color` (was `actions/secondary/regular/focus/outline` (#ededed)).
+- **InlineBanner**:
+  - used in the portfolio site.
+  - new deviation (portfolio site): The Roche case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
+- **Input**: `label` when configuration: Empty, selected: off: `font-weight` `typography/label/font-weight/regular` (400) → `typography/paragraph/font-weight/regular` (400).
+- **ListItem**: `label` when selected: on: `font-weight` `typography/paragraph/font-weight/regular` (400) → `typography/paragraph/font-weight/medium` (500).
+- **Projects**: new deviation (portfolio site): Under 768px the Work list hides the right side (industry, type and period), and a name too long for…
+- **TestimonialPicture**: guidance is `proposed`.
+- **Testimonials**: new deviation (portfolio site): The 16px slide on hover, press and opening is eased over 0.2s, the same as the Work list's projects.
+- **Thumbs**: new deviation (portfolio site): Under 480px a name too long for its card wraps instead of staying on one line.
+- **Tooltip**: used in the portfolio site.
+
+</details>
+<!-- /contracts -->
+
