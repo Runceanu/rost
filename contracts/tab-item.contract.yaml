@@ -26,6 +26,7 @@ elements:
     notes: "A `<button role=\"tab\">`. Its colour is the label's, and the icons follow it."
     styles:
       display: { value: inline-flex, assert: false }
+      flex-shrink: { value: "0", assert: false, notes: "A tab never gets narrower than its label. Without this, a row wider than the screen squeezes every tab and the labels run into each other." }
       align-items: { value: center }
       justify-content: { value: center }
       position: { value: relative, assert: false }

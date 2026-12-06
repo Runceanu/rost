@@ -38,11 +38,13 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 ## When not to use
 
-- **Too many tabs.** More tabs than fit on one line. Fewer, or a menu.
+- **Too many tabs.** More tabs than fit on one line on a laptop. Fewer, or a menu. On a phone five or six short tabs won't fit either, and that's fine: the row scrolls.
 
 ## Behaviour
 
 One tab is selected at a time. Changing it swaps the panel below; nothing else on the page moves.
+
+When the row is wider than its container, as it often is on a phone, it scrolls sideways. The tabs keep their full labels, and the one cut off at the edge shows there's more. If the selected tab can end up out of view, scroll it in when it changes.
 
 ## Accessibility
 

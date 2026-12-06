@@ -8,8 +8,8 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 |---|---|---|---|
 | Has a token | 2418 | 59% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 956 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 459 | 11% | A root size that is just the Figma frame. Written down, not checked. |
+| How Figma builds it | 957 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| Figma frame size | 461 | 11% | A root size that is just the Figma frame. Written down, not checked. |
 | No token, on purpose | 161 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 71 | 2% | No token and no reason. Each one needs a decision from me. |
 
@@ -85,11 +85,11 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Stepper](components/stepper.md) | 5 | · | 4 | 1 | · | · |
 | [Switch](components/switch.md) | 48 | · | 13 | 12 | 2 | 1 |
 | [SwitchField](components/switch-field.md) | 8 | · | 7 | 2 | · | · |
-| [TabItem](components/tab-item.md) | 37 | · | 15 | 12 | · | 1 |
+| [TabItem](components/tab-item.md) | 37 | · | 16 | 12 | · | 1 |
 | [Table](components/table.md) | 11 | · | 4 | 2 | · | · |
 | [TableItem](components/table-item.md) | 25 | · | 27 | 24 | 2 | · |
 | [TableRow](components/table-row.md) | 9 | · | 2 | 1 | 1 | · |
-| [Tabs](components/tabs.md) | · | · | 2 | 1 | 1 | · |
+| [Tabs](components/tabs.md) | · | · | 2 | 3 | 1 | · |
 | [Tag](components/tags.md) | 26 | · | 13 | 3 | · | 1 |
 | [TestimonialPicture](components/testimonials-pics.md) | 2 | · | 8 | 1 | · | · |
 | [Testimonials](components/testimonials.md) | 83 | · | 37 | 15 | 2 | 4 |
