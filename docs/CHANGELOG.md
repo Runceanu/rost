@@ -2,6 +2,11 @@
 
 What changed each time I merged into `master` and put rost.build live. Newest first. The commits have the details; this is what it means for a component or an app.
 
+## 2026-12-06
+
+- **Issue templates.** A new issue on GitHub asks which kind it is: a new component, a deviation or a token change. Each form asks for what I'd need to act on it. A component asks what it's for and the closest thing Rost already has. A deviation asks for both values, why and whether every app would need it. A token asks for both themes and what it points at. A blank issue still works.
+- **The roadmap had one more stale line.** It said Projects' and Testimonials' slide still had to move into their contracts. That happened on 2026-12-03.
+
 ## 2026-12-03
 
 - **Deviations, decided.** 13 had piled up with nobody deciding them. What both apps were fixing by hand is in Rost now. InlineBanner, Projects, Testimonials and Thumbs stay on one line when there's room and wrap at the same size when there isn't, instead of running off a phone; InlineBanner's text is centred on one line and reads from the left once it wraps. Projects and Testimonials slide their 16px on hover with `motion/duration/base` and `motion/easing/out`, and not at all for someone who asks for less motion. Hero Media's dim is bound to `opacity/medium` in Figma now, so Figma and code both say 48%. The rest are choices the portfolio site makes for its own pages (the hero's Buttons on a phone, Chips as plain labels, the full-bleed hero, the highlighted words in quotes, no line under a list's last row), and they're marked as decided. The note about Button being in Figma twice is gone; that was fixed on 2026-10-23. Everything still matches Figma.

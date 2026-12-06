@@ -1,0 +1,47 @@
+name: Token change
+description: A new token, a value that's wrong, or one that should be renamed.
+title: "Token: "
+labels: [tokens]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tokens are built from `registry/figma-variables.json` by `npm run tokens`, so a change lands in Figma's variable and in that file together. Check [Token coverage](https://github.com/Runceanu/rost/blob/master/docs/TOKENS.md) first: some values have no token on purpose.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options:
+        - A new token
+        - A value that's wrong
+        - A rename
+        - Removing one
+    validations:
+      required: true
+  - type: input
+    id: token
+    attributes:
+      label: Token
+      description: The Figma name, with slashes. For a new one, the name you'd give it.
+      placeholder: list-row/divider
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Values
+      description: What it is now and what it should be, in both themes. For a colour, what it should point at (`foreground/tertiary`), not only the hex.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Where it's used and what's wrong with it now. A contrast ratio, if that's the reason.
+    validations:
+      required: true
+  - type: textarea
+    id: affects
+    attributes:
+      label: What it touches
+      description: The components and apps that use it, if you know. `grep -r <css-name> contracts` lists the contracts.

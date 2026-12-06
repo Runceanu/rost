@@ -1,0 +1,52 @@
+name: New component
+description: Something an app needs that Rost doesn't have yet.
+title: "Component: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before asking, look at rost.build. What you need may be there under another name. A new component starts as a contract (`schema/template.contract.yaml`), so the questions below are what I'd fill that in from.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: What you'd call it in code. PascalCase.
+      placeholder: ListRow
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What it's for
+      description: The screen it goes on and what someone does with it there. One real example beats a general description.
+    validations:
+      required: true
+  - type: textarea
+    id: closest
+    attributes:
+      label: The closest thing Rost has
+      description: Which component comes nearest, and why it isn't enough. "ListItem is for rows you pick, these are rows you read" is the kind of answer I mean.
+    validations:
+      required: true
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts and variants
+      description: What it's made of, and what changes between versions of it (size, status, state). Leave it empty if you don't know yet.
+  - type: input
+    id: figma
+    attributes:
+      label: Figma
+      description: A link to a frame, if there's a drawing. Not required, a component can start in the contract.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app needs it
+      options:
+        - accounting-app
+        - portfolio-site
+        - rost.build
+        - Somewhere else
+    validations:
+      required: true

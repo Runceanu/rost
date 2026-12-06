@@ -1,0 +1,53 @@
+name: Deviation
+description: An app does something differently from its contract, on purpose.
+title: "Deviation: "
+labels: [deviation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If code differs from a contract and nobody wrote it down, that's drift. Written down, it's a decision. This is for writing it down, or for asking whether Rost itself should change. Each answer ends up as a deviation in the contract: `what`, `why` and `raisedWithDesign`.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The contract's id, as in `contracts/<id>.contract.yaml`.
+      placeholder: inline-banner
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - accounting-app
+        - portfolio-site
+        - Every app
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's different
+      description: The property and both values, the contract's and the app's. Name the element and the variant.
+      placeholder: "`text`: white-space is nowrap in the contract, normal in the app."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What breaks or looks wrong with the contract's value. A screenshot or the screen width helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where should it go
+      description: When every app would need the same fix, it usually belongs in Rost.
+      options:
+        - Into Rost, for every app
+        - It stays this app's own
+        - Not sure
+    validations:
+      required: true
