@@ -4,7 +4,7 @@ id: icon
 name: Icon
 kind: component
 status: stable
-summary: One of Rost's 23 glyphs, 24px, in the colour of the text around it.
+summary: One of Rost's 24 glyphs, 24px, in the colour of the text around it.
 category: display
 related: [ icon-button, button, illustration ]
 source:
@@ -18,9 +18,9 @@ source:
 props:
   name:
     type: enum
-    values: [ arrow-down, arrow-down-left, arrow-left, arrow-right, arrow-up, chevron-down, chevron-left, chevron-right, chevron-up, circle-outline, desktop, dot, down-right, drag, lock, minus, mobile, plus, scroll, search, star, up-left, up-right ]
+    values: [ arrow-down, arrow-down-left, arrow-left, arrow-right, arrow-up, chevron-down, chevron-left, chevron-right, chevron-up, circle-outline, desktop, dot, down-right, drag, lock, map-pin, minus, mobile, plus, scroll, search, star, up-left, up-right ]
     default: arrow-right
-    notes: "The file in `assets/icons/`, without `.svg`. Figma calls it `icons/<name>`. `circle-outline` is a file with no frame in Figma's set."
+    notes: "The file in `assets/icons/`, without `.svg`. Figma calls it `icons/<name>`. `circle-outline` and `map-pin` are files with no frame in Figma's set yet."
   size:
     type: enum
     values: [ Medium, Small, XSmall ]
@@ -114,6 +114,10 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/lock.svg), untokenised: "The icon file, `assets/icons/lock.svg`." }
+  - when: { name: map-pin }
+    elements:
+      root:
+        mask-image: { value: url(./svg/map-pin.svg), untokenised: "The icon file, `assets/icons/map-pin.svg`." }
   - when: { name: minus }
     elements:
       root:

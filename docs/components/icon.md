@@ -2,7 +2,7 @@
 
 # Icon
 
-> One of Rost's 23 glyphs, 24px, in the colour of the text around it.
+> One of Rost's 24 glyphs, 24px, in the colour of the text around it.
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 | Prop | Type | Values | Default |
 |---|---|---|---|
-| `name` | enum | `arrow-down` `arrow-down-left` `arrow-left` `arrow-right` `arrow-up` `chevron-down` `chevron-left` `chevron-right` `chevron-up` `circle-outline` `desktop` `dot` `down-right` `drag` `lock` `minus` `mobile` `plus` `scroll` `search` `star` `up-left` `up-right` | `arrow-right` |
+| `name` | enum | `arrow-down` `arrow-down-left` `arrow-left` `arrow-right` `arrow-up` `chevron-down` `chevron-left` `chevron-right` `chevron-up` `circle-outline` `desktop` `dot` `down-right` `drag` `lock` `map-pin` `minus` `mobile` `plus` `scroll` `search` `star` `up-left` `up-right` | `arrow-right` |
 | `size` | enum | `Medium` `Small` `XSmall` | `Medium` |
 | `label` | slot |  |  |
 
@@ -87,6 +87,7 @@ Every token this component uses, across all its variants.
 | `root` | `mask-image` | `url(./svg/down-right.svg)` | The icon file, `assets/icons/down-right.svg`. |
 | `root` | `mask-image` | `url(./svg/drag.svg)` | The icon file, `assets/icons/drag.svg`. |
 | `root` | `mask-image` | `url(./svg/lock.svg)` | The icon file, `assets/icons/lock.svg`. |
+| `root` | `mask-image` | `url(./svg/map-pin.svg)` | The icon file, `assets/icons/map-pin.svg`. |
 | `root` | `mask-image` | `url(./svg/minus.svg)` | The icon file, `assets/icons/minus.svg`. |
 | `root` | `mask-image` | `url(./svg/mobile.svg)` | The icon file, `assets/icons/mobile.svg`. |
 | `root` | `mask-image` | `url(./svg/plus.svg)` | The icon file, `assets/icons/plus.svg`. |

@@ -28,7 +28,15 @@ export const fixtures = Object.entries(NODES).flatMap(([type, states]) =>
 export const usage = `import { IconButton } from 'rost/components/icon-button/IconButton'
 
 <IconButton aria-label="Back" />
-<IconButton variant="secondary" aria-label="Previous project" />`
+<IconButton variant="secondary" aria-label="Previous project" />
+<IconButton
+  variant="secondary"
+  href="https://www.openstreetmap.org/?mlat=51.5mlat=43.84&mlon=10.50mlon=-0.12"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Open the place on a map"
+  icon={<Icon name="map-pin" size="small" />}
+/>`
 
 /** What the component's card on rost.build shows. */
 export const preview = (

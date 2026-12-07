@@ -89,6 +89,10 @@
   mask-image: url(./svg/lock.svg);
 }
 
+.rost-icon.rost-icon--name-map-pin {
+  mask-image: url(./svg/map-pin.svg);
+}
+
 .rost-icon.rost-icon--name-minus {
   mask-image: url(./svg/minus.svg);
 }
