@@ -30,6 +30,7 @@ npm run validate                 # schema, links between files, token names
 npm run docs                     # validate, then rebuild docs/
 npm run css -- thumbs            # write a component's CSS from its contract
 npm run test:visual -- thumbs    # render every variant and compare it with Figma's screenshot
+npm run test:visual -- --all     # every component, as CI does
 npm run pen                      # rebuild design/rost.lib.pen, the pen.dev library
 npm run site:dev                 # the website, live, on http://localhost:4321
 npm run deploy                   # build it and publish it to rost.build

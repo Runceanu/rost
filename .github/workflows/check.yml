@@ -3,8 +3,8 @@
 # or a contract changed without rebuilding them, this fails. Then the site has
 # to build.
 #
-# The visual test isn't here yet. It compares Chrome's render with Figma's, and
-# Linux draws text differently from the Mac the baselines were made on.
+# The visual test is its own workflow (visual.yml), on a Mac, because Linux
+# draws text differently from the Mac the baselines were made on.
 name: Check
 on:
   push:
