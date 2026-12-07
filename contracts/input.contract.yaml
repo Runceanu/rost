@@ -414,7 +414,7 @@ variants:
       supportive:
         color: { token: input/regular/hover/supportive, value: "#d3d9d5" }
 guidance:
-  status: agreed
+  status: proposed
   use:
     - title: One line of text
       text: "Any single line of text: email, name, an amount, search."
@@ -436,7 +436,11 @@ guidance:
   accessibility:
     element: |-
       a real `<input>` with a `<label for>`. The floating label is the label. Never a `placeholder`.
+    name: |-
+      the `<label for>` is the name, and the help text is the description, not part of it. The clear button is an IconButton named "Clear".
     supportiveText: connected with `aria-describedby`.
+    keyboard: |-
+      the browser's own: Tab in, type, Tab on. The clear button is the next Tab stop after the field. Pressing it empties the field and puts the caret back in it, so you can type again straight away. Escape doesn't clear it; that's the page's call.
     error: "`aria-invalid=\"true\"`, and the help text says how to fix it."
     colour: an error shows as the alarm icon and the message, not only red.
     focus: |-

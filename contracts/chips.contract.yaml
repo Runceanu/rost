@@ -195,7 +195,7 @@ variants:
         opacity: { token: opacity/gentle, value: "0.24" }
         cursor: { value: default, assert: false }
 guidance:
-  status: agreed
+  status: proposed
   use:
     - title: Filters and quick choices
       text: "Used for filters and quick choices in a row: categories, date ranges."
@@ -212,8 +212,12 @@ guidance:
   accessibility:
     element: |-
       `<button type="button">`, with `aria-pressed` when it filters. Pass `selected` (true or false) and Chip sets `aria-pressed` for you. Leave it out on a chip that just does something, and there's no `aria-pressed` at all.
+    name: |-
+      its words are its name, so they have to make sense after the group's name: "Filter by category", then "Food", not "Food filter".
     group: |-
       wrap the set in something with a name (`role="group"` and `aria-label="Filter by category"`).
+    keyboard: |-
+      the browser's own for a button: Tab reaches each chip, Space or Enter presses it, and a disabled chip is skipped. A row of filters is a row of buttons, not a radio group, so there are no arrow keys. Drawn `as="span"` it's not a stop at all, because what it sits in is.
     focus: "`focus-ring`, on `:focus-visible`."
   content: One or two words, sentence case.
 implementations:

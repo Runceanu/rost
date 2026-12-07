@@ -8,7 +8,7 @@
 |---|---|
 | Kind | component |
 | Contract | `review` · [chips.contract.yaml](../../contracts/chips.contract.yaml) |
-| Guidance | `agreed` |
+| Guidance | `proposed` |
 | Source | [Figma 139:317](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=139-317) · read 2026-08-19 · frozen 2026-10-20 |
 | Implemented in | Portfolio site (`src/rost/chips/Chip.tsx`, `.rost-chips`) |
 
@@ -59,7 +59,9 @@ One `status` (`Default`) and five states. Hover, pressed and focus come from the
 ## Accessibility
 
 - **Element**: `<button type="button">`, with `aria-pressed` when it filters. Pass `selected` (true or false) and Chip sets `aria-pressed` for you. Leave it out on a chip that just does something, and there's no `aria-pressed` at all.
+- **Name**: its words are its name, so they have to make sense after the group's name: "Filter by category", then "Food", not "Food filter".
 - **Group**: wrap the set in something with a name (`role="group"` and `aria-label="Filter by category"`).
+- **Keyboard**: the browser's own for a button: Tab reaches each chip, Space or Enter presses it, and a disabled chip is skipped. A row of filters is a row of buttons, not a radio group, so there are no arrow keys. Drawn `as="span"` it's not a stop at all, because what it sits in is.
 - **Focus**: `focus-ring`, on `:focus-visible`.
 
 ## Content

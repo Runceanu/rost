@@ -8,7 +8,7 @@
 |---|---|
 | Kind | component |
 | Contract | `review` · [input.contract.yaml](../../contracts/input.contract.yaml) |
-| Guidance | `agreed` |
+| Guidance | `proposed` |
 | Source | [Figma 240:273](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=240-273) · read 2026-08-19 · frozen 2026-10-20 |
 | Implemented in | Portfolio site (`src/rost/input/Input.tsx`, `.rost-input`)<br>Accounting app (`src/rost/input/Input.tsx`, `.rost-input`) |
 
@@ -77,7 +77,9 @@ Check what people typed when they leave the field or submit, not on every key.
 ## Accessibility
 
 - **Element**: a real `<input>` with a `<label for>`. The floating label is the label. Never a `placeholder`.
+- **Name**: the `<label for>` is the name, and the help text is the description, not part of it. The clear button is an IconButton named "Clear".
 - **Supportive Text**: connected with `aria-describedby`.
+- **Keyboard**: the browser's own: Tab in, type, Tab on. The clear button is the next Tab stop after the field. Pressing it empties the field and puts the caret back in it, so you can type again straight away. Escape doesn't clear it; that's the page's call.
 - **Error**: `aria-invalid="true"`, and the help text says how to fix it.
 - **Colour**: an error shows as the alarm icon and the message, not only red.
 - **Focus**: the ring shows on `:focus-visible` and when you arrive by keyboard. Never remove the outline without the ring.
