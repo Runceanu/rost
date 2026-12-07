@@ -6,10 +6,12 @@ import { DateField } from './DateField'
 // One fixture per Figma variant, Select's seven, 208 wide. Hover is forced on
 // the box, focus on the button.
 const N = { def: '752:3', hov: '752:9', foc: '752:15', dis: '752:22', edef: '752:28', ehov: '752:35', efoc: '752:42' }
-const field = (disabled = false, error = false) => (
+const bare = (disabled = false, error = false) => (
   <DateField label="Invoice date" value={new Date(2026, 10, 17)} today={new Date(2026, 10, 17)} disabled={disabled} error={error} supportive={error ? 'An invoice can’t be dated after today' : undefined} />
 )
 const ring = (el: ReactElement) => <div style={{ padding: 4, width: 'fit-content' }}>{el}</div>
+// The field is as wide as its form, so each one sits in a box as wide as Figma's frame.
+const field = (...a: Parameters<typeof bare>) => <div style={{ width: 208 }}>{bare(...a)}</div>
 export const fixtures = [
   { node: N.def, name: 'state=Default, error=False', element: field() },
   { node: N.hov, name: 'state=Hover, error=False', force: ['hover'], element: field() },

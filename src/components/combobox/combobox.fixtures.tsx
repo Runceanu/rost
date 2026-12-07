@@ -9,10 +9,12 @@ const clients = [
   { value: 'c1', label: 'Client One' }, { value: 'c2', label: 'Client Two' }, { value: 'c3', label: 'Client Three' },
   { value: 'c4', label: 'Client Four' }, { value: 'c5', label: 'Client Five' }, { value: 'c6', label: 'Client Six' }, { value: 'c7', label: 'Client Seven' },
 ]
-const field = (disabled = false, error = false) => (
+const bare = (disabled = false, error = false) => (
   <Combobox label="Client" options={clients} value="c1" disabled={disabled} error={error} supportive={error ? 'This client has no VAT number yet' : undefined} />
 )
 const ring = (el: ReactElement) => <div style={{ padding: 4, width: 'fit-content' }}>{el}</div>
+// The field is as wide as its form, so each one sits in a box as wide as Figma's frame.
+const field = (...a: Parameters<typeof bare>) => <div style={{ width: 208 }}>{bare(...a)}</div>
 export const fixtures = [
   { node: N.def, name: 'state=Default, error=False', element: field() },
   { node: N.hov, name: 'state=Hover, error=False', force: ['hover'], element: field() },

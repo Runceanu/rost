@@ -10,10 +10,12 @@ const words: Record<BannerStatus, [string, string, string | null]> = {
   positive: ['Your bank is connected', 'Payments from it show up here within a day.', null],
   warning: ['The tax year closes on Friday', 'Three invoices still have no date paid.', 'See the three'],
 }
-const banner = (status: BannerStatus) => {
+const bare = (status: BannerStatus) => {
   const [t, d, a] = words[status]
   return <Banner status={status} title={t} description={d} actions={a ? <Link href="#banner">{a}</Link> : undefined} onDismiss={() => {}} />
 }
+// The field is as wide as its form, so each one sits in a box as wide as Figma's frame.
+const banner = (...a: Parameters<typeof bare>) => <div style={{ width: 560 }}>{bare(...a)}</div>
 export const fixtures = [
   { node: '780:14', name: 'status=Default', element: banner('default') },
   { node: '780:21', name: 'status=Negative', element: banner('negative') },
