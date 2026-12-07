@@ -10,7 +10,7 @@
 | Contract | `review` · [list-row.contract.yaml](../../contracts/list-row.contract.yaml) |
 | Guidance | `proposed` |
 | Source | [Figma 935:58](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=935-58) · read 2026-12-03 · frozen 2026-12-03 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/list-row/ListRow.tsx`, `.rost-list-row`) |
 
 ## Install
 

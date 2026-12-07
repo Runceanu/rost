@@ -10,7 +10,7 @@
 | Contract | `review` · [description-list.contract.yaml](../../contracts/description-list.contract.yaml) |
 | Guidance | `proposed` |
 | Source | [Figma 743:45](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=743-45) · read 2026-11-16 · frozen 2026-11-16 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/description-list/DescriptionList.tsx`, `.rost-description-list`) |
 
 ## Install
 

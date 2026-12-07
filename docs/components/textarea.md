@@ -8,9 +8,9 @@
 |---|---|
 | Kind | component |
 | Contract | `review` · [textarea.contract.yaml](../../contracts/textarea.contract.yaml) |
-| Guidance | `agreed` |
+| Guidance | `proposed` |
 | Source | [Figma 528:814](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=528-814) · read 2026-10-30 · frozen 2026-10-30 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/textarea/Textarea.tsx`, `.rost-textarea`) |
 
 ## Install
 
@@ -72,6 +72,7 @@ I built it in code from Input's contract, then drew it in the kit, on a page of 
 ## Accessibility
 
 - **Element**: a real `<textarea>` with a `<label for>`. Never a `placeholder` instead of the label.
+- **Name**: the `<label for>` is the name, and the help text is the description, not part of it.
 - **Supportive Text**: connected with `aria-describedby`.
 - **Error**: `aria-invalid="true"`, and the help text says how to fix it.
 - **Colour**: an error shows as the alarm icon and the message, not only red.

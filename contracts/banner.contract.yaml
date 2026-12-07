@@ -149,6 +149,10 @@ variants:
       dismiss:
         outline: { value: "var(--spacing-outline-medium) solid var(--banner-focus-ring)", untokenised: "Composed from tokens: a 2px ring in banner/focus-ring." }
         outline-offset: { value: "0", assert: false }
+implementations:
+  accounting-app:
+    component: src/rost/banner/Banner.tsx
+    root: .rost-banner
 guidance:
   status: proposed
   use:

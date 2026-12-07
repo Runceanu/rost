@@ -46,6 +46,10 @@ elements:
     notes: "A `<dd>`, in the main text colour."
     styles:
       color: { token: description-list/detail, value: "#ededed" }
+implementations:
+  accounting-app:
+    component: src/rost/description-list/DescriptionList.tsx
+    root: .rost-description-list
 guidance:
   status: proposed
   use:

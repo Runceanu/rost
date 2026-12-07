@@ -10,7 +10,7 @@
 | Contract | `review` · [step.contract.yaml](../../contracts/step.contract.yaml) |
 | Guidance | `proposed` |
 | Source | [Figma 744:30](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=744-30) · read 2026-11-16 · frozen 2026-11-16 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/step/Step.tsx`, `.rost-step`) |
 
 ## Install
 

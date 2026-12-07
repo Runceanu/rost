@@ -97,6 +97,10 @@ variants:
         color: { token: step/upcoming/number, value: "#999999" }
       label:
         color: { token: step/upcoming/label, value: "#999999" }
+implementations:
+  accounting-app:
+    component: src/rost/step/Step.tsx
+    root: .rost-step
 guidance:
   status: proposed
   use:

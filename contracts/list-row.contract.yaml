@@ -71,6 +71,10 @@ elements:
       white-space: { value: nowrap, assert: false, notes: "An amount stays on one line." }
       font-weight: { token: typography/body/font-weight/medium, value: "500" }
       color: { token: list-row/trailing, value: "#ededed" }
+implementations:
+  accounting-app:
+    component: src/rost/list-row/ListRow.tsx
+    root: .rost-list-row
 guidance:
   status: proposed
   use:

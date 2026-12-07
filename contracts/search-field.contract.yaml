@@ -206,6 +206,10 @@ variants:
       clear:
         outline: { value: "var(--spacing-outline-medium) solid var(--search-field-focus-ring)", untokenised: "Composed from tokens: a 2px ring in search-field/focus-ring." }
         outline-offset: { value: "0", assert: false }
+implementations:
+  accounting-app:
+    component: src/rost/search-field/SearchField.tsx
+    root: .rost-search-field
 guidance:
   status: proposed
   use:

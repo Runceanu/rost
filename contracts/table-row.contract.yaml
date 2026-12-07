@@ -4,7 +4,7 @@ id: table-row
 name: TableRow
 partOf: table
 kind: component
-status: review
+status: stable
 summary: One row of a Table, with a hairline under it. It can be a link or something you pick, through its header cell.
 category: display
 related: [ table, table-item, list-item ]
@@ -62,6 +62,10 @@ variants:
         outline-width: { token: spacing/outline/medium, value: 2px }
         outline-offset: { value: -2px, untokenised: "Inside the row, the ring's own width, so it isn't cut by the rows around it." }
         outline-color: { token: table-row/focus/focus-ring, value: "#999999" }
+implementations:
+  accounting-app:
+    component: src/rost/table-row/TableRow.tsx
+    root: .rost-table-row
 guidance:
   status: agreed
   use:

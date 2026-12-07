@@ -10,7 +10,7 @@
 | Contract | `review` · [stepper.contract.yaml](../../contracts/stepper.contract.yaml) |
 | Guidance | `proposed` |
 | Source | [Figma 744:31](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=744-31) · read 2026-11-16 · frozen 2026-11-16 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/stepper/Stepper.tsx`, `.rost-stepper`) |
 
 ## Install
 

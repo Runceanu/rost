@@ -306,6 +306,9 @@ implementations:
   portfolio-site:
     component: src/rost/icon-button/IconButton.tsx
     root: .rost-icon-button
+  accounting-app:
+    component: src/rost/icon-button/IconButton.tsx
+    root: .rost-icon-button
 guidance:
   status: agreed
   use:

@@ -4,7 +4,7 @@ id: table-item
 name: TableItem
 partOf: table
 kind: component
-status: review
+status: stable
 summary: One cell of a TableRow. Its content with an optional line under it, and leading and trailing slots for a Badge or an icon.
 category: display
 related: [ table, table-row, badge ]
@@ -189,6 +189,10 @@ variants:
         align-items: { value: flex-end, assert: false }
       label:
         white-space: { value: nowrap, assert: false, notes: "An amount stays on one line, its minus sign too. General Sans has no tabular figures, so amounts line up on their right edge, not digit by digit." }
+implementations:
+  accounting-app:
+    component: src/rost/table-item/TableItem.tsx
+    root: .rost-table-item
 guidance:
   status: agreed
   use:

@@ -10,7 +10,7 @@
 | Contract | `review` · [banner.contract.yaml](../../contracts/banner.contract.yaml) |
 | Guidance | `proposed` |
 | Source | [Figma 780:54](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=780-54) · read 2026-11-30 · frozen 2026-11-30 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/banner/Banner.tsx`, `.rost-banner`) |
 
 ## Install
 

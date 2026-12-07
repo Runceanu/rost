@@ -34,6 +34,10 @@ elements:
       width: { token: spacing/size/small, value: 24px }
       height: { token: spacing/outline/small, value: 1px }
       background: { token: stepper/connector, value: "#3a3a3a" }
+implementations:
+  accounting-app:
+    component: src/rost/stepper/Stepper.tsx
+    root: .rost-stepper
 guidance:
   status: proposed
   use:

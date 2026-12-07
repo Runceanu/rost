@@ -215,8 +215,12 @@ variants:
       focus-ring:
         display: { value: block, assert: false }
         border-color: { token: textarea/negative/focus/focus-ring, value: "#00d669" }
+implementations:
+  accounting-app:
+    component: src/rost/textarea/Textarea.tsx
+    root: .rost-textarea
 guidance:
-  status: agreed
+  status: proposed
   use:
     - title: More than a line
       text: "Text that runs to more than a line: a note on a payment, a message, a description."
@@ -239,6 +243,7 @@ guidance:
     I built it in code from Input's contract, then drew it in the kit, on a page of its own, with Input's variables. The seven variants match Figma.
   accessibility:
     element: "a real `<textarea>` with a `<label for>`. Never a `placeholder` instead of the label."
+    name: the `<label for>` is the name, and the help text is the description, not part of it.
     supportiveText: connected with `aria-describedby`.
     error: "`aria-invalid=\"true\"`, and the help text says how to fix it."
     colour: an error shows as the alarm icon and the message, not only red.

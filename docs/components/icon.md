@@ -10,7 +10,7 @@
 | Contract | `review` · [icon.contract.yaml](../../contracts/icon.contract.yaml) |
 | Guidance | `proposed` |
 | Source | [Figma 92:15](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=92-15) · read 2026-10-30 · frozen 2026-10-30 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/icon/Icon.tsx`, `.rost-icon`) |
 
 ## Install
 

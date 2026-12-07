@@ -6,6 +6,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
+- **The accounting app is registered where it's used.** It copies 21 components, but only a few contracts listed it under `implementations`. Now all 21 do. That put Table, TableItem and TableRow over the line to stable, which makes 17. Textarea got the same name note as Input, waiting for me to sign it off. Nine more (Banner, DescriptionList, Dropzone, Icon, ListRow, SearchField, Stat, Step and Stepper) are used and pass the check, and only need their guidance signed off.
 - **Seven more stable.** Carousel, IconButton, Projects, Testimonials, Thumbs, ToggleGroup and Tooltip went from `review` to `stable`. Each one ticks every box in [When it's done](CONTRACT.md#when-its-done): an app uses it and passes the check, the guidance is agreed and covers element, name, keyboard and focus, and nothing is pending. That's 12 stable out of 88. Then Chips and Input: their accessibility notes now cover the name and the keyboard too, and I signed them off the same day, so both are stable too. That makes 14 out of 88.
 - **The Menu effect, read at last.** Its blur had been taken from the nav since August, because Dev Mode wouldn't give the style's own value. The Plugin API does: Figma's "Menu" style is a Glass effect (refraction, dispersion, a light), with a frost of 0. There's nothing to read a blur from. CSS can't bend light, so code keeps the 12px blur and the contract says so as a deviation. I decided the same day: the blur stays. The contract isn't a draft any more.
 - **The visual test runs in CI.** Every push and pull request now draws all 362 variants in Chrome and compares them with Figma, on GitHub's Mac runner, since the baselines were made on a Mac and Linux draws text differently. General Sans comes from Fontshare's free download. The first run passed with the same numbers as on my machine (the worst variant 2.50% both times). When something differs, the side by sides are kept for a week as a download on the run. `node bin/visual-test.mjs --all` does the same locally.
@@ -20,14 +21,21 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 <!-- contracts 2026-12-07: written by bin/changes.mjs -->
 <details><summary>In the contracts</summary>
 
-- **Banner**: `root`: `width` `560px` → `100%`.
+- **Banner**:
+  - `root`: `width` `560px` → `100%`.
+  - used in the accounting app.
 - **Carousel**: went from `review` to `stable`.
 - **Chip**: went from `review` to `stable`.
 - **Code**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
 - **Combobox**: `root`: `width` `208px` → `100%`.
 - **DateField**: `root`: `width` `208px` → `100%`.
+- **DescriptionList**: used in the accounting app.
 - **Disclosure**: `summary` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
-- **IconButton**: went from `review` to `stable`.
+- **Dropzone**: used in the accounting app.
+- **Icon**: used in the accounting app.
+- **IconButton**:
+  - went from `review` to `stable`.
+  - used in the accounting app.
 - **Input**:
   - went from `review` to `stable`.
   - `root`: `width` `208px` → `100%`.
@@ -36,14 +44,32 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 - **ListItem**:
   - `label`: new `overflow` `hidden`, new `text-overflow` `ellipsis`.
   - `description`: new `overflow` `hidden`, new `text-overflow` `ellipsis`.
+- **ListRow**: used in the accounting app.
 - **Menu**:
   - went from `draft` to `review`.
   - new deviation, decided: Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64,…
 - **Projects**: went from `review` to `stable`.
-- **SearchField**: `root`: `width` `240px` → `100%`.
+- **SearchField**:
+  - `root`: `width` `240px` → `100%`.
+  - used in the accounting app.
 - **Select**: `root`: `width` `208px` → `100%`.
+- **Stat**: used in the accounting app.
+- **Step**: used in the accounting app.
+- **Stepper**: used in the accounting app.
+- **Table**:
+  - went from `review` to `stable`.
+  - used in the accounting app.
+- **TableItem**:
+  - went from `review` to `stable`.
+  - used in the accounting app.
+- **TableRow**:
+  - went from `review` to `stable`.
+  - used in the accounting app.
 - **Testimonials**: went from `review` to `stable`.
 - **Text**: `root` when variant: eyebrow: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
+- **Textarea**:
+  - guidance is `proposed`.
+  - used in the accounting app.
 - **Thumbs**: went from `review` to `stable`.
 - **ToggleGroup**: went from `review` to `stable`.
 - **Tooltip**: went from `review` to `stable`.

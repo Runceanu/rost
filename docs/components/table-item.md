@@ -7,10 +7,10 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [table-item.contract.yaml](../../contracts/table-item.contract.yaml) |
+| Contract | `stable` · [table-item.contract.yaml](../../contracts/table-item.contract.yaml) |
 | Guidance | `agreed` |
 | Source | [Figma 527:126](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=527-126) · read 2026-10-30 · frozen 2026-10-30 |
-| Implemented in | nowhere yet |
+| Implemented in | Accounting app (`src/rost/table-item/TableItem.tsx`, `.rost-table-item`) |
 
 ## Install
 

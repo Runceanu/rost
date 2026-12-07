@@ -102,6 +102,10 @@ variants:
         outline-color: { token: dropzone/error/edge, value: "#f2705f" }
       help:
         color: { token: dropzone/error/help, value: "#f2705f" }
+implementations:
+  accounting-app:
+    component: src/rost/dropzone/Dropzone.tsx
+    root: .rost-dropzone
 guidance:
   status: proposed
   use:

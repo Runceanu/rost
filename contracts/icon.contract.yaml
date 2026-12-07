@@ -146,6 +146,10 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/up-right.svg), untokenised: "The icon file, `assets/icons/up-right.svg`." }
+implementations:
+  accounting-app:
+    component: src/rost/icon/Icon.tsx
+    root: .rost-icon
 guidance:
   status: proposed
   use:

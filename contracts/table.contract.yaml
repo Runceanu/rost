@@ -3,7 +3,7 @@ schemaVersion: 2
 id: table
 name: Table
 kind: component
-status: review
+status: stable
 summary: Rows of the same kind of thing, side by side in columns, like the accounting app's payments. No box, a hairline between rows.
 category: display
 related: [ table-row, table-item, list-item ]
@@ -51,6 +51,10 @@ elements:
     notes: "The `<tbody>` with the rows."
     styles:
       vertical-align: { value: middle, assert: false }
+implementations:
+  accounting-app:
+    component: src/rost/table/Table.tsx
+    root: .rost-table
 guidance:
   status: agreed
   use:

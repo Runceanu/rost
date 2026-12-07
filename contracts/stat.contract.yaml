@@ -71,6 +71,10 @@ variants:
     elements:
       delta:
         color: { token: stat/delta/neutral, value: "#999999" }
+implementations:
+  accounting-app:
+    component: src/rost/stat/Stat.tsx
+    root: .rost-stat
 guidance:
   status: proposed
   use:
