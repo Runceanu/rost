@@ -1,0 +1,282 @@
+# yaml-language-server: $schema=../schema/component-contract.schema.json
+schemaVersion: 2
+id: line-chart
+name: LineChart
+kind: component
+status: review
+summary: "How a few things changed over the same stretch of time: one line each, in the series colours, on a quiet grid, with a Legend under it. Point at a moment to read every value there."
+category: display
+related: [ bar-chart, sparkline, legend, stat, table ]
+source:
+  tool: figma
+  fileKey: 1Zy0wiWKXQAvsfDBX3KR0d
+  nodeId: "1011:4"
+  url: https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=1011-4
+  extractedAt: "2026-12-07"
+  extractedBy: hand
+  frozenAt: "2026-12-07"
+props:
+  label: { type: string, required: true, notes: "What the chart shows, like Spending by category, 2026. Its accessible name." }
+  categories: { type: node, required: true, notes: "The x axis, oldest first, as short labels: `['Jan', 'Feb', …]`. Every series has one value per category." }
+  series: { type: node, required: true, notes: "`{ name, values, colour? }`, one to eight. `colour` is 1 to 8 (`chart/series/N`); by default a series takes its place in the list. Give it its own number when a filter can hide others, so a colour follows its thing." }
+  format: { type: node, notes: "`(value) => string`, for the axis, the tooltip and screen readers: `(v) => euros(v)`. Plain numbers by default." }
+  min: { type: number, notes: "The bottom of the axis. 0 by default, or the lowest value when that's below 0. Set it only when 0 would squash the lines flat, and say so in `label`." }
+  max: { type: number, notes: "The top of the axis. Rounded up from the highest value by default." }
+  height: { type: number, default: 200, notes: "The plot's height in px, without the labels and the legend." }
+  endLabels: { type: boolean, notes: "Names at the end of each line. On by default for four series or fewer." }
+elements:
+  root:
+    notes: "A `<figure>`: the chart, then its Legend, 16px apart. The Legend is the Legend component, one item per series, in the series colours."
+    styles:
+      display: { value: grid, assert: false }
+      gap: { token: spacing/gap/medium, value: 16px }
+      margin: { token: spacing/gap/none, value: 0px }
+      min-width: { value: "0", assert: false }
+  body:
+    notes: "Three columns: the axis numbers, the plot, the end labels. The x labels sit under the plot, 8px down. 8px on top leave room for the highest axis number, which is centred on its line."
+    styles:
+      display: { value: grid, assert: false }
+      padding-top: { token: spacing/gap/small, value: 8px }
+      grid-template-columns: { value: auto 1fr auto, assert: false }
+      column-gap: { token: spacing/gap/small, value: 8px }
+      row-gap: { token: spacing/gap/small, value: 8px }
+  y-axis:
+    notes: "The axis numbers, each at its gridline's height. They share one grid cell, so the column is as wide as the widest."
+    styles:
+      display: { value: grid, assert: false }
+  y-label:
+    notes: "A number on the axis, right-aligned, in label type and the tertiary grey."
+    styles:
+      grid-area: { value: 1 / 1, assert: false }
+      align-self: { value: start, assert: false }
+      text-align: { value: end, assert: false }
+      white-space: { value: nowrap, assert: false }
+      font-variant-numeric: { value: tabular-nums, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/regular, value: "400" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: line-chart/label, value: "#999999" }
+  plot:
+    notes: "Where the lines are drawn, as tall as `height`. It takes focus, and the arrow keys move along the categories."
+    styles:
+      position: { value: relative, assert: false }
+      outline: { value: none, assert: false }
+  grid-line:
+    notes: "A 1px line across the plot at each axis number. Four or five of them, quiet on purpose."
+    styles:
+      position: { value: absolute, assert: false }
+      left: { value: "0", assert: false }
+      right: { value: "0", assert: false }
+      height: { token: spacing/outline/small, value: 1px }
+      background: { token: line-chart/grid, value: "#282828" }
+  svg:
+    notes: "The lines, stretched to the plot. The strokes don't stretch with it."
+    styles:
+      position: { value: absolute, assert: false }
+      inset: { value: "0", assert: false }
+      width: { value: 100%, assert: false }
+      height: { value: 100%, assert: false }
+      overflow: { value: visible, assert: false }
+  series-1:
+    optional: true
+    notes: "What carries a series' colour: its line, its dots and its square in the tooltip, all in `currentColor`. One part per colour, `chart/series/1` to `chart/series/8`, so the check can see every one."
+    styles:
+      color: { token: chart/series/1, value: "#3bb360" }
+  series-2:
+    optional: true
+    notes: "Series 2's colour."
+    styles:
+      color: { token: chart/series/2, value: "#db5fa1" }
+  series-3:
+    optional: true
+    notes: "Series 3's colour."
+    styles:
+      color: { token: chart/series/3, value: "#4693f1" }
+  series-4:
+    optional: true
+    notes: "Series 4's colour."
+    styles:
+      color: { token: chart/series/4, value: "#dd6f23" }
+  series-5:
+    optional: true
+    notes: "Series 5's colour."
+    styles:
+      color: { token: chart/series/5, value: "#00aeae" }
+  series-6:
+    optional: true
+    notes: "Series 6's colour."
+    styles:
+      color: { token: chart/series/6, value: "#c39308" }
+  series-7:
+    optional: true
+    notes: "Series 7's colour."
+    styles:
+      color: { token: chart/series/7, value: "#9b79ee" }
+  series-8:
+    optional: true
+    notes: "Series 8's colour."
+    styles:
+      color: { token: chart/series/8, value: "#db5c6c" }
+  line:
+    notes: "A series' values joined, a 2px line with round ends and joins, in its series colour."
+    styles:
+      fill: { value: none, assert: false }
+      stroke: { value: currentColor, assert: false }
+      stroke-width: { token: spacing/outline/medium, value: 2px }
+      stroke-linecap: { value: round, assert: false }
+      stroke-linejoin: { value: round, assert: false }
+      vector-effect: { value: non-scaling-stroke, assert: false }
+  dot:
+    notes: "An 8px dot at a line's last value, and on every line at the moment you point at. A 2px ring in the page colour keeps it clear of the lines it sits on."
+    styles:
+      position: { value: absolute, assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      margin-left: { value: -4px, assert: false }
+      margin-top: { value: -4px, assert: false }
+      border-radius: { token: spacing/radius/full, value: 10000px }
+      background: { value: currentColor, assert: false }
+      outline-style: { value: solid, assert: false }
+      outline-width: { token: spacing/outline/medium, value: 2px }
+      outline-color: { token: line-chart/ring, value: "#060805" }
+  ends:
+    optional: true
+    notes: "The end labels' column. Like the axis, they share one grid cell."
+    styles:
+      display: { value: grid, assert: false }
+  end-label:
+    optional: true
+    notes: "A series' name by its line's last value, in the secondary text colour, never the series colour. Moved apart when two would touch."
+    styles:
+      grid-area: { value: 1 / 1, assert: false }
+      align-self: { value: start, assert: false }
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/regular, value: "400" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: line-chart/end-label, value: "#d3d9d5" }
+  x-axis:
+    notes: "The category labels, under the plot. When there are more than fit, every second or third is left out."
+    styles:
+      position: { value: relative, assert: false }
+      grid-column: { value: "2", assert: false }
+      height: { token: typography/label/line-height, value: 14px }
+  x-label:
+    notes: "A category, centred under its point. The first and last line up with the plot's edges."
+    styles:
+      position: { value: absolute, assert: false }
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/regular, value: "400" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: line-chart/label, value: "#999999" }
+  crosshair:
+    optional: true
+    notes: "A 1px upright line at the moment you point at."
+    styles:
+      position: { value: absolute, assert: false }
+      top: { value: "0", assert: false }
+      bottom: { value: "0", assert: false }
+      width: { token: spacing/outline/small, value: 1px }
+      margin-left: { value: -0.5px, assert: false }
+      background: { token: line-chart/crosshair, value: "#3a3a3a" }
+      pointer-events: { value: none, assert: false }
+  tooltip:
+    optional: true
+    notes: "The values at that moment: the category, then one row per series. It sits beside the crosshair, on the side with more room."
+    styles:
+      position: { value: absolute, assert: false }
+      top: { value: "0", assert: false }
+      z-index: { value: "1", assert: false }
+      display: { value: grid, assert: false }
+      gap: { token: spacing/gap/2xsmall, value: 4px }
+      min-width: { value: 120px, assert: false, untokenised: "Wide enough that the values don't jump about as you move. It's a floor, not a size." }
+      padding: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/xsmall, value: 4px }
+      background: { token: line-chart/tooltip/background, value: "#3a3a3a" }
+      pointer-events: { value: none, assert: false }
+  tooltip-title:
+    optional: true
+    notes: "The category, medium weight in the main text colour."
+    styles:
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/medium, value: "500" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: line-chart/tooltip/value, value: "#ededed" }
+  tooltip-row:
+    optional: true
+    notes: "A series: its square, its name, and its value on the right."
+    styles:
+      display: { value: flex, assert: false }
+      align-items: { value: center }
+      gap: { token: spacing/gap/xsmall, value: 6px }
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/regular, value: "400" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: line-chart/tooltip/label, value: "#d3d9d5" }
+  swatch:
+    optional: true
+    notes: "An 8px square with 2px corners in the series colour, as in Legend."
+    styles:
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/gap/small, value: 8px }
+      height: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/2xsmall, value: 2px }
+      background: { value: currentColor, assert: false }
+  tooltip-value:
+    optional: true
+    notes: "The value, pushed right, medium weight in the main text colour, with figures that line up."
+    styles:
+      margin-left: { value: auto, assert: false }
+      padding-left: { token: spacing/gap/small, value: 8px }
+      font-variant-numeric: { value: tabular-nums, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/medium, value: "500" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: line-chart/tooltip/value, value: "#ededed" }
+  table:
+    notes: "The same numbers as a `<table>`, hidden from sight and there for screen readers: a row per category, a column per series."
+    styles:
+      position: { value: absolute, assert: false }
+      width: { value: 1px, assert: false }
+      height: { value: 1px, assert: false }
+      overflow: { value: hidden, assert: false }
+      clip-path: { value: inset(50%), assert: false }
+      white-space: { value: nowrap, assert: false }
+guidance:
+  status: proposed
+  use:
+    - title: A few things over the same months
+      text: "Spending on rent, tools and travel across a year. Each gets a line, and you can see which one is growing."
+    - title: One thing, with more detail than a Sparkline
+      text: "When the axis numbers matter. One line needs no Legend, so the chart leaves it out; the label says what it is."
+  avoid:
+    - title: Two different units
+      text: "Money and a count on the same chart need two axes, and two axes mislead. Draw two charts."
+    - title: More than eight lines
+      text: "There's no ninth colour, and past four or five the lines tangle. Put the small ones into Other, or draw one small chart each."
+    - title: A handful of figures
+      text: "Six months of one total reads better as a **BarChart**. Lines are for change, bars are for amounts."
+    - title: Good and bad
+      text: "Paid and overdue are status, not series. They take the status colours with a label."
+  behaviour: "The axis starts at 0 unless a value is below it or you set `min`, and rounds up to a tidy number. Pointing at the plot, or moving along it with the arrow keys, draws a line at the nearest category and shows every series' value there. The colours follow the series, so hiding one doesn't repaint the others. With four series or fewer, each line's name sits at its end."
+  accessibility:
+    element: "`<figure>` named by `label`. The drawing is hidden from screen readers; a hidden `<table>` holds the same numbers, a row per category."
+    keyboard: "The plot takes focus. Left and right move between categories, Home and End go to the first and last, Escape hides the values."
+    colour: "The series colours are at least 4.9:1 on the dark page and 3.2:1 in light, and neighbours stay apart for red-green colour blindness. A line is never told apart by its colour alone: the Legend names it, the end labels name it when there are four or fewer, and the tooltip names every row."
+    text: "Every label and number is in the text colours, never the series colour."
+  content: "Short categories, like Jan or Q3. Give `format` so the axis and the tooltip read in the units people use, like €1,200. Name series for what they are (Rent, Tools), not their colour."

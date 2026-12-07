@@ -1378,6 +1378,16 @@
   --legend-swatch: #747573;
   --legend-value: #ededed;
 
+  /* ── Component: line-chart ───────────────────────────────────────────────── */
+  --line-chart-crosshair: #3a3a3a;
+  --line-chart-end-label: #d3d9d5;
+  --line-chart-grid: #282828;
+  --line-chart-label: #999999;
+  --line-chart-ring: #060805;
+  --line-chart-tooltip-background: #3a3a3a;
+  --line-chart-tooltip-label: #d3d9d5;
+  --line-chart-tooltip-value: #ededed;
+
   /* ── Component: dropdown-menu ────────────────────────────────────────────── */
   --dropdown-menu-background: #171717;
   --dropdown-menu-edge: #3a3a3a;
@@ -1628,7 +1638,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 932 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 940 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -2100,6 +2110,14 @@
   --label: #171717;
   --legend-label: #171717;
   --legend-value: #060805;
+  --line-chart-crosshair: #d3d9d5;
+  --line-chart-end-label: #171717;
+  --line-chart-grid: #e0e3e1;
+  --line-chart-label: #6a6b69;
+  --line-chart-ring: #fcfcfc;
+  --line-chart-tooltip-background: #d3d9d5;
+  --line-chart-tooltip-label: #171717;
+  --line-chart-tooltip-value: #060805;
   --list-item-dot: #060805;
   --list-item-selected-default-dot: #fcfcfc;
   --list-item-selected-default-icon: #171717;
@@ -3036,6 +3054,14 @@
   --label: #d3d9d5;
   --legend-label: #d3d9d5;
   --legend-value: #ededed;
+  --line-chart-crosshair: #3a3a3a;
+  --line-chart-end-label: #d3d9d5;
+  --line-chart-grid: #282828;
+  --line-chart-label: #999999;
+  --line-chart-ring: #060805;
+  --line-chart-tooltip-background: #3a3a3a;
+  --line-chart-tooltip-label: #d3d9d5;
+  --line-chart-tooltip-value: #ededed;
   --list-item-dot: #ededed;
   --list-item-selected-default-dot: #060805;
   --list-item-selected-default-icon: #060805;

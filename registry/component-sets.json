@@ -806,6 +806,13 @@
       { "nodeId": "1001:2", "name": "legend series", "width": 212, "height": 14 }
     ]
   },
+  "line-chart": {
+    "name": "LineChart",
+    "setNodeId": "1011:4",
+    "variants": [
+      { "nodeId": "1011:4", "name": "line-chart", "width": 480, "height": 260 }
+    ]
+  },
   "menu-item": {
     "name": "MenuItem",
     "setNodeId": "755:23",

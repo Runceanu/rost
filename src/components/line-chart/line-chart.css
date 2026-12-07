@@ -1,0 +1,221 @@
+/* Generated from contracts/line-chart.contract.yaml by bin/build-css.mjs. Don't edit: change the contract and rebuild. */
+
+.rost-line-chart, .rost-line-chart :where(:not([class*="rost-"]), [class*="rost-line-chart__"]) { box-sizing: border-box; margin: 0; }
+.rost-line-chart > img, .rost-line-chart [class*="__icons-"] > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rost-line-chart ::placeholder { color: inherit; opacity: 1; }
+
+.rost-line-chart {
+  display: grid;
+  gap: var(--spacing-gap-medium);
+  margin: var(--spacing-gap-none);
+  min-width: 0;
+}
+
+.rost-line-chart__body {
+  display: grid;
+  padding-top: var(--spacing-gap-small);
+  grid-template-columns: auto 1fr auto;
+  column-gap: var(--spacing-gap-small);
+  row-gap: var(--spacing-gap-small);
+}
+
+.rost-line-chart__y-axis {
+  display: grid;
+}
+
+.rost-line-chart__y-label {
+  grid-area: 1 / 1;
+  align-self: start;
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-regular);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--line-chart-label);
+}
+
+.rost-line-chart__plot {
+  position: relative;
+  outline: none;
+}
+
+.rost-line-chart__grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--spacing-outline-small);
+  background: var(--line-chart-grid);
+}
+
+.rost-line-chart__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rost-line-chart__series-1 {
+  color: var(--chart-series-1);
+}
+
+.rost-line-chart__series-2 {
+  color: var(--chart-series-2);
+}
+
+.rost-line-chart__series-3 {
+  color: var(--chart-series-3);
+}
+
+.rost-line-chart__series-4 {
+  color: var(--chart-series-4);
+}
+
+.rost-line-chart__series-5 {
+  color: var(--chart-series-5);
+}
+
+.rost-line-chart__series-6 {
+  color: var(--chart-series-6);
+}
+
+.rost-line-chart__series-7 {
+  color: var(--chart-series-7);
+}
+
+.rost-line-chart__series-8 {
+  color: var(--chart-series-8);
+}
+
+.rost-line-chart__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--spacing-outline-medium);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rost-line-chart__dot {
+  position: absolute;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: var(--spacing-radius-full);
+  background: currentColor;
+  outline-style: solid;
+  outline-width: var(--spacing-outline-medium);
+  outline-color: var(--line-chart-ring);
+}
+
+.rost-line-chart__ends {
+  display: grid;
+}
+
+.rost-line-chart__end-label {
+  grid-area: 1 / 1;
+  align-self: start;
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-regular);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--line-chart-end-label);
+}
+
+.rost-line-chart__x-axis {
+  position: relative;
+  grid-column: 2;
+  height: var(--typography-label-line-height);
+}
+
+.rost-line-chart__x-label {
+  position: absolute;
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-regular);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--line-chart-label);
+}
+
+.rost-line-chart__crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--spacing-outline-small);
+  margin-left: -0.5px;
+  background: var(--line-chart-crosshair);
+  pointer-events: none;
+}
+
+.rost-line-chart__tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  gap: var(--spacing-gap-2xsmall);
+  min-width: 120px;
+  padding: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-xsmall);
+  background: var(--line-chart-tooltip-background);
+  pointer-events: none;
+}
+
+.rost-line-chart__tooltip-title {
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-medium);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--line-chart-tooltip-value);
+}
+
+.rost-line-chart__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-xsmall);
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-regular);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--line-chart-tooltip-label);
+}
+
+.rost-line-chart__swatch {
+  flex-shrink: 0;
+  width: var(--spacing-gap-small);
+  height: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-2xsmall);
+  background: currentColor;
+}
+
+.rost-line-chart__tooltip-value {
+  margin-left: auto;
+  padding-left: var(--spacing-gap-small);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-medium);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--line-chart-tooltip-value);
+}
+
+.rost-line-chart__table {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

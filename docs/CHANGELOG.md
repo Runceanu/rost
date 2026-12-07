@@ -6,6 +6,8 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
+- **LineChart.** How a few things changed over the same months, one line each in the series colours, on a quiet grid with a Legend under it. Point at it, or tab to it and use the arrow keys, and a line marks that month with every series' value beside it. With four series or fewer each line has its name at its end, so no line depends on its colour alone, and a hidden table gives screen readers the same numbers. The axis starts at 0 and rounds up to a tidy number; there's never a second axis. It's in Figma on its own page, with eight new `line-chart/*` tokens that point at the text and background colours already there, and it matches Figma (0.14% of pixels differ beyond 1px). Its guidance is `proposed` until I've read it, and no app uses it yet.
+- **The npm package is ready.** `npm pack` gives 368 files, 288 kB, with nothing private in them, and an install from that file works: `npx rost list`, `npx rost add`, and the `rost/tokens.css` and `rost/components/*` imports. The name `rost` is free on npm. Publishing now runs `npm run validate` first. I haven't published it yet; until I do, `npx github:Runceanu/rost` is still the way in.
 - **IconButton can be a link, and there's a map pin.** Give IconButton an `href` and it's an `<a>`, same look and states, with `target` and `rel` passed through. Button already worked that way. Before, an app that wanted a round "open this on a map" button had to wrap the `span` form in its own link and draw its own focus ring. Icon has `map-pin` now, 24 glyphs, so that button can say *map* instead of borrowing `up-right`. The pin isn't in Figma's Icons set yet, like `circle-outline`, so it has no baseline. It needs a frame there. ([#6](https://github.com/Runceanu/rost/issues/6))
 - **The apps' last hand-made controls are Rost's.** The portfolio site had its own previous and next arrows on seven pages, 24 buttons with seven copies of the same CSS. They're IconButton's Secondary now, with one shared rule that turns the Next one round. The accounting app's "Or type a single row" fold is Disclosure. Two things stay the site's own on purpose: a small icon rail beside two case studies' screens, which Rost has nothing like, and two bare screenshots that aren't a Figure because they have no caption. Disclosure's guidance is still `proposed`, so it isn't stable yet.
 - **Release notes don't name clients.** The "In the contracts" lists quote old versions of a contract, and one old deviation named a client that the contract stopped naming last month. `bin/changes.mjs` now writes "Client" for those names. It knows them only by a hash, so the list doesn't name them either.
@@ -58,6 +60,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
   - went from `review` to `stable`.
   - `root`: `width` `208px` → `100%`.
 - **Kbd**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
+- **LineChart**: new, `review`.
 - **Link**: `root` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
 - **ListItem**:
   - `label`: new `overflow` `hidden`, new `text-overflow` `ellipsis`.

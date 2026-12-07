@@ -6,10 +6,10 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2455 | 60% | Uses a token, and the check tests it. |
+| Has a token | 2524 | 59% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How it's built | 1272 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
-| Figma frame size | 218 | 5% | A root size that is just the Figma frame. Written down, not checked. |
+| How it's built | 1318 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
+| Figma frame size | 235 | 6% | A root size that is just the Figma frame. Written down, not checked. |
 | No token, on purpose | 176 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 0 | 0% | No token and no reason. Each one needs a decision from me. |
 
@@ -55,6 +55,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Input](components/input.md) | 155 | · | 55 | 3 | 4 | · |
 | [Kbd](components/kbd.md) | 13 | · | 5 | · | 1 | · |
 | [Legend](components/legend.md) | 57 | · | 24 | 1 | · | · |
+| [LineChart](components/line-chart.md) | 69 | · | 46 | 17 | · | · |
 | [Link](components/link.md) | 12 | · | 8 | 6 | 1 | · |
 | [ListItem](components/list-item.md) | 99 | · | 43 | 4 | 2 | · |
 | [ListRow](components/list-row.md) | 16 | · | 14 | 2 | · | · |
@@ -213,6 +214,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Illustration](components/illustration.md) | `drawing.width` | `100%` | The drawing fills the 72px box. |
 | [Illustration](components/illustration.md) | `drawing.height` | `100%` | The drawing fills the 72px box. |
 | [Kbd](components/kbd.md), [Toolbar](components/toolbar.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |
+| [LineChart](components/line-chart.md) | `tooltip.min-width` | `120px` | Wide enough that the values don't jump about as you move. It's a floor, not a size. |
 | [Link](components/link.md) | `root.text-underline-offset` | `0.2em` | Follows the text's size, so it's in em, not a space token. |
 | [ListItem](components/list-item.md) | `root.width` | `100%` | As wide as its list. Figma's sample is 208px. |
 | [ListItem](components/list-item.md) | `background.inset` | `4px` | Figma's own 4px inset of the plate. |
@@ -280,7 +282,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 932 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 940 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -430,4 +432,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1433** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1433** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1441** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1441** of them. `npm run tokens` builds it from that read, so they can't come apart.

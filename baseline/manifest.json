@@ -3020,5 +3020,14 @@
       "width": 400,
       "height": 69
     }
+  ],
+  "line-chart": [
+    {
+      "nodeId": "1011:4",
+      "name": "line-chart",
+      "file": "1011-4.png",
+      "width": 480,
+      "height": 260
+    }
   ]
 }
