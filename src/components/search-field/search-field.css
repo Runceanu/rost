@@ -10,7 +10,7 @@
   position: relative;
   gap: var(--spacing-gap-small);
   height: var(--spacing-size-medium);
-  width: 240px;
+  width: 100%;
   padding-left: var(--spacing-gap-small-medium);
   padding-right: var(--spacing-gap-small-medium);
   border-radius: var(--spacing-radius-medium);

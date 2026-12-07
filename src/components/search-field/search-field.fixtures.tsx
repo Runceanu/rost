@@ -6,8 +6,10 @@ import { Text } from '../text/Text'
 // One fixture per Figma variant, 240 wide. Hover is forced on the box,
 // focus on the input.
 const N = { def: '773:3', fil: '773:9', hov: '773:18', foc: '773:24', dis: '773:31' }
-const field = (value = '', disabled = false) => <SearchField label="Search clients" value={value} disabled={disabled} onValueChange={() => {}} />
+const bare = (value = '', disabled = false) => <SearchField label="Search clients" value={value} disabled={disabled} onValueChange={() => {}} />
 const ring = (el: ReactElement) => <div style={{ padding: 4, width: 'fit-content' }}>{el}</div>
+// The field is as wide as its form, so each one sits in a box as wide as Figma's frame.
+const field = (...a: Parameters<typeof bare>) => <div style={{ width: 240 }}>{bare(...a)}</div>
 export const fixtures = [
   { node: N.def, name: 'state=Default, filled=False', element: field() },
   { node: N.fil, name: 'state=Default, filled=True', element: field('Client One') },

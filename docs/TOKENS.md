@@ -8,9 +8,9 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 |---|---|---|---|
 | Has a token | 2455 | 60% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How it's built | 1266 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
-| Figma frame size | 219 | 5% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 180 | 4% | Plain on purpose, and the contract says why. |
+| How it's built | 1272 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
+| Figma frame size | 218 | 5% | A root size that is just the Figma frame. Written down, not checked. |
+| No token, on purpose | 175 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 0 | 0% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
@@ -21,7 +21,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Avatar](components/avatar.md) | 22 | · | 12 | 2 | · | · |
 | [AvatarGroup](components/avatar-group.md) | 11 | · | 6 | · | 4 | · |
 | [Badge](components/badge.md) | 32 | · | 23 | · | 2 | · |
-| [Banner](components/banner.md) | 37 | · | 18 | 3 | 6 | · |
+| [Banner](components/banner.md) | 37 | · | 19 | 3 | 5 | · |
 | [BarChart](components/bar-chart.md) | 22 | · | 14 | 1 | · | · |
 | [Breadcrumb](components/breadcrumb.md) | 13 | · | 7 | 1 | 1 | · |
 | [Button](components/button.md) | 83 | · | 45 | 3 | 5 | · |
@@ -32,11 +32,11 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Checkbox](components/checkbox.md) | 38 | · | 20 | 8 | 1 | · |
 | [Chip](components/chips.md) | 45 | · | 25 | 4 | 10 | · |
 | [Code](components/code.md) | 10 | · | 3 | 4 | 1 | · |
-| [Combobox](components/combobox.md) | 92 | · | 31 | 7 | 5 | · |
+| [Combobox](components/combobox.md) | 92 | · | 32 | 7 | 4 | · |
 | [ComboboxOption](components/combobox-option.md) | 22 | · | 6 | 2 | 1 | · |
 | [Command](components/command.md) | 41 | · | 17 | 5 | 3 | · |
 | [ContextMenu](components/context-menu.md) | 7 | · | 6 | 1 | 2 | · |
-| [DateField](components/date-field.md) | 76 | · | 28 | 2 | 3 | · |
+| [DateField](components/date-field.md) | 76 | · | 29 | 2 | 2 | · |
 | [DescriptionList](components/description-list.md) | 12 | · | 3 | · | 1 | · |
 | [Dialog](components/dialog.md) | 23 | · | 9 | 3 | 2 | · |
 | [Disclosure](components/disclosure.md) | 17 | · | 7 | 4 | · | · |
@@ -52,7 +52,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [IconButton](components/icon-button.md) | 87 | · | 39 | 2 | 6 | · |
 | [Illustration](components/illustration.md) | 5 | · | 6 | · | · | · |
 | [InlineBanner](components/inline-banner.md) | 48 | · | 38 | 3 | 8 | · |
-| [Input](components/input.md) | 155 | · | 54 | 4 | 4 | · |
+| [Input](components/input.md) | 155 | · | 55 | 3 | 4 | · |
 | [Kbd](components/kbd.md) | 13 | · | 5 | · | 1 | · |
 | [Legend](components/legend.md) | 57 | · | 24 | 1 | · | · |
 | [Link](components/link.md) | 12 | · | 8 | 6 | 1 | · |
@@ -73,8 +73,8 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Quote](components/quote.md) | 19 | · | 6 | 1 | · | · |
 | [Radio](components/radio.md) | 39 | · | 20 | 4 | 1 | · |
 | [Rating](components/rating.md) | 6 | · | 26 | 2 | 3 | · |
-| [SearchField](components/search-field.md) | 59 | · | 31 | 5 | 5 | · |
-| [Select](components/select.md) | 76 | · | 24 | 2 | 3 | · |
+| [SearchField](components/search-field.md) | 59 | · | 32 | 5 | 4 | · |
+| [Select](components/select.md) | 76 | · | 25 | 2 | 2 | · |
 | [Sheet](components/sheet.md) | 22 | · | 10 | 6 | 2 | · |
 | [Skeleton](components/skeleton.md) | 9 | · | 4 | 3 | 1 | · |
 | [Slider](components/slider.md) | 16 | · | 16 | 2 | 2 | · |
@@ -186,7 +186,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [AvatarGroup](components/avatar-group.md) | `avatar.box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
 | [AvatarGroup](components/avatar-group.md) | `more.margin-left` | `calc(-1 * var(--spacing-gap-small))` | Composed from a token: the overlap. |
 | [AvatarGroup](components/avatar-group.md) | `more.box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
-| [Banner](components/banner.md) | `root.width` | `560px` | Just the size of the Figma frame. On a page it's as wide as the page's column. |
+| [Banner](components/banner.md) | `root.width` | `100%` | As wide as the page's column. Figma's frame is 560px. |
 | [Banner](components/banner.md) | `dismiss.outline` | `var(--spacing-outline-medium) solid var(--banner-focus-ring)` | Composed from tokens: a 2px ring in banner/focus-ring. |
 | [Calendar](components/calendar.md) | `grid.grid-template-columns` | `repeat(7, var(--spacing-size-medium))` | Composed from a token: seven columns, each a day wide. |
 | [CalendarDay](components/calendar-day.md) | `root.outline` | `var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)` and 1 more, one per state | Composed from tokens: a 2px ring in calendar-day/focus-ring. |
@@ -194,7 +194,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Card](components/card.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the card. |
 | [Checkbox](components/checkbox.md), [Radio](components/radio.md) | `box.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the box. |
 | [Code](components/code.md) | `root.font-size` | `0.88em` | In a sentence it follows the text around it. Mono looks bigger than General Sans at the same size, so a little smaller. |
-| [Combobox](components/combobox.md), [DateField](components/date-field.md), [Select](components/select.md) | `root.width` | `208px` | Just the size of the Figma frame, as Input's is. A field is as wide as its form. |
+| [Combobox](components/combobox.md), [DateField](components/date-field.md), [Select](components/select.md) | `root.width` | `100%` | As wide as its form, the way ListItem is as wide as its list. Figma's frame is 208px. |
 | [Combobox](components/combobox.md), [DateField](components/date-field.md), [Input](components/input.md), [Select](components/select.md) | `supportive.top` | `calc(var(--spacing-size-large) + var(--spacing-gap-2xsmall))` | Composed from tokens: the field's height plus spacing/gap/2xsmall. |
 | [Combobox](components/combobox.md) | `listbox.max-height` | `240px` | Six options; more scroll. |
 | [Combobox](components/combobox.md) | `listbox.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
@@ -229,7 +229,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `dot.width` | `3px` | The dot's own size inside the icon. |
 | [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `dot.height` | `3px` | The dot's own size inside the icon. |
 | [Rating](components/rating.md) | `root.width` | `120px` | Five stars of spacing/size/small. |
-| [SearchField](components/search-field.md) | `root.width` | `240px` | The size of the Figma frame. In a page it's as wide as the list it narrows. |
+| [SearchField](components/search-field.md) | `root.width` | `100%` | As wide as the list it narrows. Figma's frame is 240px. |
 | [SearchField](components/search-field.md) | `clear.outline` | `var(--spacing-outline-medium) solid var(--search-field-focus-ring)` | Composed from tokens: a 2px ring in search-field/focus-ring. |
 | [Sheet](components/sheet.md) | `panel.width` | `400px` | A form's width. On a phone it's the screen less 16px. |
 | [Sheet](components/sheet.md) | `panel.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |

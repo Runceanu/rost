@@ -38,7 +38,7 @@ elements:
       gap: { token: spacing/gap/small-medium, value: 12px }
       padding: { token: spacing/gap/medium, value: 16px }
       border-radius: { token: spacing/radius/medium, value: 12px }
-      width: { value: 560px, untokenised: "Just the size of the Figma frame. On a page it's as wide as the page's column." }
+      width: { value: 100%, untokenised: "As wide as the page's column. Figma's frame is 560px." }
   icon:
     optional: true
     notes: "InlineBanner's 20px glyph for the status, in its colour. Default has none."

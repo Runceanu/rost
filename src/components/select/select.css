@@ -8,7 +8,7 @@
   display: block;
   position: relative;
   height: var(--spacing-size-large);
-  width: 208px;
+  width: 100%;
 }
 
 .rost-select__outline {

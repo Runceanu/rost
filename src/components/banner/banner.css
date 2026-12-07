@@ -10,7 +10,7 @@
   gap: var(--spacing-gap-small-medium);
   padding: var(--spacing-gap-medium);
   border-radius: var(--spacing-radius-medium);
-  width: 560px;
+  width: 100%;
 }
 
 .rost-banner__icon {

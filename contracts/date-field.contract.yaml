@@ -36,7 +36,7 @@ elements:
       display: { value: block, assert: false }
       position: { value: relative, assert: false }
       height: { token: spacing/size/large, value: 56px }
-      width: { value: 208px, untokenised: "Just the size of the Figma frame, as Input's is. A field is as wide as its form." }
+      width: { value: 100%, untokenised: "As wide as its form, the way ListItem is as wide as its list. Figma's frame is 208px." }
   outline:
     notes: "The field's fill and its 1px edge, on their own layer, as Input has them."
     styles:

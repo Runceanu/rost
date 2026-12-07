@@ -52,9 +52,9 @@ elements:
       border-radius: { token: spacing/radius/medium, value: 12px }
       cursor: { value: text, assert: false }
       width:
-        value: 208px
+        value: 100%
         assert: false
-        notes: Just the size of the Figma frame. A field is as wide as its form.
+        notes: "As wide as its form. Figma's frame is 208px."
   outline:
     notes: The field's fill and its 1px edge, on their own layer.
     styles:

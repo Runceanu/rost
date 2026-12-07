@@ -4,12 +4,14 @@ import { Select } from './Select'
 // One fixture per Figma variant, 208 wide like Input's. Hover is forced on
 // the field, focus on the select itself.
 const NODES = ['738:3', '738:9', '738:15', '738:22', '741:35', '741:42', '741:49']
-const field = (disabled = false, error = false) => (
+const bare = (disabled = false, error = false) => (
   <Select label="Currency" defaultValue="eur" disabled={disabled} error={error} supportive={error ? 'Invoices in this currency need a bank account' : undefined} onChange={() => {}}>
     <option value="eur">Euro</option>
     <option value="ron">Romanian leu</option>
   </Select>
 )
+// The field is as wide as its form, so each one sits in a box as wide as Figma's frame.
+const field = (...a: Parameters<typeof bare>) => <div style={{ width: 208 }}>{bare(...a)}</div>
 export const fixtures = [
   { node: NODES[0], name: 'state=Default, error=False', element: field() },
   { node: NODES[1], name: 'state=Hover, error=False', force: ['hover'], element: field() },
