@@ -58,6 +58,8 @@
 
 .rost-list-item__label {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: var(--font-family-base);
   font-weight: var(--typography-paragraph-font-weight-regular);
   font-size: var(--typography-paragraph-font-size);
@@ -67,6 +69,8 @@
 
 .rost-list-item__description {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: var(--font-family-base);
   font-weight: var(--typography-label-font-weight-regular);
   font-size: var(--typography-placeholder-font-size);
