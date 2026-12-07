@@ -36,7 +36,7 @@ import { build } from 'esbuild'
 import { chromium } from 'playwright'
 import pixelmatch from 'pixelmatch'
 import { PNG } from 'pngjs'
-import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -67,8 +67,12 @@ const metrics = process.env.ROST_METRICS
   ? ((a, d, g) => ` ascent-override: ${a}%; descent-override: ${d}%; line-gap-override: ${g}%;`)(...process.env.ROST_METRICS.split(','))
   : ' ' + (readFileSync(join(root, 'tokens/fonts.css'), 'utf8').match(/(?:ascent|descent|line-gap)-override:[^;]+;/g) ?? []).join(' ')
 const manifest = JSON.parse(readFileSync(join(root, 'baseline/manifest.json'), 'utf8'))
-const ids = process.argv.slice(2)
-if (!ids.length) { console.log('Usage: node bin/visual-test.mjs <id> [<id> ...]'); process.exit(1) }
+// --all: every component that has a baseline from Figma and fixtures to draw.
+const hasFixtures = (id) => existsSync(join(root, 'src/components', id)) && readdirSync(join(root, 'src/components', id)).some((f) => f.endsWith('.fixtures.tsx'))
+const ids = process.argv.includes('--all')
+  ? readdirSync(join(root, 'baseline'), { withFileTypes: true }).filter((d) => d.isDirectory() && hasFixtures(d.name)).map((d) => d.name).sort()
+  : process.argv.slice(2)
+if (!ids.length) { console.log('Usage: node bin/visual-test.mjs <id> [<id> ...] | --all'); process.exit(1) }
 
 /**
  * Pixels with no close match on the other side within one pixel, counted in

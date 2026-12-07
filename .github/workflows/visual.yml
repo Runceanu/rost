@@ -1,0 +1,39 @@
+# The visual test: every built variant drawn in Chrome and compared with
+# Figma's render in baseline/. It runs on a Mac because the baselines were
+# made on one, and Linux draws text differently.
+#
+# General Sans comes from Fontshare's free download, the same font the
+# baselines were drawn with. JetBrains Mono comes from Google Fonts in the
+# page itself.
+name: Visual
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  visual:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - name: General Sans
+        run: |
+          curl -sSL -o "$RUNNER_TEMP/general-sans.zip" https://api.fontshare.com/v2/fonts/download/general-sans
+          unzip -q "$RUNNER_TEMP/general-sans.zip" -d "$RUNNER_TEMP/general-sans"
+          font=$(find "$RUNNER_TEMP/general-sans" -name 'GeneralSans-Variable.ttf' | head -1)
+          test -n "$font"
+          echo "ROST_FONT=$font" >> "$GITHUB_ENV"
+      - name: Every variant against Figma
+        run: node bin/visual-test.mjs --all
+      - name: Keep the side-by-sides when something differs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-test
+          path: test-results/visual
+          retention-days: 7
