@@ -65,7 +65,8 @@
     "site:dev": "astro dev --root web --port 4321",
     "site:preview": "astro preview --root web --port 4321",
     "pen": "node bin/build-pen.mjs",
-    "pen:site": "npm run site && node bin/build-pen-pages.mjs web dist ../design/rost-build.pen --all"
+    "pen:site": "npm run site && node bin/build-pen-pages.mjs web dist ../design/rost-build.pen --all",
+    "prepublishOnly": "npm run validate"
   },
   "devDependencies": {
     "@astrojs/react": "4.4.2",
