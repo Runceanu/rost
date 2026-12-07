@@ -100,6 +100,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `panel` | `width` | `400px` | Wide enough for two lines of words and two buttons. On a phone it's as wide as the screen allows. |
 | `panel` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 
 See it live, with every value of every variant: [rost.build/components/dialog/](https://rost.build/components/dialog/)

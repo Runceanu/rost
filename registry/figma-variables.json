@@ -2,7 +2,7 @@
   "$comment": "Every local variable in the UI Kit, read with use_figma. First read on 2026-10-26, after the freeze; read again on 2026-10-30, after Rost's light values (registry/light.json) and the motion variables went into Figma. A value starting with @ is an alias to another variable. theme has two modes, dark (Rost's default) and light; base has one. On 2026-10-31, 21 values changed in Figma to pass WCAG 2.1 AA (docs/ACCESSIBILITY.md says which and why), and the same 21 here. Also on 2026-10-31, 431 component variables went into the theme collection, one family per interactive component, each an alias of the semantic variable it replaced; they are here too. The three illustration colours were added the same day. Then all 1105 were read back out of Figma and compared one by one: identical. bin/build-tokens.mjs builds tokens/ from this. On 2026-11-04 two more moved, for text on the secondary plate: non-interactive/foreground/tertiary in light goes to a new step, color/light/neutral/650 (#6a6b69, 4.6:1 on #ededed), and non-interactive/foreground/negative/base in dark goes from negative/500 to negative/600 (#f2705f, 6.2:1 on #171717).",
   "fileKey": "1Zy0wiWKXQAvsfDBX3KR0d",
   "readOn": "2026-11-04",
-  "count": 1432,
+  "count": 1433,
   "variables": {
     "accordion/divider": {"collection":"theme","type":"COLOR","dark":"@non-interactive/background/tertiary","light":"@non-interactive/background/tertiary"},
     "actions/borderless/default/icon": {"collection":"theme","type":"COLOR","dark":"@color/dark/primary/500","light":"@color/light/primary/800"},
@@ -527,6 +527,7 @@
     "figure/media": {"collection":"theme","type":"COLOR","dark":"@non-interactive/background/secondary","light":"@non-interactive/background/secondary"},
     "focus-ring": {"collection":"theme","type":"COLOR","dark":"@color/dark/neutral/600","light":"@color/light/neutral/600"},
     "font-family/base": {"collection":"base","type":"STRING","value":"General Sans Variable"},
+    "font-family/mono": {"collection":"base","type":"STRING","value":"JetBrains Mono"},
     "icon": {"collection":"theme","type":"COLOR","dark":"@color/dark/primary/500","light":"@color/light/primary/800"},
     "icon-button/primary/default/background": {"collection":"theme","type":"COLOR","dark":"@actions/primary/default/background","light":"@actions/primary/default/background"},
     "icon-button/primary/default/icon": {"collection":"theme","type":"COLOR","dark":"@actions/primary/default/icon","light":"@actions/primary/default/icon"},

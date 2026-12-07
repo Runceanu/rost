@@ -111,12 +111,12 @@ variants:
     figmaNode: "705:27"
     elements:
       root:
-        font-family: { value: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace", notes: "Rost has no mono family token yet. Where JetBrains Mono isn't loaded, the system mono stands in." }
+        font-family: { token: font-family/mono, value: "'JetBrains Mono'", notes: "Where JetBrains Mono isn't loaded, the system mono stands in." }
         font-size: { token: typography/label/font-size, value: "12px" }
         line-height: { token: typography/label/line-height, value: "14px" }
         font-weight: { token: typography/font-weight/regular, value: "400" }
-        letter-spacing: { value: "0.1em", notes: "Capitals need air. In em so it follows the size." }
-        text-transform: { value: "uppercase" }
+        letter-spacing: { value: "0.1em", untokenised: "Capitals need air. In em so it follows the size." }
+        text-transform: { value: "uppercase", untokenised: "The label is set in capitals. That's a choice of this variant, not a value a token could hold." }
         color: { token: non-interactive/foreground/tertiary, value: "#999999" }
   - when: { tone: primary }
     elements:

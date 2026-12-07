@@ -36,6 +36,7 @@ const lightRules = JSON.parse(readFileSync(join(root, 'registry/light.json'), 'u
 
 // The family's fallbacks. Figma only knows the variable font's name.
 const FONT_FALLBACKS = ["'General Sans'", 'sans-serif']
+const MONO_FALLBACKS = ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
 
 // Rost's own tokens. Figma has no variable for any of these.
 const ROST = [
@@ -102,7 +103,7 @@ function resolve(name, mode, seen = []) {
 /** Figma's number to CSS: opacities are percentages, weights are bare, durations milliseconds, the rest pixels. */
 function css(name, type, x) {
   if (type === 'COLOR') return String(x).toLowerCase()
-  if (type === 'STRING') return name.startsWith('font-family/') ? [`'${x}'`, ...FONT_FALLBACKS].join(', ') : String(x)
+  if (type === 'STRING') return name.startsWith('font-family/') ? [`'${x}'`, ...(name === 'font-family/mono' ? MONO_FALLBACKS : FONT_FALLBACKS)].join(', ') : String(x)
   if (name.startsWith('opacity/')) return String(Number((x / 100).toFixed(4)))
   if (name.includes('font-weight')) return String(x)
   if (name.startsWith('motion/duration/')) return `${x}ms`

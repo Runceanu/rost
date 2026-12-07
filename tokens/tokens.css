@@ -12,6 +12,7 @@
 
   /* ── Typography ──────────────────────────────────────────────────────────── */
   --font-family-base: 'General Sans Variable', 'General Sans', sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --typography-body-font-size: 16px;
   --typography-body-font-weight-medium: 500;
   --typography-body-font-weight-regular: 400;

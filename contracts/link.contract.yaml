@@ -85,7 +85,7 @@ variants:
         outline-style: { value: solid }
         outline-width: { token: spacing/outline/medium, value: 2px }
         outline-color: { token: actions/primary/focus/focus-ring, value: "#b6ffda" }
-        outline-offset: { value: 2px, notes: "Clear of the letters, the same 2px every focus ring here uses." }
+        outline-offset: { token: spacing/outline/medium, value: 2px, notes: "Clear of the letters." }
 guidance:
   status: proposed
   use:

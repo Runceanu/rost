@@ -112,6 +112,8 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `panel` | `width` | `480px` | Room for a long command name and the group's other options without wrapping. |
 | `panel` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
+| `list` | `max-height` | `320px` | About seven rows and their group names. |
 
 See it live, with every value of every variant: [rost.build/components/command/](https://rost.build/components/command/)

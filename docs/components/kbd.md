@@ -60,6 +60,7 @@ Every token this component uses, across all its variants.
 
 | Token | Resolves to |
 |---|---|
+| `font-family/mono` | `'JetBrains Mono'` |
 | `kbd/background` | `#171717` |
 | `kbd/edge` | `#3a3a3a` |
 | `kbd/label` | `#d3d9d5` |

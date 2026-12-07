@@ -72,6 +72,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `menu` | `min-width` | `180px` | DropdownMenu's. |
 | `menu` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 
 See it live, with every value of every variant: [rost.build/components/dropdown-menu/#context-menu](https://rost.build/components/dropdown-menu/#context-menu)

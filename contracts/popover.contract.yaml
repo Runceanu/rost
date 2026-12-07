@@ -37,7 +37,7 @@ elements:
     notes: "The plate: 16px inside, as wide as what it holds up to 280px."
     styles:
       display: { value: block, assert: false }
-      max-width: { value: 280px, notes: "About a sentence and a half of paragraph text a line." }
+      max-width: { value: 280px, untokenised: "About a sentence and a half of paragraph text a line." }
       padding: { token: spacing/gap/medium, value: 16px }
       border-radius: { token: spacing/radius/large, value: 16px }
       background: { token: popover/background, value: "#171717" }

@@ -82,4 +82,10 @@ Every token this component uses, across all its variants.
 | `typography/sub-title/letter-spacing` | `0px` |
 | `typography/sub-title/line-height` | `28px` |
 
+## No token, on purpose
+
+| Part | Property | Value | Why |
+|---|---|---|---|
+| `body` | `max-width` | `320px` | About two lines of paragraph text. |
+
 See it live, with every value of every variant: [rost.build/components/empty-state/](https://rost.build/components/empty-state/)

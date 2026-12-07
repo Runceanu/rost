@@ -86,6 +86,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `width` | `120px` | Five stars of spacing/size/small. |
 | `track` | `mask` | `url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x` | The icon file, repeated at spacing/size/small. |
 | `fill` | `mask` | `url(./icon-star.svg) left center / var(--spacing-size-small) var(--spacing-size-small) repeat-x` | The icon file, repeated at spacing/size/small. |
 | `focus-ring` | `inset` | `calc(-1 * var(--spacing-gap-2xsmall))` | Composed from a token: the ring sits spacing/gap/2xsmall outside the stars. |

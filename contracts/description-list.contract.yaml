@@ -31,7 +31,7 @@ elements:
     notes: "A `<div>` holding one term and its detail, side by side, with a 1px line under it."
     styles:
       display: { value: grid, assert: false }
-      grid-template-columns: { value: "160px minmax(0, 1fr)", notes: "The term column fits most terms on one line." }
+      grid-template-columns: { value: "160px minmax(0, 1fr)", untokenised: "The term column fits most terms on one line." }
       column-gap: { token: spacing/gap/large, value: 24px }
       padding-top: { token: spacing/gap/small-medium, value: 12px }
       padding-bottom: { token: spacing/gap/small-medium, value: 12px }

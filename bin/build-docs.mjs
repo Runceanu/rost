@@ -187,7 +187,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 ${COVERAGE.map(([k, label]) => `| ${label} | ${total[k]} | ${pct(total[k])} | ${{
   token: 'Uses a token, and the check tests it.',
   suggested: 'A token I want that doesn\'t exist yet. The freeze turned every other suggestion into a token.',
-  layout: 'How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise.',
+  layout: "How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise.",
   sample: 'A root size that is just the Figma frame. Written down, not checked.',
   reasoned: 'Plain on purpose, and the contract says why.',
   gap: 'No token and no reason. Each one needs a decision from me.',

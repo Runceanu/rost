@@ -6,11 +6,27 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
+- **No open token gaps.** [Token coverage](TOKENS.md) had 72 values with no token and no reason. Most were CSS's own words (`solid`, `0`, `auto`, `currentColor`, a rotation), which say how something is built and now count that way. Code, Kbd and Text spelled out the mono font by hand, so there's a `font-family/mono` token now, in Figma too: JetBrains Mono, with the system mono behind it. Link's and Disclosure's 2px focus offset is `spacing/outline/medium`. The last 20 are sizes that belong to one component (a field's 208px, a dialog's 400px, Skeleton's 1.8s pulse), and each already said why in its notes. Those are now "no token, on purpose". Nothing renders differently, and the five components that changed still match Figma.
 - **Both apps are on the breakpoints.** The accounting app's three widths moved (720 to 768, 900 to 1024). On the portfolio site, most widths moved to the nearest step, the wider one when in between, and the hero's 360px query became a size that shrinks with the screen. Four stay where the content needs them, each with an `off-scale:` comment saying why: the nav drops its third button under 420px, two case studies hide their rail at 1120px, and one photo's crop is tuned up to 1200px. The case-study prototypes under `public/project/` have their own kits, so the site's CI skips them, like the pitch deck. Now `--strict` fails on a width off the scale, and [Adoption](ADOPTION.md) shows 0 for both, with 4 kept on the portfolio site.
 - **Breakpoints.** Four widths where a layout may change: `breakpoint/small` 480, `medium` 768, `large` 1024 and `xlarge` 1440. They're what the apps already used most, plus Figma's desktop frame, and they're Figma variables too. A media query can't read a variable, so the rule is to write the number and say "below": `@media (width < 768px)`. Rost's components don't need them, since they wrap. The blocks and rost.build now use nothing else: the sidebar block folds below 768 instead of 720, the site's side nav appears from 1024 instead of 960, and its odd widths (380, 520, 560, 600, 640, 760, 900) moved to the nearest step, the wider one when in between. `npm run audit` lists widths off the scale without failing, and [Adoption](ADOPTION.md) counts them: 3 in the accounting app, 22 in the portfolio site. More in [Breakpoints](TOKENS.md#breakpoints). No density tokens: nothing needs a compact mode yet.
 - **Adoption, as numbers.** `node bin/measure.mjs` reads each app and counts the Rost components it copied, how many its own code imports, how many copies are behind Rost, its deviations, and the audit its CI runs. `--write` keeps them by date in `registry/adoption.json`, and [Adoption](ADOPTION.md) shows them, newest first. The October audit numbers from the roadmap are in there too. Today: the accounting app uses 20 of its 21 copies. Its copy of Button's contract was behind, so I ran `npm run add` on it and it's current now. The portfolio site uses all 14, none behind, with 7 deviations, all decided.
 - **The portfolio site's audit had been failing since 2026-12-02**, and I hadn't noticed. A pitch deck under its `public/` folder brings its own tokens: one var it never defines and 176 names Rost doesn't have. Nothing on the site itself was wrong. The audit takes `--skip <folder>` now, for a page an app serves as it is without Rost, and the site's CI skips the deck. `measure.mjs` reads the same skips from the app's workflow, so it counts what CI counts. Both apps are back at zero.
 - `bin/audit.mjs` can be imported now (`audit()`), and still runs the same as a script.
+
+<!-- contracts 2026-12-07: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Code**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
+- **Disclosure**: `summary` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
+- **Kbd**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
+- **Link**: `root` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
+- **ListItem**:
+  - `label`: new `overflow` `hidden`, new `text-overflow` `ellipsis`.
+  - `description`: new `overflow` `hidden`, new `text-overflow` `ellipsis`.
+- **Text**: `root` when variant: eyebrow: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
+
+</details>
+<!-- /contracts -->
 
 ## 2026-12-06
 

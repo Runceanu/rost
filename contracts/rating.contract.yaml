@@ -29,7 +29,7 @@ elements:
       display: { value: inline-block, assert: false }
       position: { value: relative, assert: false }
       vertical-align: { value: middle, assert: false }
-      width: { value: 120px, notes: "Five stars of spacing/size/small." }
+      width: { value: 120px, untokenised: "Five stars of spacing/size/small." }
       height: { token: spacing/size/small, value: 24px }
   track:
     notes: "All five stars, unlit."

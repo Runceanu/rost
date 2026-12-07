@@ -74,4 +74,10 @@ Every token this component uses, across all its variants.
 | `typography/paragraph/letter-spacing` | `0px` |
 | `typography/paragraph/line-height` | `20px` |
 
+## No token, on purpose
+
+| Part | Property | Value | Why |
+|---|---|---|---|
+| `row` | `grid-template-columns` | `160px minmax(0, 1fr)` | The term column fits most terms on one line. |
+
 See it live, with every value of every variant: [rost.build/components/description-list/](https://rost.build/components/description-list/)

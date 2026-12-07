@@ -35,7 +35,7 @@ elements:
       outline-width: { token: spacing/outline/small, value: 1px }
       outline-offset: { value: "calc(-1 * var(--spacing-outline-small))", untokenised: "Composed from a token: the edge sits inside." }
       outline-color: { token: kbd/edge, value: "#3a3a3a" }
-      font-family: { value: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace", notes: "Code's mono. Rost has no mono family token yet." }
+      font-family: { token: font-family/mono, value: "'JetBrains Mono'", notes: "Code's mono." }
       font-weight: { token: typography/label/font-weight/medium, value: "500" }
       font-size: { token: typography/label/font-size, value: 12px }
       line-height: { token: typography/label/line-height, value: 14px }

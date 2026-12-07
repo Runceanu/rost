@@ -29,7 +29,7 @@ elements:
       position-area: { value: block-end span-inline-end, assert: false }
       position-try-fallbacks: { value: "flip-block, flip-inline", assert: false }
       flex-direction: { value: column, assert: false }
-      min-width: { value: 180px, notes: "Room for a two-word action without the menu looking cramped." }
+      min-width: { value: 180px, untokenised: "Room for a two-word action without the menu looking cramped." }
       padding: { token: spacing/gap/2xsmall, value: 4px }
       border: { value: none, assert: false }
       border-radius: { token: spacing/radius/medium, value: 12px }

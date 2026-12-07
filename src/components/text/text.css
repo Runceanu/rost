@@ -69,7 +69,7 @@
 }
 
 .rost-text.rost-text--variant-eyebrow {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-family-mono);
   font-size: var(--typography-label-font-size);
   line-height: var(--typography-label-line-height);
   font-weight: var(--typography-font-weight-regular);

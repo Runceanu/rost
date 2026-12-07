@@ -34,7 +34,7 @@ elements:
       position: { value: relative, assert: false }
       gap: { token: spacing/gap/small, value: 8px }
       height: { token: spacing/size/medium, value: 40px }
-      width: { value: 240px, notes: "The size of the Figma frame. In a page it's as wide as the list it narrows." }
+      width: { value: 240px, untokenised: "The size of the Figma frame. In a page it's as wide as the list it narrows." }
       padding-left: { token: spacing/gap/small-medium, value: 12px }
       padding-right: { token: spacing/gap/small-medium, value: 12px }
       border-radius: { token: spacing/radius/medium, value: 12px }

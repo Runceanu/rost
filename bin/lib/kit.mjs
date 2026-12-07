@@ -90,10 +90,16 @@ export function valuesOf(c) {
 const LAYOUT = new Set(['position', 'inset', 'border-sides', 'align-items', 'justify-content', 'overflow', 'background-attachment',
   'display', 'flex-direction', 'flex-shrink', 'flex', 'white-space', 'text-align', 'align-self', 'vertical-align'])
 
+// CSS's own words for how something is drawn: a solid line, nothing at the
+// edges, the text's colour, as wide as it needs, a half-turn arrow. They're
+// how it's built, the same as display or position, not a design value.
+const KEYWORD = new Set(['solid', '0', 'auto', 'currentColor', 'none', 'underline'])
+const isKeyword = (prop, value) => KEYWORD.has(String(value)) || /^rotate\(/.test(String(value)) || (/^(width|height)$/.test(prop) && /^\d+%$/.test(String(value)))
+
 export const COVERAGE = [
   ['token', 'Has a token'],
   ['suggested', 'Token suggested'],
-  ['layout', 'How Figma builds it'],
+  ['layout', "How it's built"],
   ['sample', 'Figma frame size'],
   ['reasoned', 'No token, on purpose'],
   ['gap', 'Open gap'],
@@ -103,7 +109,7 @@ export const COVERAGE = [
 export function classify(prop, v) {
   if (v.token) return 'token'
   if (v.suggest) return 'suggested'
-  if (LAYOUT.has(prop) || (/^(width|height)$/.test(prop) && v.value === '100%')) return 'layout'
+  if (LAYOUT.has(prop) || isKeyword(prop, v.value)) return 'layout'
   if (v.assert === false) return 'sample'
   if (v.untokenised) return 'reasoned'
   return 'gap'

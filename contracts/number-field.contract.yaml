@@ -38,7 +38,7 @@ elements:
       position: { value: relative, assert: false }
       gap: { token: spacing/gap/2xsmall, value: 4px }
       height: { token: spacing/size/medium-large, value: 48px }
-      width: { value: 160px, notes: "Room for five digits. It doesn't need to grow with the form." }
+      width: { value: 160px, untokenised: "Room for five digits. It doesn't need to grow with the form." }
       padding: { token: spacing/gap/2xsmall, value: 4px }
       border-radius: { token: spacing/radius/medium, value: 12px }
       outline-style: { value: solid, assert: false }

@@ -111,6 +111,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `width` | `240px` | The size of the Figma frame. In a page it's as wide as the list it narrows. |
 | `root` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the box. |
 | `icon` | `mask` | `url(./icon-search.svg) center / contain no-repeat` | The icon file itself. |
 | `clear-glyph` | `mask` | `url(./icon-clear.svg) center / contain no-repeat` | The icon file itself. |

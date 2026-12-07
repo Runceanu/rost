@@ -45,7 +45,7 @@
   outline-style: solid;
   outline-width: var(--spacing-outline-medium);
   outline-color: var(--actions-primary-focus-focus-ring);
-  outline-offset: 2px;
+  outline-offset: var(--spacing-outline-medium);
 }
 
 .rost-disclosure[open] .rost-disclosure__summary {

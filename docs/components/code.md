@@ -66,6 +66,7 @@ Every token this component uses, across all its variants.
 
 | Token | Resolves to |
 |---|---|
+| `font-family/mono` | `'JetBrains Mono'` |
 | `non-interactive/background/secondary` | `#171717` |
 | `non-interactive/foreground/primary` | `#ededed` |
 | `spacing/gap/medium` | `16px` |
@@ -77,7 +78,6 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
-| `root` | `font-family` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | Rost has no mono family token yet. Where JetBrains Mono isn't loaded, the system mono stands in. |
 | `root` | `font-size` | `0.88em` | In a sentence it follows the text around it. Mono looks bigger than General Sans at the same size, so a little smaller. |
 
 See it live, with every value of every variant: [rost.build/components/code/](https://rost.build/components/code/)

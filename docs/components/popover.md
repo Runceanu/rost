@@ -75,6 +75,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `panel` | `max-width` | `280px` | About a sentence and a half of paragraph text a line. |
 | `panel` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 
 See it live, with every value of every variant: [rost.build/components/popover/](https://rost.build/components/popover/)

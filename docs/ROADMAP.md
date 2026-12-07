@@ -29,7 +29,7 @@ On 2026-10-23 I edited Figma for the first time since the freeze, through Figma'
 Still open from Figma:
 
 - The Menu effect's blur. I took 12px from the nav, not from the "Menu" style, so that contract is still a draft.
-- A few values have no token and no reason yet. They're at the bottom of [Token coverage](TOKENS.md).
+- ~~A few values have no token and no reason yet.~~ None left since 2026-12-07: each one has a token or says why in [Token coverage](TOKENS.md).
 
 ## Done: a real website
 

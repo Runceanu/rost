@@ -19,7 +19,7 @@
   outline-width: var(--spacing-outline-small);
   outline-offset: calc(-1 * var(--spacing-outline-small));
   outline-color: var(--kbd-edge);
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-family-mono);
   font-weight: var(--typography-label-font-weight-medium);
   font-size: var(--typography-label-font-size);
   line-height: var(--typography-label-line-height);

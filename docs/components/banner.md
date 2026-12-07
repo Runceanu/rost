@@ -107,6 +107,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `width` | `560px` | Just the size of the Figma frame. On a page it's as wide as the page's column. |
 | `dismiss-glyph` | `mask` | `url(./icon-close.svg) center / contain no-repeat` | The icon file itself. |
 | `icon` | `mask` | `url(./icon-alarm.svg) center / contain no-repeat` | InlineBanner's glyph. The colour is the token. |
 | `icon` | `mask` | `url(./icon-positive.svg) center / contain no-repeat` | InlineBanner's glyph. The colour is the token. |

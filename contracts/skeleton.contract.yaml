@@ -31,7 +31,7 @@ elements:
       flex-shrink: { value: "0", assert: false }
       background: { token: skeleton/background, value: "#3a3a3a" }
       animation-name: { value: rost-skeleton-pulse, assert: false }
-      animation-duration: { value: 1.8s, notes: "Three of motion/duration/slower: slow enough to read as waiting, not as an alarm." }
+      animation-duration: { value: 1.8s, untokenised: "Three of motion/duration/slower: slow enough to read as waiting, not as an alarm." }
       animation-timing-function: { token: motion/easing/in-out, value: ease-in-out }
       animation-iteration-count: { value: infinite, assert: false }
       animation-direction: { value: alternate, assert: false }

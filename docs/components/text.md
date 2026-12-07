@@ -68,6 +68,7 @@ Every token this component uses, across all its variants.
 | Token | Resolves to |
 |---|---|
 | `font-family/base` | `'General Sans Variable'` |
+| `font-family/mono` | `'JetBrains Mono'` |
 | `non-interactive/foreground/negative/base` | `#f2705f` |
 | `non-interactive/foreground/positive/base` | `#00d669` |
 | `non-interactive/foreground/primary` | `#ededed` |
@@ -103,5 +104,12 @@ Every token this component uses, across all its variants.
 | `typography/sub-headline/font-weight/medium` | `500` |
 | `typography/sub-headline/letter-spacing` | `0px` |
 | `typography/sub-headline/line-height` | `48px` |
+
+## No token, on purpose
+
+| Part | Property | Value | Why |
+|---|---|---|---|
+| `root` | `letter-spacing` | `0.1em` | Capitals need air. In em so it follows the size. |
+| `root` | `text-transform` | `uppercase` | The label is set in capitals. That's a choice of this variant, not a value a token could hold. |
 
 See it live, with every value of every variant: [rost.build/components/text/](https://rost.build/components/text/)

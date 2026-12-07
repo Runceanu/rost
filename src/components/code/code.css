@@ -5,7 +5,7 @@
 .rost-code ::placeholder { color: inherit; opacity: 1; }
 
 .rost-code {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-family-mono);
   font-size: 0.88em;
   overflow-wrap: anywhere;
   line-height: 1;

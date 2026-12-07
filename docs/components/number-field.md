@@ -109,6 +109,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `width` | `160px` | Room for five digits. It doesn't need to grow with the form. |
 | `root` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the box. |
 | `decrement-glyph` | `mask` | `url(./icon-minus.svg) center / contain no-repeat` | The icon file itself. |
 | `increment-glyph` | `mask` | `url(./icon-plus.svg) center / contain no-repeat` | The icon file itself. |

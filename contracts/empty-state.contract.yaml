@@ -46,7 +46,7 @@ elements:
   body:
     notes: "Paragraph type, a step quieter, no wider than 320px so it stays a short block."
     styles:
-      max-width: { value: 320px, notes: "About two lines of paragraph text." }
+      max-width: { value: 320px, untokenised: "About two lines of paragraph text." }
       font-family: { token: font-family/base, value: "'General Sans Variable'" }
       font-weight: { token: typography/paragraph/font-weight/regular, value: "400" }
       font-size: { token: typography/paragraph/font-size, value: 14px }

@@ -43,7 +43,7 @@ elements:
       display: { value: flex, assert: false }
       flex-direction: { value: column, assert: false }
       gap: { token: spacing/gap/medium, value: 16px }
-      width: { value: 400px, notes: "Wide enough for two lines of words and two buttons. On a phone it's as wide as the screen allows." }
+      width: { value: 400px, untokenised: "Wide enough for two lines of words and two buttons. On a phone it's as wide as the screen allows." }
       max-width: { value: calc(100vw - 32px), assert: false }
       padding: { token: spacing/gap/large, value: 24px }
       border-radius: { token: spacing/radius/xlarge, value: 24px }

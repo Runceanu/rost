@@ -68,4 +68,10 @@ Every token this component uses, across all its variants.
 | `spacing/size/3xsmall` | `12px` |
 | `spacing/size/medium` | `40px` |
 
+## No token, on purpose
+
+| Part | Property | Value | Why |
+|---|---|---|---|
+| `root` | `animation-duration` | `1.8s` | Three of motion/duration/slower: slow enough to read as waiting, not as an alarm. |
+
 See it live, with every value of every variant: [rost.build/components/skeleton/](https://rost.build/components/skeleton/)

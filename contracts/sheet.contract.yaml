@@ -44,7 +44,7 @@ elements:
       display: { value: flex, assert: false }
       flex-direction: { value: column, assert: false }
       gap: { token: spacing/gap/medium, value: 16px }
-      width: { value: 400px, notes: "A form's width. On a phone it's the screen less 16px." }
+      width: { value: 400px, untokenised: "A form's width. On a phone it's the screen less 16px." }
       max-width: { value: calc(100vw - 16px), assert: false }
       height: { value: 100%, assert: false }
       padding: { token: spacing/gap/large, value: 24px }

@@ -6,104 +6,104 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2450 | 59% | Uses a token, and the check tests it. |
+| Has a token | 2455 | 60% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 975 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 463 | 11% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 161 | 4% | Plain on purpose, and the contract says why. |
-| Open gap | 71 | 2% | No token and no reason. Each one needs a decision from me. |
+| How it's built | 1266 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
+| Figma frame size | 219 | 5% | A root size that is just the Figma frame. Written down, not checked. |
+| No token, on purpose | 180 | 4% | Plain on purpose, and the contract says why. |
+| Open gap | 0 | 0% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
 
-| | Has a token | Token suggested | How Figma builds it | Figma frame size | No token, on purpose | Open gap |
+| | Has a token | Token suggested | How it's built | Figma frame size | No token, on purpose | Open gap |
 |---|---:|---:|---:|---:|---:|---:|
-| [Accordion](components/accordion.md) | 4 | · | 2 | 1 | · | · |
-| [Avatar](components/avatar.md) | 22 | · | 11 | 3 | · | · |
+| [Accordion](components/accordion.md) | 4 | · | 3 | · | · | · |
+| [Avatar](components/avatar.md) | 22 | · | 12 | 2 | · | · |
 | [AvatarGroup](components/avatar-group.md) | 11 | · | 6 | · | 4 | · |
 | [Badge](components/badge.md) | 32 | · | 23 | · | 2 | · |
-| [Banner](components/banner.md) | 37 | · | 14 | 7 | 5 | 1 |
-| [BarChart](components/bar-chart.md) | 22 | · | 12 | 3 | · | · |
-| [Breadcrumb](components/breadcrumb.md) | 13 | · | 6 | 2 | 1 | · |
-| [Button](components/button.md) | 83 | · | 38 | 9 | 5 | 1 |
+| [Banner](components/banner.md) | 37 | · | 18 | 3 | 6 | · |
+| [BarChart](components/bar-chart.md) | 22 | · | 14 | 1 | · | · |
+| [Breadcrumb](components/breadcrumb.md) | 13 | · | 7 | 1 | 1 | · |
+| [Button](components/button.md) | 83 | · | 45 | 3 | 5 | · |
 | [Calendar](components/calendar.md) | 15 | · | 9 | · | 1 | · |
-| [CalendarDay](components/calendar-day.md) | 38 | · | 3 | 6 | 12 | · |
-| [Card](components/card.md) | 6 | · | 2 | 2 | 1 | · |
-| [Carousel](components/carousel.md) | 43 | · | 28 | 13 | 2 | 1 |
-| [Checkbox](components/checkbox.md) | 38 | · | 14 | 13 | 1 | 1 |
-| [Chip](components/chips.md) | 45 | · | 18 | 10 | 10 | 1 |
-| [Code](components/code.md) | 9 | · | 2 | 5 | 2 | · |
-| [Combobox](components/combobox.md) | 92 | · | 19 | 17 | 3 | 4 |
+| [CalendarDay](components/calendar-day.md) | 38 | · | 5 | 4 | 12 | · |
+| [Card](components/card.md) | 6 | · | 3 | 1 | 1 | · |
+| [Carousel](components/carousel.md) | 43 | · | 35 | 7 | 2 | · |
+| [Checkbox](components/checkbox.md) | 38 | · | 20 | 8 | 1 | · |
+| [Chip](components/chips.md) | 45 | · | 25 | 4 | 10 | · |
+| [Code](components/code.md) | 10 | · | 3 | 4 | 1 | · |
+| [Combobox](components/combobox.md) | 92 | · | 31 | 7 | 5 | · |
 | [ComboboxOption](components/combobox-option.md) | 22 | · | 6 | 2 | 1 | · |
-| [Command](components/command.md) | 41 | · | 10 | 12 | 1 | 2 |
-| [ContextMenu](components/context-menu.md) | 7 | · | 4 | 3 | 1 | 1 |
-| [DateField](components/date-field.md) | 76 | · | 19 | 9 | 2 | 3 |
-| [DescriptionList](components/description-list.md) | 12 | · | 2 | 1 | · | 1 |
-| [Dialog](components/dialog.md) | 23 | · | 5 | 7 | 1 | 1 |
-| [Disclosure](components/disclosure.md) | 16 | · | 4 | 5 | · | 3 |
-| [Divider](components/divider.md) | 2 | · | 2 | 2 | · | · |
-| [DropdownMenu](components/dropdown-menu.md) | 12 | · | 3 | 5 | 1 | 1 |
-| [Dropzone](components/dropzone.md) | 26 | · | 9 | 5 | 3 | · |
-| [EmptyState](components/empty-state.md) | 14 | · | 6 | · | · | 1 |
-| [Fieldset](components/fieldset.md) | 18 | · | 5 | 2 | · | · |
+| [Command](components/command.md) | 41 | · | 17 | 5 | 3 | · |
+| [ContextMenu](components/context-menu.md) | 7 | · | 6 | 1 | 2 | · |
+| [DateField](components/date-field.md) | 76 | · | 28 | 2 | 3 | · |
+| [DescriptionList](components/description-list.md) | 12 | · | 3 | · | 1 | · |
+| [Dialog](components/dialog.md) | 23 | · | 9 | 3 | 2 | · |
+| [Disclosure](components/disclosure.md) | 17 | · | 7 | 4 | · | · |
+| [Divider](components/divider.md) | 2 | · | 3 | 1 | · | · |
+| [DropdownMenu](components/dropdown-menu.md) | 12 | · | 5 | 3 | 2 | · |
+| [Dropzone](components/dropzone.md) | 26 | · | 12 | 2 | 3 | · |
+| [EmptyState](components/empty-state.md) | 14 | · | 6 | · | 1 | · |
+| [Fieldset](components/fieldset.md) | 18 | · | 7 | · | · | · |
 | [Figure](components/figure.md) | 10 | · | 6 | · | · | · |
 | [Floating effect](components/effect-floating.md) | 1 | · | · | · | · | · |
-| [Hero Media](components/hero-media.md) | 6 | · | 9 | 2 | · | · |
-| [Icon](components/icon.md) | 6 | · | 3 | 3 | 23 | 1 |
-| [IconButton](components/icon-button.md) | 87 | · | 32 | 7 | 6 | 2 |
+| [Hero Media](components/hero-media.md) | 6 | · | 10 | 1 | · | · |
+| [Icon](components/icon.md) | 6 | · | 4 | 3 | 23 | · |
+| [IconButton](components/icon-button.md) | 87 | · | 39 | 2 | 6 | · |
 | [Illustration](components/illustration.md) | 5 | · | 6 | · | · | · |
 | [InlineBanner](components/inline-banner.md) | 48 | · | 38 | 3 | 8 | · |
-| [Input](components/input.md) | 155 | · | 35 | 20 | 4 | 3 |
-| [Kbd](components/kbd.md) | 12 | · | 4 | 1 | 1 | 1 |
-| [Legend](components/legend.md) | 57 | · | 23 | 2 | · | · |
-| [Link](components/link.md) | 11 | · | 3 | 9 | 1 | 3 |
-| [ListItem](components/list-item.md) | 99 | · | 34 | 12 | 2 | 1 |
-| [ListRow](components/list-row.md) | 16 | · | 12 | 4 | · | · |
+| [Input](components/input.md) | 155 | · | 54 | 4 | 4 | · |
+| [Kbd](components/kbd.md) | 13 | · | 5 | · | 1 | · |
+| [Legend](components/legend.md) | 57 | · | 24 | 1 | · | · |
+| [Link](components/link.md) | 12 | · | 8 | 6 | 1 | · |
+| [ListItem](components/list-item.md) | 99 | · | 43 | 4 | 2 | · |
+| [ListRow](components/list-row.md) | 16 | · | 14 | 2 | · | · |
 | [Lock frame effect](components/effect-lock-frame.md) | 1 | · | · | · | · | · |
 | [Menu effect](components/effect-menu.md) | 1 | · | · | · | · | · |
-| [Menu](components/menu.md) | 38 | · | 16 | 6 | · | 1 |
-| [MenuItem](components/menu-item.md) | 22 | · | 4 | 7 | · | · |
-| [Navigation](components/navigation.md) | 13 | · | 21 | 1 | 2 | · |
-| [NumberField](components/number-field.md) | 51 | · | 20 | 21 | 3 | 1 |
+| [Menu](components/menu.md) | 38 | · | 20 | 3 | · | · |
+| [MenuItem](components/menu-item.md) | 22 | · | 6 | 5 | · | · |
+| [Navigation](components/navigation.md) | 13 | · | 22 | · | 2 | · |
+| [NumberField](components/number-field.md) | 51 | · | 31 | 10 | 4 | · |
 | [Pagination](components/pagination.md) | 9 | · | 5 | · | · | · |
 | [Paper effect](components/effect-paper.md) | 6 | · | · | · | 7 | · |
-| [Popover](components/popover.md) | 9 | · | 3 | 7 | 1 | 1 |
+| [Popover](components/popover.md) | 9 | · | 6 | 4 | 2 | · |
 | [Progress](components/progress.md) | 9 | · | 6 | 1 | · | · |
-| [ProgressRing](components/progress-ring.md) | 10 | · | 5 | 5 | · | · |
-| [Projects](components/projects.md) | 79 | · | 34 | 10 | 5 | 4 |
-| [Quote](components/quote.md) | 19 | · | 5 | 2 | · | · |
-| [Radio](components/radio.md) | 39 | · | 14 | 9 | 1 | 1 |
-| [Rating](components/rating.md) | 6 | · | 19 | 9 | 2 | 1 |
-| [SearchField](components/search-field.md) | 59 | · | 19 | 17 | 4 | 1 |
-| [Select](components/select.md) | 76 | · | 15 | 9 | 2 | 3 |
-| [Sheet](components/sheet.md) | 22 | · | 5 | 11 | 1 | 1 |
-| [Skeleton](components/skeleton.md) | 9 | · | 4 | 3 | · | 1 |
-| [Slider](components/slider.md) | 16 | · | 9 | 9 | 2 | · |
-| [Sparkline](components/sparkline.md) | 8 | · | 4 | 4 | · | · |
-| [Spinner](components/spinner.md) | 11 | · | 8 | 4 | · | 2 |
+| [ProgressRing](components/progress-ring.md) | 10 | · | 8 | 2 | · | · |
+| [Projects](components/projects.md) | 79 | · | 42 | 6 | 5 | · |
+| [Quote](components/quote.md) | 19 | · | 6 | 1 | · | · |
+| [Radio](components/radio.md) | 39 | · | 20 | 4 | 1 | · |
+| [Rating](components/rating.md) | 6 | · | 26 | 2 | 3 | · |
+| [SearchField](components/search-field.md) | 59 | · | 31 | 5 | 5 | · |
+| [Select](components/select.md) | 76 | · | 24 | 2 | 3 | · |
+| [Sheet](components/sheet.md) | 22 | · | 10 | 6 | 2 | · |
+| [Skeleton](components/skeleton.md) | 9 | · | 4 | 3 | 1 | · |
+| [Slider](components/slider.md) | 16 | · | 16 | 2 | 2 | · |
+| [Sparkline](components/sparkline.md) | 8 | · | 6 | 2 | · | · |
+| [Spinner](components/spinner.md) | 11 | · | 10 | 4 | · | · |
 | [Stat](components/stat.md) | 21 | · | 2 | · | · | · |
-| [Step](components/step.md) | 29 | · | 9 | 3 | 2 | · |
-| [Stepper](components/stepper.md) | 5 | · | 4 | 1 | · | · |
-| [Switch](components/switch.md) | 48 | · | 13 | 12 | 2 | 1 |
+| [Step](components/step.md) | 29 | · | 10 | 2 | 2 | · |
+| [Stepper](components/stepper.md) | 5 | · | 5 | · | · | · |
+| [Switch](components/switch.md) | 48 | · | 21 | 5 | 2 | · |
 | [SwitchField](components/switch-field.md) | 8 | · | 7 | 2 | · | · |
-| [TabItem](components/tab-item.md) | 37 | · | 16 | 12 | · | 1 |
+| [TabItem](components/tab-item.md) | 37 | · | 25 | 4 | · | · |
 | [Table](components/table.md) | 11 | · | 4 | 2 | · | · |
-| [TableItem](components/table-item.md) | 25 | · | 27 | 24 | 2 | · |
-| [TableRow](components/table-row.md) | 9 | · | 2 | 1 | 1 | · |
-| [Tabs](components/tabs.md) | · | · | 2 | 3 | 1 | · |
-| [Tag](components/tags.md) | 26 | · | 13 | 3 | · | 1 |
+| [TableItem](components/table-item.md) | 25 | · | 39 | 12 | 2 | · |
+| [TableRow](components/table-row.md) | 9 | · | 3 | · | 1 | · |
+| [Tabs](components/tabs.md) | · | · | 3 | 2 | 1 | · |
+| [Tag](components/tags.md) | 26 | · | 17 | · | · | · |
 | [TestimonialPicture](components/testimonials-pics.md) | 2 | · | 8 | 1 | · | · |
-| [Testimonials](components/testimonials.md) | 83 | · | 37 | 15 | 2 | 4 |
-| [Text](components/text.md) | 45 | · | · | 7 | · | 3 |
-| [Textarea](components/textarea.md) | 72 | · | 21 | 9 | 2 | 2 |
+| [Testimonials](components/testimonials.md) | 83 | · | 46 | 10 | 2 | · |
+| [Text](components/text.md) | 46 | · | · | 7 | 2 | · |
+| [Textarea](components/textarea.md) | 72 | · | 29 | 3 | 2 | · |
 | [Thumb effect](components/effect-thumb.md) | 1 | · | · | · | · | · |
-| [Thumbs](components/thumbs.md) | 77 | · | 51 | 10 | 6 | 5 |
-| [Timeline](components/timeline.md) | 2 | · | 2 | 1 | · | · |
-| [TimelineItem](components/timeline-item.md) | 37 | · | 12 | 2 | · | · |
-| [Toast](components/toast.md) | 18 | · | 7 | 1 | 2 | 1 |
+| [Thumbs](components/thumbs.md) | 77 | · | 60 | 6 | 6 | · |
+| [Timeline](components/timeline.md) | 2 | · | 3 | · | · | · |
+| [TimelineItem](components/timeline-item.md) | 37 | · | 13 | 1 | · | · |
+| [Toast](components/toast.md) | 18 | · | 9 | · | 2 | · |
 | [ToastStack](components/toast-stack.md) | 2 | · | 5 | 3 | · | · |
-| [Toggle](components/toggle.md) | 64 | · | 20 | 8 | 6 | 3 |
+| [Toggle](components/toggle.md) | 64 | · | 28 | 3 | 6 | · |
 | [ToggleGroup](components/toggle-group.md) | 1 | · | 2 | · | · | · |
-| [Toolbar](components/toolbar.md) | 9 | · | 4 | 1 | 1 | · |
+| [Toolbar](components/toolbar.md) | 9 | · | 5 | · | 1 | · |
 | [Tooltip](components/tooltip.md) | 13 | · | 4 | · | · | · |
 
 ## Tokens that should be there
@@ -186,20 +186,29 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [AvatarGroup](components/avatar-group.md) | `avatar.box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
 | [AvatarGroup](components/avatar-group.md) | `more.margin-left` | `calc(-1 * var(--spacing-gap-small))` | Composed from a token: the overlap. |
 | [AvatarGroup](components/avatar-group.md) | `more.box-shadow` | `0 0 0 var(--spacing-outline-medium) var(--avatar-group-ring)` | Composed from tokens: a 2px ring in avatar-group/ring. |
+| [Banner](components/banner.md) | `root.width` | `560px` | Just the size of the Figma frame. On a page it's as wide as the page's column. |
 | [Banner](components/banner.md) | `dismiss.outline` | `var(--spacing-outline-medium) solid var(--banner-focus-ring)` | Composed from tokens: a 2px ring in banner/focus-ring. |
 | [Calendar](components/calendar.md) | `grid.grid-template-columns` | `repeat(7, var(--spacing-size-medium))` | Composed from a token: seven columns, each a day wide. |
 | [CalendarDay](components/calendar-day.md) | `root.outline` | `var(--spacing-outline-medium) solid var(--calendar-day-focus-ring)` and 1 more, one per state | Composed from tokens: a 2px ring in calendar-day/focus-ring. |
 | [CalendarDay](components/calendar-day.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-medium))` and 1 more, one per state | Composed from a token: the ring sits inside the square. |
 | [Card](components/card.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the card. |
 | [Checkbox](components/checkbox.md), [Radio](components/radio.md) | `box.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the box. |
-| [Code](components/code.md) | `root.font-family` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | Rost has no mono family token yet. Where JetBrains Mono isn't loaded, the system mono stands in. |
 | [Code](components/code.md) | `root.font-size` | `0.88em` | In a sentence it follows the text around it. Mono looks bigger than General Sans at the same size, so a little smaller. |
+| [Combobox](components/combobox.md), [DateField](components/date-field.md), [Select](components/select.md) | `root.width` | `208px` | Just the size of the Figma frame, as Input's is. A field is as wide as its form. |
 | [Combobox](components/combobox.md), [DateField](components/date-field.md), [Input](components/input.md), [Select](components/select.md) | `supportive.top` | `calc(var(--spacing-size-large) + var(--spacing-gap-2xsmall))` | Composed from tokens: the field's height plus spacing/gap/2xsmall. |
+| [Combobox](components/combobox.md) | `listbox.max-height` | `240px` | Six options; more scroll. |
 | [Combobox](components/combobox.md) | `listbox.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
+| [Command](components/command.md) | `panel.width` | `480px` | Room for a long command name and the group's other options without wrapping. |
 | [Command](components/command.md), [Dialog](components/dialog.md), [Popover](components/popover.md) | `panel.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
+| [Command](components/command.md) | `list.max-height` | `320px` | About seven rows and their group names. |
+| [ContextMenu](components/context-menu.md) | `menu.min-width` | `180px` | DropdownMenu's. |
 | [ContextMenu](components/context-menu.md) | `menu.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
+| [DescriptionList](components/description-list.md) | `row.grid-template-columns` | `160px minmax(0, 1fr)` | The term column fits most terms on one line. |
+| [Dialog](components/dialog.md) | `panel.width` | `400px` | Wide enough for two lines of words and two buttons. On a phone it's as wide as the screen allows. |
+| [DropdownMenu](components/dropdown-menu.md) | `root.min-width` | `180px` | Room for a two-word action without the menu looking cramped. |
 | [DropdownMenu](components/dropdown-menu.md), [Toast](components/toast.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [Dropzone](components/dropzone.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` and 1 more, one per state | Composed from a token: the edge sits inside. |
+| [EmptyState](components/empty-state.md) | `body.max-width` | `320px` | About two lines of paragraph text. |
 | [Icon](components/icon.md) | `root.mask-image` | `url(./svg/arrow-down.svg)` and 22 more, one per state | The icon file, `assets/icons/arrow-down.svg`. |
 | [Illustration](components/illustration.md) | `drawing.width` | `100%` | The drawing fills the 72px box. |
 | [Illustration](components/illustration.md) | `drawing.height` | `100%` | The drawing fills the 72px box. |
@@ -213,12 +222,18 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Navigation](components/navigation.md) | `main.width` | `100%` | Fills the panel inside its padding. |
 | [Navigation](components/navigation.md) | `action.width` | `100%` | Fills the panel inside its padding. |
 | [Navigation](components/navigation.md) | `root.width` | `160px` | Figma's own 160px; no size token is 160. |
+| [NumberField](components/number-field.md) | `root.width` | `160px` | Room for five digits. It doesn't need to grow with the form. |
 | [NumberField](components/number-field.md), [SearchField](components/search-field.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the box. |
+| [Popover](components/popover.md) | `panel.max-width` | `280px` | About a sentence and a half of paragraph text a line. |
 | [Projects](components/projects.md) | `number.min-width` | `2ch` | Two zeros in the number's own font: 14px at label size. It follows the font, so it isn't a size token. |
 | [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `dot.width` | `3px` | The dot's own size inside the icon. |
 | [Projects](components/projects.md), [Thumbs](components/thumbs.md) | `dot.height` | `3px` | The dot's own size inside the icon. |
+| [Rating](components/rating.md) | `root.width` | `120px` | Five stars of spacing/size/small. |
+| [SearchField](components/search-field.md) | `root.width` | `240px` | The size of the Figma frame. In a page it's as wide as the list it narrows. |
 | [SearchField](components/search-field.md) | `clear.outline` | `var(--spacing-outline-medium) solid var(--search-field-focus-ring)` | Composed from tokens: a 2px ring in search-field/focus-ring. |
+| [Sheet](components/sheet.md) | `panel.width` | `400px` | A form's width. On a phone it's the screen less 16px. |
 | [Sheet](components/sheet.md) | `panel.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |
+| [Skeleton](components/skeleton.md) | `root.animation-duration` | `1.8s` | Three of motion/duration/slower: slow enough to read as waiting, not as an alarm. |
 | [Slider](components/slider.md) | `track.top` | `calc(50% - var(--spacing-gap-2xsmall) / 2)` | Composed from a token: the middle of the root, less half the track. |
 | [Slider](components/slider.md) | `fill.top` | `calc(50% - var(--spacing-gap-2xsmall) / 2)` | Composed from a token: on the track. |
 | [Step](components/step.md) | `marker.outline-offset` | `calc(-1 * var(--spacing-outline-medium))` | Composed from a token: the edge sits inside the marker. |
@@ -228,6 +243,8 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [TableItem](components/table-item.md) | `action.width` | `100%` | As wide as its cell. |
 | [TableItem](components/table-item.md) | `sort.outline` | `var(--spacing-outline-medium) solid var(--table-item-sort-focus-ring)` | Composed from tokens: a 2px ring in table-item/sort/focus-ring. |
 | [TableRow](components/table-row.md) | `root.outline-offset` | `-2px` | Inside the row, the ring's own width, so it isn't cut by the rows around it. |
+| [Text](components/text.md) | `root.letter-spacing` | `0.1em` | Capitals need air. In em so it follows the size. |
+| [Text](components/text.md) | `root.text-transform` | `uppercase` | The label is set in capitals. That's a choice of this variant, not a value a token could hold. |
 | [Textarea](components/textarea.md) | `supportive.top` | `calc(100% + var(--spacing-gap-2xsmall))` | Composed from a token: the field's own height, whatever it is, plus spacing/gap/2xsmall. |
 
 ### Tuned by eye
@@ -247,77 +264,7 @@ The paper effect's numbers, tuned for how the dots move. Only the paper uses the
 
 ## Open gaps
 
-- [Banner](components/banner.md) `root.width` = `560px`
-- [Button](components/button.md) `focus-ring.border-style` = `solid`
-- [Carousel](components/carousel.md) `focus-ring.border-style` = `solid`
-- [Checkbox](components/checkbox.md) `focus-ring.border-style` = `solid`
-- [Chip](components/chips.md) `focus-ring.border-style` = `solid`
-- [Combobox](components/combobox.md) `root.width` = `208px`
-- [Combobox](components/combobox.md) `outline.border-style` = `solid`
-- [Combobox](components/combobox.md) `focus-ring.border-style` = `solid`
-- [Combobox](components/combobox.md) `listbox.max-height` = `240px`
-- [Command](components/command.md) `panel.width` = `480px`
-- [Command](components/command.md) `list.max-height` = `320px`
-- [ContextMenu](components/context-menu.md) `menu.min-width` = `180px`
-- [DateField](components/date-field.md) `root.width` = `208px`
-- [DateField](components/date-field.md) `outline.border-style` = `solid`
-- [DateField](components/date-field.md) `focus-ring.border-style` = `solid`
-- [DescriptionList](components/description-list.md) `row.grid-template-columns` = `160px minmax(0, 1fr)`
-- [Dialog](components/dialog.md) `panel.width` = `400px`
-- [Disclosure](components/disclosure.md) `summary.outline-style` = `solid`
-- [Disclosure](components/disclosure.md) `summary.outline-offset` = `2px`
-- [Disclosure](components/disclosure.md) `icon.transform` = `rotate(90deg)`
-- [DropdownMenu](components/dropdown-menu.md) `root.min-width` = `180px`
-- [EmptyState](components/empty-state.md) `body.max-width` = `320px`
-- [Icon](components/icon.md) `root.background` = `currentColor`
-- [IconButton](components/icon-button.md) `glyph.background` = `currentColor`
-- [IconButton](components/icon-button.md) `focus-ring.border-style` = `solid`
-- [Input](components/input.md) `outline.border-style` = `solid`
-- [Input](components/input.md) `clear-glyph.background` = `currentColor`
-- [Input](components/input.md) `focus-ring.border-style` = `solid`
-- [Kbd](components/kbd.md) `root.font-family` = `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace`
-- [Link](components/link.md) `root.text-decoration-line` = `underline`
-- [Link](components/link.md) `root.outline-style` = `solid`
-- [Link](components/link.md) `root.outline-offset` = `2px`
-- [ListItem](components/list-item.md) `focus-ring.border-style` = `solid`
-- [Menu](components/menu.md) `focus-ring.border-style` = `solid`
-- [NumberField](components/number-field.md) `root.width` = `160px`
-- [Popover](components/popover.md) `panel.max-width` = `280px`
-- [Projects](components/projects.md) `outline.left` = `0`
-- [Projects](components/projects.md) `outline.right` = `0`
-- [Projects](components/projects.md) `outline.bottom` = `0`
-- [Projects](components/projects.md) `focus-ring.border-style` = `solid`
-- [Radio](components/radio.md) `focus-ring.border-style` = `solid`
-- [Rating](components/rating.md) `root.width` = `120px`
-- [SearchField](components/search-field.md) `root.width` = `240px`
-- [Select](components/select.md) `root.width` = `208px`
-- [Select](components/select.md) `outline.border-style` = `solid`
-- [Select](components/select.md) `focus-ring.border-style` = `solid`
-- [Sheet](components/sheet.md) `panel.width` = `400px`
-- [Skeleton](components/skeleton.md) `root.animation-duration` = `1.8s`
-- [Spinner](components/spinner.md) `track.border-style` = `solid`
-- [Spinner](components/spinner.md) `arc.border-style` = `solid`
-- [Switch](components/switch.md) `focus-ring.border-style` = `solid`
-- [TabItem](components/tab-item.md) `focus-ring.border-style` = `solid`
-- [Tag](components/tags.md) `focus-ring.border-style` = `solid`
-- [Testimonials](components/testimonials.md) `outline.left` = `0`
-- [Testimonials](components/testimonials.md) `outline.right` = `0`
-- [Testimonials](components/testimonials.md) `outline.bottom` = `0`
-- [Testimonials](components/testimonials.md) `focus-ring.border-style` = `solid`
-- [Text](components/text.md) `root.font-family` = `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace`
-- [Text](components/text.md) `root.letter-spacing` = `0.1em`
-- [Text](components/text.md) `root.text-transform` = `uppercase`
-- [Textarea](components/textarea.md) `outline.border-style` = `solid`
-- [Textarea](components/textarea.md) `focus-ring.border-style` = `solid`
-- [Thumbs](components/thumbs.md) `shadow.left` = `0`
-- [Thumbs](components/thumbs.md) `shadow.right` = `0`
-- [Thumbs](components/thumbs.md) `shadow.bottom` = `0`
-- [Thumbs](components/thumbs.md) `shadow.height` = `50%`
-- [Thumbs](components/thumbs.md) `focus-ring.border-style` = `solid`
-- [Toast](components/toast.md) `close-glyph.background` = `currentColor`
-- [Toggle](components/toggle.md) `glyph.background` = `currentColor`
-- [Toggle](components/toggle.md) `focus-ring.border-style` = `solid`
-- [Toggle](components/toggle.md) `root.width` = `auto`
+None. Every value has a token, a suggestion, or a reason.
 
 ## Three layers
 
@@ -483,4 +430,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1432** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1432** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1433** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1433** of them. `npm run tokens` builds it from that read, so they can't come apart.

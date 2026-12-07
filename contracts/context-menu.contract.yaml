@@ -32,7 +32,7 @@ elements:
       inset: { value: auto, assert: false }
       margin: { token: spacing/gap/none, value: 0px }
       flex-direction: { value: column, assert: false }
-      min-width: { value: 180px, notes: "DropdownMenu's." }
+      min-width: { value: 180px, untokenised: "DropdownMenu's." }
       padding: { token: spacing/gap/2xsmall, value: 4px }
       border: { value: none, assert: false }
       border-radius: { token: spacing/radius/medium, value: 12px }

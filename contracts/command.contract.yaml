@@ -47,7 +47,7 @@ elements:
     styles:
       display: { value: flex, assert: false }
       flex-direction: { value: column, assert: false }
-      width: { value: 480px, notes: "Room for a long command name and the group's other options without wrapping." }
+      width: { value: 480px, untokenised: "Room for a long command name and the group's other options without wrapping." }
       max-width: { value: calc(100vw - 32px), assert: false }
       overflow: { value: hidden, assert: false }
       border-radius: { token: spacing/radius/large, value: 16px }
@@ -88,7 +88,7 @@ elements:
     styles:
       display: { value: flex, assert: false }
       flex-direction: { value: column, assert: false }
-      max-height: { value: 320px, notes: "About seven rows and their group names." }
+      max-height: { value: 320px, untokenised: "About seven rows and their group names." }
       overflow-y: { value: auto, assert: false }
       padding: { token: spacing/gap/2xsmall, value: 4px }
   group-label:

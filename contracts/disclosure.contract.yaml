@@ -74,7 +74,7 @@ variants:
         outline-style: { value: solid }
         outline-width: { token: spacing/outline/medium, value: 2px }
         outline-color: { token: actions/primary/focus/focus-ring, value: "#b6ffda" }
-        outline-offset: { value: 2px }
+        outline-offset: { token: spacing/outline/medium, value: 2px }
   - when: { state: Open }
     figmaNode: "705:135"
     elements:

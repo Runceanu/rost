@@ -97,6 +97,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `panel` | `width` | `400px` | A form's width. On a phone it's the screen less 16px. |
 | `panel` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |
 
 See it live, with every value of every variant: [rost.build/components/sheet/](https://rost.build/components/sheet/)

@@ -159,9 +159,11 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `width` | `208px` | Just the size of the Figma frame, as Input's is. A field is as wide as its form. |
 | `chevron` | `mask` | `url(./icon-chevron.svg) center / contain no-repeat` | The icon file itself. |
 | `supportive` | `top` | `calc(var(--spacing-size-large) + var(--spacing-gap-2xsmall))` | Composed from tokens: the field's height plus spacing/gap/2xsmall. |
 | `focus-ring` | `inset` | `calc(-1 * var(--spacing-gap-2xsmall))` | Composed from a token: the ring sits spacing/gap/2xsmall outside the field. |
+| `listbox` | `max-height` | `240px` | Six options; more scroll. |
 | `listbox` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 
 See it live, with every value of every variant: [rost.build/components/combobox/](https://rost.build/components/combobox/)

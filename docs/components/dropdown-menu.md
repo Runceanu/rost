@@ -75,6 +75,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `min-width` | `180px` | Room for a two-word action without the menu looking cramped. |
 | `root` | `outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 
 See it live, with every value of every variant: [rost.build/components/dropdown-menu/](https://rost.build/components/dropdown-menu/)
