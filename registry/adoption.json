@@ -26,7 +26,8 @@
         "undefined": 0,
         "hex": 0,
         "unknown": 0,
-        "offScale": 3
+        "offScale": 0,
+        "kept": 0
       }
     ],
     "portfolio-site": [
@@ -62,7 +63,8 @@
         "undefined": 0,
         "hex": 0,
         "unknown": 0,
-        "offScale": 22
+        "offScale": 0,
+        "kept": 4
       }
     ]
   }

@@ -455,7 +455,8 @@ I picked them from what the apps already used most (480, 768 and 900 or 1024), a
 - A media query can't read a CSS variable, so write the number: `@media (width < 768px)`. The `--breakpoint-*` variables are there for scripts and container sizes.
 - Say "below": `width <` a breakpoint. Then a breakpoint is the first width of the larger layout, and nothing falls between two queries.
 - No other widths. If something breaks between two of them, it's usually a component that should wrap, not a new breakpoint.
-- `npm run audit` lists every width that's off the scale. It only reports them for now, since both apps still have their own. The count per app is on [Adoption](ADOPTION.md).
+- `npm run audit -- --strict` fails on a width that's off the scale, like it does on raw hex. Both apps' CI runs it.
+- Where content really stops fitting at its own width (three Buttons that need 384px, a rail beside a fixed column), the query can stay with a comment right above it: `/* off-scale: the reason */`. The audit lists those as kept, and [Adoption](ADOPTION.md) counts them, so they stay few and visible.
 
 There are no density tokens. No app has asked for a compact mode yet, and I'd be guessing at the values.
 

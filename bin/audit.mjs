@@ -16,10 +16,12 @@
  *
  *  4. OFF-SCALE BREAKPOINTS. A media query on a width that isn't one of the
  *     `breakpoint/*` tokens (a pixel either side is fine: `max-width: 767px`).
- *     Reported, never failing yet: both apps still have their own widths.
+ *     A width the layout really needs (the content stops fitting there) can
+ *     stay, with a comment on that line or the one above starting `off-scale:`
+ *     and the reason. Those are listed as kept, and don't fail anything.
  *
- * Undefined vars always fail the run. With --strict, raw hex and unknown
- * tokens fail it too: for an app that's already clean and should stay so.
+ * Undefined vars always fail the run. With --strict, raw hex, unknown
+ * tokens and widths off the scale fail it too: for an app that's already clean and should stay so.
  *
  * --skip leaves out a folder, relative to the app: something the app serves
  * as it is but that isn't styled with Rost, like a standalone page with its
@@ -71,9 +73,11 @@ export function audit(root, { skip = [] } = {}) {
     for (const m of body.matchAll(/[{;]\s*(--[\w-]+)\s*:/g)) defined.add(m[1])
   }
 
-  const undef = [], hex = [], offScale = []
+  const undef = [], hex = [], offScale = [], kept = []
   for (const f of files) {
-    const src = stripComments(readFileSync(f, 'utf8'))
+    const raw = readFileSync(f, 'utf8')
+    const rawLines = raw.split('\n')
+    const src = stripComments(raw)
     const rel = relative(root, f)
     src.split('\n').forEach((line, i) => {
       if (/^\s*\/\//.test(line)) return
@@ -81,7 +85,14 @@ export function audit(root, { skip = [] } = {}) {
         if (!defined.has(m[1]) && !m[2]) undef.push({ file: rel, line: i + 1, token: m[1] })
       }
       for (const q of line.matchAll(WIDTH_QUERY)) {
-        for (const m of q[0].matchAll(WIDTH_NUMBER)) if (!onScale(Number(m[1]))) offScale.push({ file: rel, line: i + 1, value: `${m[1]}px` })
+        // The query's own line and the comment right above it, however many lines.
+        const above = [rawLines[i]]
+        for (let j = i - 1; j >= 0 && j >= i - 8 && rawLines[j].trim() && !/[{};]\s*$/.test(rawLines[j]); j--) above.unshift(rawLines[j])
+        const why = above.join(' ').replace(/\s+/g, ' ').match(/off-scale:\s*(.*?)\s*\*\//)
+        for (const m of q[0].matchAll(WIDTH_NUMBER)) {
+          if (onScale(Number(m[1]))) continue
+          ;(why ? kept : offScale).push({ file: rel, line: i + 1, value: `${m[1]}px`, why: why?.[1].trim() })
+        }
       }
       if (/\.s?css$/.test(f)) {
         for (const m of line.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
@@ -91,7 +102,7 @@ export function audit(root, { skip = [] } = {}) {
     })
   }
   const unknown = [...defined].filter((d) => !kitPaths.has(d.slice(2).replace(/[/\-\s]/g, '').toLowerCase())).sort()
-  return { root, files: files.length, defined: defined.size, undef, hex, unknown, offScale }
+  return { root, files: files.length, defined: defined.size, undef, hex, unknown, offScale, kept }
 }
 
 // Run as a script, not when bin/measure.mjs imports audit().
@@ -112,7 +123,7 @@ for (const t of targets) {
   for (const u of r.undef.slice(0, 20)) console.log(`    ${u.file}:${u.line}  ${u.token}`)
   if (r.undef.length > 20) console.log(`    …and ${r.undef.length - 20} more`)
   if (r.undef.length) failed = true
-  if (strict && (r.hex.length || r.unknown.length)) failed = true
+  if (strict && (r.hex.length || r.unknown.length || r.offScale.length)) failed = true
 
   console.log(`\n  RAW HEX outside token definitions: ${r.hex.length}`)
   const byVal = {}
@@ -123,10 +134,12 @@ for (const t of targets) {
   for (const u of r.unknown.slice(0, 25)) console.log(`    ${u}`)
   if (r.unknown.length > 25) console.log(`    …and ${r.unknown.length - 25} more`)
 
-  console.log(`\n  WIDTHS OFF THE BREAKPOINT SCALE (${breakpoints.join(', ')}; reported only): ${r.offScale.length}`)
+  console.log(`\n  WIDTHS OFF THE BREAKPOINT SCALE (${breakpoints.join(', ')}): ${r.offScale.length}`)
   const byWidth = {}
   for (const o of r.offScale) (byWidth[o.value] ??= []).push(`${o.file}:${o.line}`)
   for (const [v, at] of Object.entries(byWidth)) console.log(`    ${v}  ${at.slice(0, 3).join(', ')}${at.length > 3 ? ` +${at.length - 3}` : ''}`)
+  if (r.kept.length) console.log(`  kept on purpose, with a reason: ${r.kept.length}`)
+  for (const k of r.kept) console.log(`    ${k.value}  ${k.file}:${k.line}  ${k.why}`)
 }
 process.exit(failed ? 1 : 0)
 }
