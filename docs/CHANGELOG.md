@@ -6,7 +6,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
-- **The Menu effect, read at last.** Its blur had been taken from the nav since August, because Dev Mode wouldn't give the style's own value. The Plugin API does: Figma's "Menu" style is a Glass effect (refraction, dispersion, a light), with a frost of 0. There's nothing to read a blur from. CSS can't bend light, so code keeps the 12px blur and the contract says so as a deviation, open until I decide. The contract isn't a draft any more.
+- **The Menu effect, read at last.** Its blur had been taken from the nav since August, because Dev Mode wouldn't give the style's own value. The Plugin API does: Figma's "Menu" style is a Glass effect (refraction, dispersion, a light), with a frost of 0. There's nothing to read a blur from. CSS can't bend light, so code keeps the 12px blur and the contract says so as a deviation. I decided the same day: the blur stays. The contract isn't a draft any more.
 - **The visual test runs in CI.** Every push and pull request now draws all 362 variants in Chrome and compares them with Figma, on GitHub's Mac runner, since the baselines were made on a Mac and Linux draws text differently. General Sans comes from Fontshare's free download. The first run passed with the same numbers as on my machine (the worst variant 2.50% both times). When something differs, the side by sides are kept for a week as a download on the run. `node bin/visual-test.mjs --all` does the same locally.
 - **ListItem ends long text in an ellipsis; TableItem can lead with a picture.** A label or description too long for its row ends in an ellipsis instead of running out of it, so the guidance's one line each holds. In the cell that names its row, a TableItem's `leading` can be a small picture of the thing, up to 120 by 90, with an empty `alt`, since the row's name already says what it is.
 - **No open token gaps.** [Token coverage](TOKENS.md) had 72 values with no token and no reason. Most were CSS's own words (`solid`, `0`, `auto`, `currentColor`, a rotation), which say how something is built and now count that way. Code, Kbd and Text spelled out the mono font by hand, so there's a `font-family/mono` token now, in Figma too: JetBrains Mono, with the system mono behind it. Link's and Disclosure's 2px focus offset is `spacing/outline/medium`. The last 20 are sizes that belong to one component (a field's 208px, a dialog's 400px, Skeleton's 1.8s pulse), and each already said why in its notes. Those are now "no token, on purpose". Nothing renders differently, and the five components that changed still match Figma.
@@ -19,8 +19,12 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 <!-- contracts 2026-12-07: written by bin/changes.mjs -->
 <details><summary>In the contracts</summary>
 
+- **Banner**: `root`: `width` `560px` → `100%`.
 - **Code**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
+- **Combobox**: `root`: `width` `208px` → `100%`.
+- **DateField**: `root`: `width` `208px` → `100%`.
 - **Disclosure**: `summary` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
+- **Input**: `root`: `width` `208px` → `100%`.
 - **Kbd**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
 - **Link**: `root` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
 - **ListItem**:
@@ -28,7 +32,9 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
   - `description`: new `overflow` `hidden`, new `text-overflow` `ellipsis`.
 - **Menu**:
   - went from `draft` to `review`.
-  - new deviation: Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64,…
+  - new deviation, decided: Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64,…
+- **SearchField**: `root`: `width` `240px` → `100%`.
+- **Select**: `root`: `width` `208px` → `100%`.
 - **Text**: `root` when variant: eyebrow: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
 
 </details>

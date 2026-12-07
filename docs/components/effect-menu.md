@@ -38,7 +38,7 @@
 
 | App | What | Why | Taken to design |
 |---|---|---|---|
-| all | Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64, splay 0.88, light at -45° and 0.24, and a frost of 0. Rost draws a 12px backdrop blur. | CSS has no refraction or dispersion, so the glass can't be drawn on the web. The blur is what the nav has always used and reads as the same frosted surface. Read with the Plugin API on 2026-12-07; Dev Mode only ever gave back the swatch. | not yet |
+| all | Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64, splay 0.88, light at -45° and 0.24, and a frost of 0. Rost draws a 12px backdrop blur. | CSS has no refraction or dispersion, so the glass can't be drawn on the web. The blur is what the nav has always used and reads as the same frosted surface. Read with the Plugin API on 2026-12-07; Dev Mode only ever gave back the swatch. Decided the same day: the blur stays. | yes |
 
 ## Tokens
 

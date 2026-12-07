@@ -126,6 +126,4 @@ Rost started as a design system for my own needs and grew into a product of its 
 
 What needs attention. It's built from the contracts, so it's only as fresh as the last `npm run docs`.
 
-### Differences nobody has taken to design yet
-
-- [Menu effect](components/effect-menu.md): Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64, splay 0.88, light at -45° and 0.24, and a frost of 0
+Nothing needs attention right now.
