@@ -6,7 +6,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 
 Each component is a **contract**: one YAML file that says what the component is, which values it uses, how to use it, and where each of my apps implements it. The CSS and the docs are built from it, and apps are checked against it.
 
-**Start with [how a contract works](docs/CONTRACT.md).** Then the [catalogue](docs/README.md), the [roadmap](docs/ROADMAP.md) and the [release notes](docs/CHANGELOG.md). The same content, with every component live and every value of every variant, is at [rost.build](https://rost.build).
+**Start with [how a contract works](docs/CONTRACT.md).** Then the [catalogue](docs/README.md), the [roadmap](docs/ROADMAP.md), the [release notes](docs/CHANGELOG.md) and [how much the apps use](docs/ADOPTION.md). The same content, with every component live and every value of every variant, is at [rost.build](https://rost.build).
 
 ```
 contracts/  one YAML contract per component

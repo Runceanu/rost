@@ -9,4 +9,5 @@ export const DOCS = {
   accessibility: { file: 'docs/ACCESSIBILITY.md', title: 'Accessibility' },
   pen: { file: 'docs/PEN.md', title: 'Rost in pen.dev' },
   releases: { file: 'docs/CHANGELOG.md', title: 'Release notes' },
+  adoption: { file: 'docs/ADOPTION.md', title: 'Adoption' },
 } as const

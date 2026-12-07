@@ -46,7 +46,7 @@ const ALLOW_HEX = /#(fff|ffffff|000|000000|0000)\b/i
 // Block comments blanked out, line breaks kept, so line numbers stay right.
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
 
-function audit(root) {
+export function audit(root) {
   const files = walk(root)
   const defined = new Set()
   for (const f of files.filter((f) => /\.s?css$/.test(f))) {
@@ -77,6 +77,8 @@ function audit(root) {
   return { root, files: files.length, defined: defined.size, undef, hex, unknown }
 }
 
+// Run as a script, not when bin/measure.mjs imports audit().
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
 const args = process.argv.slice(2)
 const strict = args.includes('--strict')
 const paths = args.filter((a) => a !== '--strict')
@@ -104,3 +106,4 @@ for (const t of targets) {
   if (r.unknown.length > 25) console.log(`    …and ${r.unknown.length - 25} more`)
 }
 process.exit(failed ? 1 : 0)
+}

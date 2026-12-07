@@ -4,6 +4,12 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 
 The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs` reads the contracts from git as they were before that day and after it, and lists what changed, with layers applied, so moving a value into a layer doesn't count. `npm run docs` writes it. `npm run changes` shows today's before I write the notes, and `npm run changes -- --date 2026-12-03` any day's.
 
+## 2026-12-07
+
+- **Adoption, as numbers.** `node bin/measure.mjs` reads each app and counts the Rost components it copied, how many its own code imports, how many copies are behind Rost, its deviations, and the audit its CI runs. `--write` keeps them by date in `registry/adoption.json`, and [Adoption](ADOPTION.md) shows them, newest first. The October audit numbers from the roadmap are in there too. Today: the accounting app uses 20 of its 21 copies, with one (Button's contract) behind. The portfolio site uses all 14, none behind, with 7 deviations, all decided.
+- **The portfolio site's audit has been failing since 2026-12-02**, and I hadn't noticed. A pitch deck under its `public/` folder brings its own tokens: one var it never defines and 176 names Rost doesn't have. Nothing on the site itself is wrong. That's the kind of thing this page is for.
+- `bin/audit.mjs` can be imported now (`audit()`), and still runs the same as a script.
+
 ## 2026-12-06
 
 - **Tabs scroll on a narrow screen.** A tab never gets narrower than its label now. When the row doesn't fit, it scrolls sideways, and a swipe at the end doesn't drag the page along.

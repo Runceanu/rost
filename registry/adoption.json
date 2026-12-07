@@ -1,0 +1,67 @@
+{
+  "note": "Rows before 2026-12-07 come from the audit table in docs/ROADMAP.md, which only had the audit numbers.",
+  "built": {
+    "2026-12-07": 83
+  },
+  "apps": {
+    "accounting-app": [
+      {
+        "date": "2026-10-26",
+        "copied": null,
+        "used": null,
+        "behind": null,
+        "open": null,
+        "decided": null,
+        "undefined": 0,
+        "hex": 0,
+        "unknown": 0
+      },
+      {
+        "date": "2026-12-07",
+        "copied": 21,
+        "used": 20,
+        "behind": 1,
+        "open": 0,
+        "decided": 0,
+        "undefined": 0,
+        "hex": 0,
+        "unknown": 0
+      }
+    ],
+    "portfolio-site": [
+      {
+        "date": "2026-10-22",
+        "copied": null,
+        "used": null,
+        "behind": null,
+        "open": null,
+        "decided": null,
+        "undefined": 2,
+        "hex": 99,
+        "unknown": 78
+      },
+      {
+        "date": "2026-10-26",
+        "copied": null,
+        "used": null,
+        "behind": null,
+        "open": null,
+        "decided": null,
+        "undefined": 0,
+        "hex": 0,
+        "unknown": 0
+      },
+      {
+        "date": "2026-12-07",
+        "copied": 14,
+        "used": 14,
+        "behind": 0,
+        "open": 0,
+        "decided": 7,
+        "undefined": 1,
+        "hex": 0,
+        "unknown": 176
+      }
+    ]
+  }
+}

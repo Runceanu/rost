@@ -11,6 +11,8 @@ Where the apps stood on 2026-10-26 (`npm run audit` on both):
 
 On 2026-10-22 the portfolio site still had 99 raw hex values, 2 undefined vars and 78 unknown token names. On 2026-10-26 it got to zero on all three, and since then its CI runs the strict audit on every push, the way the accounting app's does.
 
+Since 2026-12-07 these numbers live in [Adoption](ADOPTION.md), with more than the audit: how many components each app copied and uses, how many copies are behind Rost, and its deviations. The first measurement found the portfolio site's audit failing again, since 2026-12-02: a pitch deck under `public/` brought its own tokens.
+
 ## Done: the freeze
 
 On 2026-10-20 the contracts became the source. The import was finished: 22 contracts and 192 screenshots from Figma (every variant, the 17 icons and the 24 illustrations). `bin/freeze.mjs` turned all 122 suggestions into tokens (every one of them a token that already existed) and stamped each contract with the date. The Figma read skips them now, and I won't edit Figma to match. If I ever need Figma again for one component, `--unfreeze` is there, on purpose.
@@ -100,4 +102,4 @@ Ideas from a workshop board I sat in on, shrunk down to a personal kit with two 
 | Designers working in code | The "Adding a component" steps in [CONTRACT.md](CONTRACT.md), down to one command each |
 | Charts | Started on 2026-11-17: BarChart, Sparkline, ProgressRing and Legend, for the accounting app's dashboard, in the kit's grey and green. On 2026-12-06 eight series colours for a chart with more than two, checked for colour blindness, and Legend takes them ([Chart colours](TOKENS.md#chart-colours)). Still to do: a chart that draws several series itself, when an app needs one |
 | Device-specific work | Breakpoint and density tokens. There are none yet |
-| Measuring it | Track the audit table at the top over time, so adoption is a number and not a feeling |
+| Measuring it | Done on 2026-12-07: `node bin/measure.mjs` counts, per app, the components it copied and uses, the copies behind Rost, its deviations and the audit, and keeps them by date. [Adoption](ADOPTION.md) shows them over time |

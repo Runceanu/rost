@@ -13,6 +13,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Accessibility](ACCESSIBILITY.md) | Where the components stand against WCAG 2.1 AA, in both themes |
 | [Roadmap](ROADMAP.md) | What I'm doing next |
 | [Release notes](CHANGELOG.md) | What changed in each release |
+| [Adoption](ADOPTION.md) | How much of Rost each app uses, over time |
 
 **88** contracts, **5** stable. **88** have guidance, and I've signed off **32** of those.
 
