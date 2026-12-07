@@ -82,6 +82,10 @@ variants:
         color: { token: non-interactive/foreground/primary, value: "#ededed" }
       icon:
         transform: { value: rotate(90deg) }
+implementations:
+  accounting-app:
+    component: src/rost/disclosure/Disclosure.tsx
+    root: .rost-disclosure
 guidance:
   status: proposed
   use:

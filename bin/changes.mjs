@@ -14,6 +14,7 @@
  * guidance text) is left out: the hand-written notes say what that means.
  */
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -235,8 +236,16 @@ export function changes(from, to) {
 }
 
 /** Markdown: one bullet per contract, its changes after a colon or under it. */
+// Old versions of a contract can name a client the current one no longer
+// does, and this quotes old versions. The repo is public and clients are
+// "Client" here, so a word whose hash is on this list comes out as "Client".
+// Hashes, so the list doesn't name them either.
+const CLIENTS = new Set(['132ee7fe2adcc48f', 'b9e40e48939d8dca', '4e4c174ce49f9d0c', '190e6572b9b16dba', '96bb68c63151822c', '20837c4c855b0d37', '1f3ee4dc07859158'])
+const hash = (w) => createHash('sha256').update(w.toLowerCase()).digest('hex').slice(0, 16)
+const unname = (l) => l.replace(/\b[A-Z][A-Za-z]+\b/g, (w) => (CLIENTS.has(hash(w)) ? 'Client' : w))
+
 export function markdown(list, indent = '') {
-  const end = (l) => (/[.…]$/.test(l) ? l : `${l}.`)
+  const end = (l) => (/[.…]$/.test(l) ? unname(l) : `${unname(l)}.`)
   return list.map(({ name, lines }) =>
     lines.length === 1
       ? `${indent}- **${name}**: ${end(lines[0])}`

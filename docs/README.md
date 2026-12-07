@@ -45,7 +45,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [DateField](components/date-field.md) | A date, picked from a Calendar. Select's field, showing the date, and a Calendar in a Popover under it when it's pressed. | `review` | `proposed` | · |
 | [DescriptionList](components/description-list.md) | Facts about one thing, as pairs: a term and its value, a row each, with a line between. For an invoice's details or a client's. | `stable` | `agreed` | Accounting app |
 | [Dialog](components/dialog.md) | A question or a short task that stops everything else until it's answered. A grey plate over the page with a title, a few words and its buttons. | `review` | `proposed` | · |
-| [Disclosure](components/disclosure.md) | A line that opens to show more, for things most people won't need. | `review` | `proposed` | · |
+| [Disclosure](components/disclosure.md) | A line that opens to show more, for things most people won't need. | `review` | `proposed` | Accounting app |
 | [Divider](components/divider.md) | A thin line between things. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [DropdownMenu](components/dropdown-menu.md) | A button that opens a short list of actions: MenuItems on Popover's grey plate, with a thin line between groups. The arrow keys move through them, Esc closes it. | `review` | `proposed` | · |
 | [Dropzone](components/dropzone.md) | A place to drop a file, with a button for when dragging isn't handy: an arrow, what to drop, what's allowed, and Choose a file. | `stable` | `agreed` | Accounting app |

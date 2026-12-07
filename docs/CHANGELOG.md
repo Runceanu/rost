@@ -6,6 +6,8 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
+- **The apps' last hand-made controls are Rost's.** The portfolio site had its own previous and next arrows on seven pages, 24 buttons with seven copies of the same CSS. They're IconButton's Secondary now, with one shared rule that turns the Next one round. The accounting app's "Or type a single row" fold is Disclosure. Two things stay the site's own on purpose: a small icon rail beside two case studies' screens, which Rost has nothing like, and two bare screenshots that aren't a Figure because they have no caption. Disclosure's guidance is still `proposed`, so it isn't stable yet.
+- **Release notes don't name clients.** The "In the contracts" lists quote old versions of a contract, and one old deviation named a client that the contract stopped naming last month. `bin/changes.mjs` now writes "Client" for those names. It knows them only by a hash, so the list doesn't name them either.
 - **The accounting app is registered where it's used.** It copies 21 components, but only a few contracts listed it under `implementations`. Now all 21 do. That put Table, TableItem and TableRow over the line to stable, which makes 17. Textarea got the same name note as Input. Then I read the guidance of the ten the accounting app uses that were still waiting (Banner, DescriptionList, Dropzone, Icon, ListRow, SearchField, Stat, Step, Stepper and Textarea) and signed it off, so they're stable too. 27 out of 88 now.
 - **Seven more stable.** Carousel, IconButton, Projects, Testimonials, Thumbs, ToggleGroup and Tooltip went from `review` to `stable`. Each one ticks every box in [When it's done](CONTRACT.md#when-its-done): an app uses it and passes the check, the guidance is agreed and covers element, name, keyboard and focus, and nothing is pending. That's 12 stable out of 88. Then Chips and Input: their accessibility notes now cover the name and the keyboard too, and I signed them off the same day, so both are stable too. That makes 14 out of 88.
 - **The Menu effect, read at last.** Its blur had been taken from the nav since August, because Dev Mode wouldn't give the style's own value. The Plugin API does: Figma's "Menu" style is a Glass effect (refraction, dispersion, a light), with a frost of 0. There's nothing to read a blur from. CSS can't bend light, so code keeps the 12px blur and the contract says so as a deviation. I decided the same day: the blur stays. The contract isn't a draft any more.
@@ -35,7 +37,9 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
   - went from `review` to `stable`.
   - guidance signed off.
   - used in the accounting app.
-- **Disclosure**: `summary` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
+- **Disclosure**:
+  - `summary` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
+  - used in the accounting app.
 - **Dropzone**:
   - went from `review` to `stable`.
   - guidance signed off.
@@ -315,7 +319,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 - **Fieldset**: new, `review`.
 - **InlineBanner**:
   - new deviation (portfolio site): A client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
-  - deviation gone (portfolio site): The Roche case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
+  - deviation gone (portfolio site): The Client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
 - **Kbd**: new, `review`.
 - **Link**:
   - new variants (tone: accent, state: Pressed) and (tone: quiet, state: Pressed).
@@ -680,7 +684,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
   - `outline` when status: Default, state: Focus: no `border-color` (was `actions/secondary/regular/focus/outline` (#ededed)).
 - **InlineBanner**:
   - used in the portfolio site.
-  - new deviation (portfolio site): The Roche case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
+  - new deviation (portfolio site): The Client case study's disclaimer is a whole sentence, so on a narrow screen its label wraps and…
 - **Input**: `label` when configuration: Empty, selected: off: `font-weight` `typography/label/font-weight/regular` (400) → `typography/paragraph/font-weight/regular` (400).
 - **ListItem**: `label` when selected: on: `font-weight` `typography/paragraph/font-weight/regular` (400) → `typography/paragraph/font-weight/medium` (500).
 - **Projects**: new deviation (portfolio site): Under 768px the Work list hides the right side (industry, type and period), and a name too long for…

@@ -17,7 +17,7 @@ The rows from October only have the audit numbers, because that's all I wrote do
 
 | Date | Copied | Used | Behind Rost | Deviations open | Decided | Undefined vars | Raw hex | Unknown tokens | Off-scale widths | Kept |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-07 | 21 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-07 | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-10-26 |  |  |  |  |  | 0 | 0 | 0 |  |  |
 
 ## Portfolio site
