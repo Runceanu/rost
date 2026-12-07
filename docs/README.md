@@ -15,7 +15,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Release notes](CHANGELOG.md) | What changed in each release |
 | [Adoption](ADOPTION.md) | How much of Rost each app uses, over time |
 
-**88** contracts, **12** stable. **88** have guidance, and I've signed off **30** of those.
+**88** contracts, **14** stable. **88** have guidance, and I've signed off **32** of those.
 
 ## Catalogue
 
@@ -36,7 +36,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Card](components/card.md) | A plate that holds one thing together, like a summary, a setting or a figure. Filled grey, or just an edge. | `review` | `proposed` | · |
 | [Carousel](components/carousel.md) | A card for a carousel: a number, a title and a short description. | `stable` | `agreed` | Portfolio site |
 | [Checkbox](components/checkbox.md) | A choice that's on or off and waits for the form. A 20px box that fills green with a tick, and the words beside it. | `review` | `proposed` | · |
-| [Chip](components/chips.md) | A small outlined label you can click, for filters and quick choices. | `review` | `proposed` | Portfolio site |
+| [Chip](components/chips.md) | A small outlined label you can click, for filters and quick choices. | `stable` | `agreed` | Portfolio site |
 | [Code](components/code.md) | Code in a sentence, or a block of it on its own plate. | `review` | `proposed` | · |
 | [Combobox](components/combobox.md) | One choice from a long list, found by typing. Select's field you can type in, and the matching options in a list under it. | `review` | `proposed` | · |
 | [ComboboxOption](components/combobox-option.md) | One option in a Combobox's list: a 40px row with its name. Green when it's highlighted, a green tick when it's the one picked. | `review` | `proposed` | · |
@@ -56,7 +56,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [IconButton](components/icon-button.md) | A round button with only an icon, including a Project type for sitting on top of images. | `stable` | `agreed` | Portfolio site |
 | [Illustration](components/illustration.md) | One of Rost's 24 small drawings, 72px, in two greys and a green that follow the theme. | `review` | `proposed` | · |
 | [InlineBanner](components/inline-banner.md) | A filled status pill with an icon and a label, in four statuses and two sizes. | `stable` | `agreed` | Portfolio site, Accounting app |
-| [Input](components/input.md) | A 56px text field with a floating label, an optional lock icon, a line of help text and an error state. | `review` | `proposed` | Portfolio site, Accounting app |
+| [Input](components/input.md) | A 56px text field with a floating label, an optional lock icon, a line of help text and an error state. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [Kbd](components/kbd.md) | A key on the keyboard, written in the text. A small grey cap with the key's name in mono. | `review` | `proposed` | · |
 | [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each. | `review` | `proposed` | · |
 | [Link](components/link.md) | A link inside text. Green and underlined, or quiet in the text's own colour. | `review` | `proposed` | · |

@@ -3,7 +3,7 @@ schemaVersion: 2
 id: input
 name: Input
 kind: component
-status: review
+status: stable
 summary: A 56px text field with a floating label, an optional lock icon, a line of help text and an error state.
 category: inputs
 related: [ inline-banner ]
@@ -414,7 +414,7 @@ variants:
       supportive:
         color: { token: input/regular/hover/supportive, value: "#d3d9d5" }
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: One line of text
       text: "Any single line of text: email, name, an amount, search."

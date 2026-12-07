@@ -6,7 +6,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
-- **Seven more stable.** Carousel, IconButton, Projects, Testimonials, Thumbs, ToggleGroup and Tooltip went from `review` to `stable`. Each one ticks every box in [When it's done](CONTRACT.md#when-its-done): an app uses it and passes the check, the guidance is agreed and covers element, name, keyboard and focus, and nothing is pending. That's 12 stable out of 88. Chips and Input are close: their accessibility notes now cover the name and the keyboard too, drafted and waiting for me to sign them off, so their guidance is `proposed` again until I do.
+- **Seven more stable.** Carousel, IconButton, Projects, Testimonials, Thumbs, ToggleGroup and Tooltip went from `review` to `stable`. Each one ticks every box in [When it's done](CONTRACT.md#when-its-done): an app uses it and passes the check, the guidance is agreed and covers element, name, keyboard and focus, and nothing is pending. That's 12 stable out of 88. Then Chips and Input: their accessibility notes now cover the name and the keyboard too, and I signed them off the same day, so both are stable too. That makes 14 out of 88.
 - **The Menu effect, read at last.** Its blur had been taken from the nav since August, because Dev Mode wouldn't give the style's own value. The Plugin API does: Figma's "Menu" style is a Glass effect (refraction, dispersion, a light), with a frost of 0. There's nothing to read a blur from. CSS can't bend light, so code keeps the 12px blur and the contract says so as a deviation. I decided the same day: the blur stays. The contract isn't a draft any more.
 - **The visual test runs in CI.** Every push and pull request now draws all 362 variants in Chrome and compares them with Figma, on GitHub's Mac runner, since the baselines were made on a Mac and Linux draws text differently. General Sans comes from Fontshare's free download. The first run passed with the same numbers as on my machine (the worst variant 2.50% both times). When something differs, the side by sides are kept for a week as a download on the run. `node bin/visual-test.mjs --all` does the same locally.
 - **ListItem ends long text in an ellipsis; TableItem can lead with a picture.** A label or description too long for its row ends in an ellipsis instead of running out of it, so the guidance's one line each holds. In the cell that names its row, a TableItem's `leading` can be a small picture of the thing, up to 120 by 90, with an empty `alt`, since the row's name already says what it is.
@@ -22,14 +22,14 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 - **Banner**: `root`: `width` `560px` → `100%`.
 - **Carousel**: went from `review` to `stable`.
-- **Chip**: guidance is `proposed`.
+- **Chip**: went from `review` to `stable`.
 - **Code**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
 - **Combobox**: `root`: `width` `208px` → `100%`.
 - **DateField**: `root`: `width` `208px` → `100%`.
 - **Disclosure**: `summary` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).
 - **IconButton**: went from `review` to `stable`.
 - **Input**:
-  - guidance is `proposed`.
+  - went from `review` to `stable`.
   - `root`: `width` `208px` → `100%`.
 - **Kbd**: `root`: `font-family` `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, mo…` → `font-family/mono` ('JetBrains Mono').
 - **Link**: `root` when state: Focus: `outline-offset` `2px` → `spacing/outline/medium` (2px).

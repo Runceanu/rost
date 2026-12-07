@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [chips.contract.yaml](../../contracts/chips.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [chips.contract.yaml](../../contracts/chips.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 139:317](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=139-317) · read 2026-08-19 · frozen 2026-10-20 |
 | Implemented in | Portfolio site (`src/rost/chips/Chip.tsx`, `.rost-chips`) |
 

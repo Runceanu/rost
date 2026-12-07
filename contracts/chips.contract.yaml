@@ -3,7 +3,7 @@ schemaVersion: 2
 id: chips
 name: Chip
 kind: component
-status: review
+status: stable
 summary: A small outlined label you can click, for filters and quick choices.
 category: selection
 related: [ tags, badge, toggle ]
@@ -195,7 +195,7 @@ variants:
         opacity: { token: opacity/gentle, value: "0.24" }
         cursor: { value: default, assert: false }
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Filters and quick choices
       text: "Used for filters and quick choices in a row: categories, date ranges."
