@@ -2,7 +2,7 @@
 
 # Icon
 
-> One of Rost's 24 glyphs, 24px, in the colour of the text around it.
+> One of Rost's 34 glyphs, 24px, in the colour of the text around it.
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 | Prop | Type | Values | Default |
 |---|---|---|---|
-| `name` | enum | `arrow-down` `arrow-down-left` `arrow-left` `arrow-right` `arrow-up` `chevron-down` `chevron-left` `chevron-right` `chevron-up` `circle-outline` `desktop` `dot` `down-right` `drag` `lock` `map-pin` `minus` `mobile` `plus` `scroll` `search` `star` `up-left` `up-right` | `arrow-right` |
+| `name` | enum | `alarm` `arrow-down` `arrow-down-left` `arrow-left` `arrow-right` `arrow-up` `chevron-down` `chevron-left` `chevron-right` `chevron-up` `circle-outline` `clear` `dashboard` `desktop` `documents` `dot` `down-right` `drag` `estimation` `hide` `lock` `map-pin` `minus` `mobile` `plus` `positive` `scroll` `search` `show` `star` `up-left` `up-right` `user` `warning` | `arrow-right` |
 | `size` | enum | `Medium` `Small` `XSmall` | `Medium` |
 | `label` | slot |  |  |
 
@@ -72,6 +72,7 @@ Every token this component uses, across all its variants.
 
 | Part | Property | Value | Why |
 |---|---|---|---|
+| `root` | `mask-image` | `url(./svg/alarm.svg)` | The icon file, `assets/icons/alarm.svg`. |
 | `root` | `mask-image` | `url(./svg/arrow-down.svg)` | The icon file, `assets/icons/arrow-down.svg`. |
 | `root` | `mask-image` | `url(./svg/arrow-down-left.svg)` | The icon file, `assets/icons/arrow-down-left.svg`. |
 | `root` | `mask-image` | `url(./svg/arrow-left.svg)` | The icon file, `assets/icons/arrow-left.svg`. |
@@ -82,19 +83,28 @@ Every token this component uses, across all its variants.
 | `root` | `mask-image` | `url(./svg/chevron-right.svg)` | The icon file, `assets/icons/chevron-right.svg`. |
 | `root` | `mask-image` | `url(./svg/chevron-up.svg)` | The icon file, `assets/icons/chevron-up.svg`. |
 | `root` | `mask-image` | `url(./svg/circle-outline.svg)` | The icon file, `assets/icons/circle-outline.svg`. |
+| `root` | `mask-image` | `url(./svg/clear.svg)` | The icon file, `assets/icons/clear.svg`. |
+| `root` | `mask-image` | `url(./svg/dashboard.svg)` | The icon file, `assets/icons/dashboard.svg`. |
 | `root` | `mask-image` | `url(./svg/desktop.svg)` | The icon file, `assets/icons/desktop.svg`. |
+| `root` | `mask-image` | `url(./svg/documents.svg)` | The icon file, `assets/icons/documents.svg`. |
 | `root` | `mask-image` | `url(./svg/dot.svg)` | The icon file, `assets/icons/dot.svg`. |
 | `root` | `mask-image` | `url(./svg/down-right.svg)` | The icon file, `assets/icons/down-right.svg`. |
 | `root` | `mask-image` | `url(./svg/drag.svg)` | The icon file, `assets/icons/drag.svg`. |
+| `root` | `mask-image` | `url(./svg/estimation.svg)` | The icon file, `assets/icons/estimation.svg`. |
+| `root` | `mask-image` | `url(./svg/hide.svg)` | The icon file, `assets/icons/hide.svg`. |
 | `root` | `mask-image` | `url(./svg/lock.svg)` | The icon file, `assets/icons/lock.svg`. |
 | `root` | `mask-image` | `url(./svg/map-pin.svg)` | The icon file, `assets/icons/map-pin.svg`. |
 | `root` | `mask-image` | `url(./svg/minus.svg)` | The icon file, `assets/icons/minus.svg`. |
 | `root` | `mask-image` | `url(./svg/mobile.svg)` | The icon file, `assets/icons/mobile.svg`. |
 | `root` | `mask-image` | `url(./svg/plus.svg)` | The icon file, `assets/icons/plus.svg`. |
+| `root` | `mask-image` | `url(./svg/positive.svg)` | The icon file, `assets/icons/positive.svg`. |
 | `root` | `mask-image` | `url(./svg/scroll.svg)` | The icon file, `assets/icons/scroll.svg`. |
 | `root` | `mask-image` | `url(./svg/search.svg)` | The icon file, `assets/icons/search.svg`. |
+| `root` | `mask-image` | `url(./svg/show.svg)` | The icon file, `assets/icons/show.svg`. |
 | `root` | `mask-image` | `url(./svg/star.svg)` | The icon file, `assets/icons/star.svg`. |
 | `root` | `mask-image` | `url(./svg/up-left.svg)` | The icon file, `assets/icons/up-left.svg`. |
 | `root` | `mask-image` | `url(./svg/up-right.svg)` | The icon file, `assets/icons/up-right.svg`. |
+| `root` | `mask-image` | `url(./svg/user.svg)` | The icon file, `assets/icons/user.svg`. |
+| `root` | `mask-image` | `url(./svg/warning.svg)` | The icon file, `assets/icons/warning.svg`. |
 
 See it live, with every value of every variant: [rost.build/components/icon/](https://rost.build/components/icon/)

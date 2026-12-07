@@ -1261,6 +1261,83 @@
       "file": "1008-2.png",
       "width": 24,
       "height": 24
+    },
+    {
+      "nodeId": "205:713",
+      "name": "icons/alarm",
+      "file": "205-713.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "355:774",
+      "name": "icons/circle-outline",
+      "file": "355-774.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "241:625",
+      "name": "icons/clear",
+      "file": "241-625.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "368:116",
+      "name": "icons/dashboard",
+      "file": "368-116.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "368:118",
+      "name": "icons/documents",
+      "file": "368-118.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "368:117",
+      "name": "icons/estimation",
+      "file": "368-117.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "241:606",
+      "name": "icons/hide",
+      "file": "241-606.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "205:712",
+      "name": "icons/positive",
+      "file": "205-712.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "241:611",
+      "name": "icons/show",
+      "file": "241-611.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "238:169",
+      "name": "icons/user",
+      "file": "238-169.png",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "nodeId": "205:711",
+      "name": "icons/warning",
+      "file": "205-711.png",
+      "width": 24,
+      "height": 24
     }
   ],
   "testimonials-pics": [

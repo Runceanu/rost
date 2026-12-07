@@ -7,8 +7,19 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 ## 2026-12-08
 
 - **Paper installs like a component.** `npx @runceanu/rost add effect-paper` copies the dot sheet's script and its contract into `src/rost/effect-paper/`. Until now it was the one thing on rost.build with code you couldn't get, and its example imported from a path that didn't exist. Any effect with a script in `src/effects/` goes into the registry the same way. Paper is the only one with a script; the other four are values in `tokens.css`.
+- **Icon has everything Figma's Icons set has.** Figma had ten icons that never made it into code: `alarm`, `warning`, `positive`, `user`, `hide`, `show`, `clear`, `dashboard`, `estimation` and `documents`. They're in Icon now, 34 glyphs. The shapes are Figma's exports as they are, and each one has a baseline and passes the visual test. Banner, Input and Textarea still carry their own copies of alarm, warning, positive and clear. I left those alone, since they already match Figma. `circle-outline` turned out to have a frame in Figma after all (`355:774`), with the same shape as the file, so it's checked against Figma now too. Figma also has a second, bigger `plus` (`205:710`) next to the one Icon uses. I didn't add it, since two icons with one name is a mess. It's still to sort out in Figma.
 - **The npm package is `@runceanu/rost`.** npm refused plain `rost` when I went to publish: too close to `st`, `jest` and a few others. So it lives under my name. The command inside is still `rost`, which means `npx @runceanu/rost add button` and `npx @runceanu/rost list`. Imports change with it: `@runceanu/rost/tokens.css` instead of `rost/tokens.css`. It's published, version 0.1.0, and every install line in the docs, on rost.build and in the skill uses it now. `npx github:Runceanu/rost` still works.
 - **The code examples import from your copy.** Every component's and block's Code tab said `from 'rost/components/...'`, a path that never existed: not in the package, and not where `add` puts the files. They say `from './rost/accordion/Accordion'` now, the folder `add` copies into, which is what the skill already told agents. The conformance example in [Checking an app](CONTRACT.md#checking-an-app) imports `./rost/conform` the same way. The roadmap's charts row lost its "still to do", since LineChart is that chart.
+
+<!-- contracts 2026-12-08: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Icon**:
+  - `name` takes `alarm`, `clear`, `dashboard`, `documents`, `estimation`, `hide`, `positive`, `show`, `user` and `warning`.
+  - 10 new variants.
+
+</details>
+<!-- /contracts -->
 
 ## 2026-12-07
 
