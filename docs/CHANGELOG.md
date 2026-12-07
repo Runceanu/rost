@@ -6,6 +6,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-07
 
+- **IconButton can be a link, and there's a map pin.** Give IconButton an `href` and it's an `<a>`, same look and states, with `target` and `rel` passed through. Button already worked that way. Before, an app that wanted a round "open this on a map" button had to wrap the `span` form in its own link and draw its own focus ring. Icon has `map-pin` now, 24 glyphs, so that button can say *map* instead of borrowing `up-right`. The pin isn't in Figma's Icons set yet, like `circle-outline`, so it has no baseline. It needs a frame there. ([#6](https://github.com/Runceanu/rost/issues/6))
 - **The apps' last hand-made controls are Rost's.** The portfolio site had its own previous and next arrows on seven pages, 24 buttons with seven copies of the same CSS. They're IconButton's Secondary now, with one shared rule that turns the Next one round. The accounting app's "Or type a single row" fold is Disclosure. Two things stay the site's own on purpose: a small icon rail beside two case studies' screens, which Rost has nothing like, and two bare screenshots that aren't a Figure because they have no caption. Disclosure's guidance is still `proposed`, so it isn't stable yet.
 - **Release notes don't name clients.** The "In the contracts" lists quote old versions of a contract, and one old deviation named a client that the contract stopped naming last month. `bin/changes.mjs` now writes "Client" for those names. It knows them only by a hash, so the list doesn't name them either.
 - **The accounting app is registered where it's used.** It copies 21 components, but only a few contracts listed it under `implementations`. Now all 21 do. That put Table, TableItem and TableRow over the line to stable, which makes 17. Textarea got the same name note as Input. Then I read the guidance of the ten the accounting app uses that were still waiting (Banner, DescriptionList, Dropzone, Icon, ListRow, SearchField, Stat, Step, Stepper and Textarea) and signed it off, so they're stable too. 27 out of 88 now.
@@ -47,6 +48,8 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 - **Icon**:
   - went from `review` to `stable`.
   - guidance signed off.
+  - `name` takes `map-pin`.
+  - new variant (name: map-pin).
   - used in the accounting app.
 - **IconButton**:
   - went from `review` to `stable`.

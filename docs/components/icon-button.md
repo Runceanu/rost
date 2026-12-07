@@ -44,6 +44,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 ## When to use
 
 - **Actions everyone knows.** Actions everyone knows where a label would crowd things: close, back, next, previous.
+- **Going somewhere.** A round link, with `href`: open this place on a map, open the file. Same look and states as the button.
 - **On top of a picture.** `Project` on top of imagery: thumbnails and cards.
 
 ## When not to use
@@ -57,9 +58,9 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 ## Accessibility
 
-- **Element**: `<button type="button">`.
+- **Element**: `<button type="button">`, or `<a>` when it takes you somewhere (pass `href`). A round button that opens a place on a map, or a page in a new tab, is still a link, so it keeps open-in-new-tab and the back button. `target` and `rel` go on the `<a>` as they are.
 - **Name**: `aria-label` is a must, there's no visible text. Say what it does ("Close dialog"), not what it shows ("X").
-- **Keyboard**: Enter and Space.
+- **Keyboard**: Enter and Space. A link takes Enter only, as links do.
 - **Focus**: `focus-ring`, on `:focus-visible`.
 - **Tooltip**: give it a tooltip with the same words, once there's a **Tooltip** in the kit.
 

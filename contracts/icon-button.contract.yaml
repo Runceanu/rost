@@ -31,7 +31,7 @@ elements:
       display: { value: inline-flex, assert: false }
       vertical-align: { value: middle, assert: false }
       position: { value: relative, assert: false }
-      background: { value: none, assert: false, notes: "A `<button>`. The browser's own look goes; each type draws its own." }
+      background: { value: none, assert: false, notes: "A `<button>` or a link. The browser's own look goes; each type draws its own." }
       border: { value: none, assert: false }
       cursor: { value: pointer, assert: false }
       outline: { value: none, assert: false }
@@ -315,6 +315,9 @@ guidance:
     - title: Actions everyone knows
       text: "Actions everyone knows where a label would crowd things: close, back, next, previous."
       show: type=Secondary, state=Default
+    - title: Going somewhere
+      text: "A round link, with `href`: open this place on a map, open the file. Same look and states as the button."
+      show: type=Secondary, state=Default
     - title: On top of a picture
       text: "`Project` on top of imagery: thumbnails and cards."
       show: type=Project, state=Default
@@ -326,10 +329,10 @@ guidance:
   behaviour: |-
     `type` is `Primary`, `Secondary`, `Tertiary` or `Project`. States come from the browser like every other action. Primary, Secondary and Tertiary are 40px, and that's the floor: fingers need the room. Project is 32px because it sits inside a project row, and the whole row is the target there.
   accessibility:
-    element: "`<button type=\"button\">`."
+    element: "`<button type=\"button\">`, or `<a>` when it takes you somewhere (pass `href`). A round button that opens a place on a map, or a page in a new tab, is still a link, so it keeps open-in-new-tab and the back button. `target` and `rel` go on the `<a>` as they are."
     name: |-
       `aria-label` is a must, there's no visible text. Say what it does ("Close dialog"), not what it shows ("X").
-    keyboard: Enter and Space.
+    keyboard: Enter and Space. A link takes Enter only, as links do.
     focus: "`focus-ring`, on `:focus-visible`."
     tooltip: give it a tooltip with the same words, once there's a **Tooltip** in the kit.
   content: No text. The `aria-label` follows the same rules as Button.
