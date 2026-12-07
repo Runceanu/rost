@@ -17,7 +17,11 @@
  * Undefined vars always fail the run. With --strict, raw hex and unknown
  * tokens fail it too: for an app that's already clean and should stay so.
  *
- *   node bin/audit.mjs [--strict] <app-dir> [<app-dir>...]
+ * --skip leaves out a folder, relative to the app: something the app serves
+ * as it is but that isn't styled with Rost, like a standalone page with its
+ * own tokens. It can be given more than once.
+ *
+ *   node bin/audit.mjs [--strict] [--skip <folder>]... <app-dir> [<app-dir>...]
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
@@ -31,12 +35,13 @@ const registry = JSON.parse(readFileSync(join(here, '../registry/figma-variables
 const rostTokens = [...readFileSync(join(here, '../tokens/tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1].slice(2))
 const kitPaths = new Set([...Object.keys(registry.variables), ...rostTokens].map((p) => p.replace(/[/\-\s]/g, '').toLowerCase()))
 
-const walk = (dir, out = []) => {
+const walk = (dir, skip = [], out = []) => {
   for (const e of readdirSync(dir)) {
     // dot-dirs skipped too: CI checks out the kit itself into .rost
     if (e.startsWith('.') || ['node_modules', 'dist', 'coverage'].includes(e)) continue
     const p = join(dir, e)
-    if (statSync(p).isDirectory()) walk(p, out)
+    if (skip.includes(p)) continue
+    if (statSync(p).isDirectory()) walk(p, skip, out)
     else if (/\.(s?css|jsx?|tsx?|astro|svelte|vue)$/.test(p)) out.push(p)
   }
   return out
@@ -46,8 +51,8 @@ const ALLOW_HEX = /#(fff|ffffff|000|000000|0000)\b/i
 // Block comments blanked out, line breaks kept, so line numbers stay right.
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
 
-export function audit(root) {
-  const files = walk(root)
+export function audit(root, { skip = [] } = {}) {
+  const files = walk(root, skip.map((s) => resolve(root, s)))
   const defined = new Set()
   for (const f of files.filter((f) => /\.s?css$/.test(f))) {
     // Comments stripped first, or a comment between two declarations hides the
@@ -81,14 +86,15 @@ export function audit(root) {
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
 const args = process.argv.slice(2)
 const strict = args.includes('--strict')
-const paths = args.filter((a) => a !== '--strict')
+const skip = args.filter((a, i) => args[i - 1] === '--skip')
+const paths = args.filter((a, i) => a !== '--strict' && a !== '--skip' && args[i - 1] !== '--skip')
 const targets = (paths.length ? paths : ['.'])
   .map((p) => resolve(p.replace(/^~/, homedir())))
 
 let failed = false
 for (const t of targets) {
-  const r = audit(t)
-  console.log(`\n\x1b[1m${r.root}\x1b[0m  ${r.files} files, ${r.defined} tokens defined`)
+  const r = audit(t, { skip })
+  console.log(`\n\x1b[1m${r.root}\x1b[0m  ${r.files} files, ${r.defined} tokens defined${skip.length ? `, skipping ${skip.join(', ')}` : ''}`)
 
   console.log(`\n  UNDEFINED VARS (resolve to nothing, silently): ${r.undef.length}`)
   for (const u of r.undef.slice(0, 20)) console.log(`    ${u.file}:${u.line}  ${u.token}`)

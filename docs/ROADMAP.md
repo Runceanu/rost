@@ -11,7 +11,7 @@ Where the apps stood on 2026-10-26 (`npm run audit` on both):
 
 On 2026-10-22 the portfolio site still had 99 raw hex values, 2 undefined vars and 78 unknown token names. On 2026-10-26 it got to zero on all three, and since then its CI runs the strict audit on every push, the way the accounting app's does.
 
-Since 2026-12-07 these numbers live in [Adoption](ADOPTION.md), with more than the audit: how many components each app copied and uses, how many copies are behind Rost, and its deviations. The first measurement found the portfolio site's audit failing again, since 2026-12-02: a pitch deck under `public/` brought its own tokens.
+Since 2026-12-07 these numbers live in [Adoption](ADOPTION.md), with more than the audit: how many components each app copied and uses, how many copies are behind Rost, and its deviations. The first measurement found the portfolio site's audit failing again, since 2026-12-02: a pitch deck under `public/` brought its own tokens. Its CI skips that folder now (`--skip`), and it's back at zero.
 
 ## Done: the freeze
 

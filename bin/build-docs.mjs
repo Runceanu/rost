@@ -363,7 +363,7 @@ How much of Rost each app uses, measured now and then so I can see it move inste
 - **Used**: how many of those the app's own code imports. The rest came along because another component needs them.
 - **Behind Rost**: copies, component or contract, that differ from Rost as it was that day. \`npm run add\` brings them up to date.
 - **Deviations**: what the app does differently, from the contracts. Open ones haven't been decided yet.
-- The last three are the audit (\`bin/audit.mjs\`) over the whole app, the same one each app's CI runs with \`--strict\`.
+- The last three are the audit (\`bin/audit.mjs\`) over the whole app, the same one each app's CI runs with \`--strict\`. A folder its CI leaves out with \`--skip\` is left out here too.
 
 The rows from October only have the audit numbers, because that's all I wrote down then.
 

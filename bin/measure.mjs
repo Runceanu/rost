@@ -16,7 +16,8 @@
  *              along because a component needs them)
  *   behind     copies that differ from Rost now, component or contract
  *   open, decided   the app's deviations in Rost's contracts
- *   undefined, hex, unknown   the audit (bin/audit.mjs)
+ *   undefined, hex, unknown   the audit (bin/audit.mjs), skipping what the
+ *              app's own CI skips
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, resolve, relative } from 'node:path'
@@ -73,8 +74,11 @@ function measure({ key, dir }) {
     !same(join(copiedAt, id), join(rost, 'src/components', id)) ||
     read(join(dir, 'contracts/rost', `${id}.contract.yaml`)) !== read(join(rost, 'contracts', `${id}.contract.yaml`)))
   const deviations = contracts.flatMap((c) => c.implementations?.[key]?.deviations ?? [])
-  // The whole app, the same as its CI's strict audit.
-  const a = audit(dir)
+  // What the app's CI leaves out (`--skip` in its rost-audit workflow), so
+  // these numbers are the ones its CI sees.
+  const ci = read(join(dir, '.github/workflows/rost-audit.yml')) ?? ''
+  const skip = [...ci.matchAll(/--skip\s+(\S+)/g)].map((m) => m[1])
+  const a = audit(dir, { skip })
   return {
     copied: copied.length, used: used.length, behind: behind.length,
     open: deviations.filter((d) => !d.raisedWithDesign).length,
