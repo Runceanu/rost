@@ -84,6 +84,8 @@ Every token this component uses, across all its variants.
 
 | Token | Resolves to |
 |---|---|
+| `density/row/min-height` | `48px` |
+| `density/row/padding-block` | `8px` |
 | `font-family/base` | `'General Sans Variable'` |
 | `list-item/badge/negative/dot` | `#e93120` |
 | `list-item/badge/positive/dot` | `#00d669` |
@@ -142,7 +144,6 @@ Every token this component uses, across all its variants.
 | `spacing/radius/full` | `10000px` |
 | `spacing/radius/medium` | `12px` |
 | `spacing/radius/small` | `8px` |
-| `spacing/size/medium-large` | `48px` |
 | `spacing/size/small` | `24px` |
 | `spacing/size/xsmall` | `20px` |
 | `typography/label/font-weight/regular` | `400` |

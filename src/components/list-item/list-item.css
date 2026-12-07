@@ -10,11 +10,11 @@
   position: relative;
   width: 100%;
   gap: var(--spacing-gap-small);
-  padding-top: var(--spacing-gap-small);
-  padding-bottom: var(--spacing-gap-small);
+  padding-top: var(--density-row-padding-block);
+  padding-bottom: var(--density-row-padding-block);
   padding-left: var(--spacing-gap-small-medium);
   padding-right: var(--spacing-gap-small-medium);
-  min-height: var(--spacing-size-medium-large);
+  min-height: var(--density-row-min-height);
   border-radius: var(--spacing-radius-medium);
   background: none;
   border: none;

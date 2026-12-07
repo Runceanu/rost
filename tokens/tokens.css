@@ -1612,6 +1612,10 @@
   --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --motion-easing-standard: ease;
 
+  /* ── Density (comfortable here; compact under data-density="compact", below) ─── */
+  --density-row-min-height: 48px;
+  --density-row-padding-block: 8px;
+
   /* ── Breakpoints (widths where a layout changes; a media query can't read a var, so write the number: `@media (width < 768px)`) ─── */
   --breakpoint-large: 1024px;
   --breakpoint-medium: 768px;
@@ -3529,4 +3533,19 @@
   --toolbar-background: #171717;
   --toolbar-edge: #3a3a3a;
   --toolbar-separator: #3a3a3a;
+}
+
+/* ── Compact ────────────────────────────────────────────────────────────────
+ * Rows closer together: TableRow, TableItem and ListItem. Set
+ * data-density="compact" on any element and everything inside it is compact.
+ * data-density="comfortable" brings the default back inside it.
+ */
+[data-density="compact"] {
+  --density-row-min-height: 40px;
+  --density-row-padding-block: 4px;
+}
+
+[data-density="comfortable"] {
+  --density-row-min-height: 48px;
+  --density-row-padding-block: 8px;
 }

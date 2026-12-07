@@ -24,7 +24,17 @@ export const fixtures = NODES.map(([selected, state, node]) => ({
     </div>
   ),
   ...(FORCE[state] ? { force: FORCE[state] } : {}),
-}))
+})).concat({
+  // Figma's Default, with the density collection set to compact: 4px above
+  // and below instead of 8px, so 44px tall with a description.
+  node: '1013:52',
+  name: 'compact',
+  element: (
+    <div style={{ width: 208 }} data-density="compact">
+      <ListItem leading={icon(arrow)} description="Description" badge action={icon(chevron)}>Label</ListItem>
+    </div>
+  ),
+})
 
 /** What a caller writes. Shown on the component's page. */
 export const usage = `import { ListItem } from 'rost/components/list-item/ListItem'

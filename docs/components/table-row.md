@@ -69,9 +69,9 @@ Every token this component uses, across all its variants.
 
 | Token | Resolves to |
 |---|---|
+| `density/row/min-height` | `48px` |
 | `spacing/outline/medium` | `2px` |
 | `spacing/outline/small` | `1px` |
-| `spacing/size/medium-large` | `48px` |
 | `table-row/divider` | `#282828` |
 | `table-row/focus/focus-ring` | `#999999` |
 | `table-row/selected/default/background` | `#004c19` |

@@ -30,7 +30,7 @@ elements:
     notes: "A `<tr>`. Only a row with a link or a button in it reacts to the pointer and to focus: the states come from that `action`, not from the row."
     styles:
       position: { value: relative, assert: false, notes: "So the action's cover can stretch over the whole row." }
-      height: { token: spacing/size/medium-large, value: 48px, notes: "The least a row is, as ListItem. A row with a description grows." }
+      height: { token: density/row/min-height, value: 48px, notes: "The least a row is, as ListItem: 48px, or 40px under `data-density=\"compact\"`. A row with a description grows." }
       border-sides: { value: bottom }
       border-width: { token: spacing/outline/small, value: 1px }
       border-color: { token: table-row/divider, value: "#282828", notes: "The hairline between rows, the one the accounting app's rows had." }

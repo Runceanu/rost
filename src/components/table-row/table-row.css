@@ -6,7 +6,7 @@
 
 .rost-table-row {
   position: relative;
-  height: var(--spacing-size-medium-large);
+  height: var(--density-row-min-height);
   border-bottom-width: var(--spacing-outline-small);
   border-bottom-color: var(--table-row-divider);
   border-bottom-style: solid;

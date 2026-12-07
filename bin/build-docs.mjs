@@ -340,7 +340,18 @@ I picked them from what the apps already used most (480, 768 and 900 or 1024), a
 - \`npm run audit -- --strict\` fails on a width that's off the scale, like it does on raw hex. Both apps' CI runs it.
 - Where content really stops fitting at its own width (three Buttons that need 384px, a rail beside a fixed column), the query can stay with a comment right above it: \`/* off-scale: the reason */\`. The audit lists those as kept, and [Adoption](ADOPTION.md) counts them, so they stay few and visible.
 
-There are no density tokens. No app has asked for a compact mode yet, and I'd be guessing at the values.
+## Density
+
+Rows can sit closer together. Set \`data-density="compact"\` on any element and the TableRows, TableItems and ListItems inside it go from 48px to 40px, with 4px above and below the text instead of 8px. \`data-density="comfortable"\` brings the default back inside a compact area. Nothing else changes: type, gaps and icons stay the same size.
+
+| Token | Comfortable | Compact |
+|---|---|---|
+| \`density/row/min-height\` | 48px | 40px |
+| \`density/row/padding-block\` | 8px | 4px |
+
+In Figma they're a collection of their own, \`density\`, with those two modes. Set a frame's density mode to compact and the rows in it shrink the same way. The ListItem page has an example, and it's in the visual test.
+
+The fields aren't in it. Input and Select keep their label inside a 56px box, so a compact field isn't a smaller number, it's the label moving out. That's a design to draw first. I'll do it when an app needs a dense form.
 
 ## Motion
 

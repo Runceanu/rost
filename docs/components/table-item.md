@@ -85,6 +85,7 @@ Every token this component uses, across all its variants.
 
 | Token | Resolves to |
 |---|---|
+| `density/row/padding-block` | `8px` |
 | `spacing/gap/2xsmall` | `4px` |
 | `spacing/gap/3xsmall` | `2px` |
 | `spacing/gap/small` | `8px` |

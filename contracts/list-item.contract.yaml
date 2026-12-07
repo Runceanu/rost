@@ -33,11 +33,11 @@ elements:
       position: { value: relative, assert: false }
       width: { value: 100%, untokenised: "As wide as its list. Figma's sample is 208px." }
       gap: { token: spacing/gap/small, value: 8px }
-      padding-top: { token: spacing/gap/small, value: 8px }
-      padding-bottom: { token: spacing/gap/small, value: 8px }
+      padding-top: { token: density/row/padding-block, value: 8px, notes: "4px when compact." }
+      padding-bottom: { token: density/row/padding-block, value: 8px, notes: "4px when compact." }
       padding-left: { token: spacing/gap/small-medium, value: 12px }
       padding-right: { token: spacing/gap/small-medium, value: 12px }
-      min-height: { token: spacing/size/medium-large, value: 48px }
+      min-height: { token: density/row/min-height, value: 48px, notes: "40px when compact." }
       border-radius: { token: spacing/radius/medium, value: 12px }
       background: { value: none, assert: false }
       border: { value: none, assert: false }

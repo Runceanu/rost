@@ -329,7 +329,8 @@
       { "nodeId": "346:3689", "name": "state=Focus, selected=False", "width": 208, "height": 52 },
       { "nodeId": "346:3892", "name": "state=Focus, selected=True", "width": 208, "height": 52 },
       { "nodeId": "346:3649", "name": "state=Hover, selected=False", "width": 208, "height": 52 },
-      { "nodeId": "346:3903", "name": "state=Hover, selected=True", "width": 208, "height": 52 }
+      { "nodeId": "346:3903", "name": "state=Hover, selected=True", "width": 208, "height": 52 },
+      { "nodeId": "1013:52", "name": "compact", "width": 208, "height": 44 }
     ]
   },
   "navigation": {

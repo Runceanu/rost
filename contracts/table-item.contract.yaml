@@ -42,8 +42,8 @@ elements:
   root:
     notes: "A `<td>` or a `<th>`. 12px at the sides, as ListItem, so the text lines up with a ListItem's above or below the table."
     styles:
-      padding-top: { token: spacing/gap/small, value: 8px }
-      padding-bottom: { token: spacing/gap/small, value: 8px }
+      padding-top: { token: density/row/padding-block, value: 8px, notes: "4px when compact." }
+      padding-bottom: { token: density/row/padding-block, value: 8px, notes: "4px when compact." }
       padding-left: { token: spacing/gap/small-medium, value: 12px }
       padding-right: { token: spacing/gap/small-medium, value: 12px }
       text-align: { value: left, assert: false }

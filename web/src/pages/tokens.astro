@@ -33,10 +33,11 @@ const family = (v: string) => {
   if (n.startsWith('effect-') || n.startsWith('shadow-')) return 'Effects'
   if (n.startsWith('motion-')) return 'Motion'
   if (n.startsWith('breakpoint-')) return 'Breakpoints'
+  if (n.startsWith('density-')) return 'Density'
   if (n.startsWith('chart-')) return 'Chart colours'
   return 'Other'
 }
-const order = ['Surfaces and text', 'Actions', 'Inputs', 'Picked and unpicked', 'Projects', 'Tabs', 'Type', 'Colour primitives', 'Spacing primitives', 'Gaps and padding', 'Sizes', 'Corner radius', 'Outlines', 'Opacity', 'Effects', 'Motion', 'Chart colours', 'Breakpoints', 'Layout', 'Other']
+const order = ['Surfaces and text', 'Actions', 'Inputs', 'Picked and unpicked', 'Projects', 'Tabs', 'Type', 'Colour primitives', 'Spacing primitives', 'Gaps and padding', 'Sizes', 'Corner radius', 'Outlines', 'Opacity', 'Effects', 'Motion', 'Chart colours', 'Breakpoints', 'Density', 'Layout', 'Other']
 // What each token looks like, drawn from its own value.
 const px = (v: string) => (/^-?\d+(\.\d+)?px$/.test(v) ? parseFloat(v) : null)
 const look = (name: string, value: string) => {

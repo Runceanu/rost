@@ -5,8 +5,8 @@
 .rost-table-item ::placeholder { color: inherit; opacity: 1; }
 
 .rost-table-item {
-  padding-top: var(--spacing-gap-small);
-  padding-bottom: var(--spacing-gap-small);
+  padding-top: var(--density-row-padding-block);
+  padding-bottom: var(--density-row-padding-block);
   padding-left: var(--spacing-gap-small-medium);
   padding-right: var(--spacing-gap-small-medium);
   text-align: left;

@@ -1434,6 +1434,13 @@
       "file": "346-3903.png",
       "width": 208,
       "height": 52
+    },
+    {
+      "nodeId": "1013:52",
+      "name": "compact",
+      "file": "1013-52.png",
+      "width": 208,
+      "height": 44
     }
   ],
   "navigation": [
