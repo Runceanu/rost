@@ -22,7 +22,7 @@
 .rost-block-sidebar__sheet-action { margin-top: var(--spacing-gap-large); }
 
 /* A phone: a top bar instead, and the links in a Sheet. */
-@media (max-width: 719px) {
+@media (width < 768px) {
   .rost-block-sidebar { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .rost-block-sidebar__nav { display: none; }
   .rost-block-sidebar__bar {

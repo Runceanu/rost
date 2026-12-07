@@ -147,7 +147,7 @@ const nextItems = [
     top: 50%; transform: translateY(-50%);
     mask-image: radial-gradient(circle closest-side at 50% 50%, #000 40%, transparent 92%);
   }
-  @media (max-width: 900px) { .paper { display: none; } }
+  @media (width < 1024px) { .paper { display: none; } }
   /* The step and foundation cards are Thumbs, laid out like the components'. */
   .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-gap-medium); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .cards :global(.card-thumb) { width: 100%; aspect-ratio: 384 / 334; }

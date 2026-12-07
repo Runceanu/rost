@@ -298,7 +298,7 @@ const specLabel = (gr: any, t: any) => [title(e), gr.axes.join(' and '), t.headi
   .tabs :global(.tab-bar) { margin-bottom: var(--spacing-gap-small-medium); }
   .tabs :global(.tab-panel > pre.rost-code) { margin-top: 0; }
   .stage { background: var(--ground); border: 1px solid var(--line); border-radius: var(--spacing-radius-large); padding: var(--spacing-gap-xlarge); overflow-x: auto; }
-  @media (max-width: 520px) { .stage { padding: var(--spacing-gap-medium-large); } }
+  @media (width < 480px) { .stage { padding: var(--spacing-gap-medium-large); } }
   /* The working example: room for what it opens, and nothing clipped. */
   .demo { overflow: visible; min-height: 136px; display: flex; align-items: center; justify-content: center; }
   :global(.demo-title) { margin: var(--spacing-gap-large) 0 var(--spacing-gap-small-medium); }

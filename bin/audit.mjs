@@ -14,6 +14,10 @@
  *     Rost's own tokens is either a name invented in code, or a real design decision
  *     that never made it back into the kit. Both are worth knowing.
  *
+ *  4. OFF-SCALE BREAKPOINTS. A media query on a width that isn't one of the
+ *     `breakpoint/*` tokens (a pixel either side is fine: `max-width: 767px`).
+ *     Reported, never failing yet: both apps still have their own widths.
+ *
  * Undefined vars always fail the run. With --strict, raw hex and unknown
  * tokens fail it too: for an app that's already clean and should stay so.
  *
@@ -47,6 +51,11 @@ const walk = (dir, skip = [], out = []) => {
   return out
 }
 
+const breakpoints = Object.entries(registry.variables).filter(([n]) => n.startsWith('breakpoint/')).map(([, v]) => v.value).sort((a, b) => a - b)
+const onScale = (px) => breakpoints.some((b) => Math.abs(b - px) <= 1)
+const WIDTH_QUERY = /@media[^{]*/g
+const WIDTH_NUMBER = /(?:(?:min|max)-width\s*:|width\s*[<>]=?)\s*([\d.]+)px/g
+
 const ALLOW_HEX = /#(fff|ffffff|000|000000|0000)\b/i
 // Block comments blanked out, line breaks kept, so line numbers stay right.
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
@@ -62,7 +71,7 @@ export function audit(root, { skip = [] } = {}) {
     for (const m of body.matchAll(/[{;]\s*(--[\w-]+)\s*:/g)) defined.add(m[1])
   }
 
-  const undef = [], hex = []
+  const undef = [], hex = [], offScale = []
   for (const f of files) {
     const src = stripComments(readFileSync(f, 'utf8'))
     const rel = relative(root, f)
@@ -70,6 +79,9 @@ export function audit(root, { skip = [] } = {}) {
       if (/^\s*\/\//.test(line)) return
       for (const m of line.matchAll(/var\(\s*(--[\w-]+)\s*(,[^)]*)?\)/g)) {
         if (!defined.has(m[1]) && !m[2]) undef.push({ file: rel, line: i + 1, token: m[1] })
+      }
+      for (const q of line.matchAll(WIDTH_QUERY)) {
+        for (const m of q[0].matchAll(WIDTH_NUMBER)) if (!onScale(Number(m[1]))) offScale.push({ file: rel, line: i + 1, value: `${m[1]}px` })
       }
       if (/\.s?css$/.test(f)) {
         for (const m of line.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
@@ -79,7 +91,7 @@ export function audit(root, { skip = [] } = {}) {
     })
   }
   const unknown = [...defined].filter((d) => !kitPaths.has(d.slice(2).replace(/[/\-\s]/g, '').toLowerCase())).sort()
-  return { root, files: files.length, defined: defined.size, undef, hex, unknown }
+  return { root, files: files.length, defined: defined.size, undef, hex, unknown, offScale }
 }
 
 // Run as a script, not when bin/measure.mjs imports audit().
@@ -110,6 +122,11 @@ for (const t of targets) {
   console.log(`\n  TOKEN NAMES THE KIT DOESN'T HAVE: ${r.unknown.length}`)
   for (const u of r.unknown.slice(0, 25)) console.log(`    ${u}`)
   if (r.unknown.length > 25) console.log(`    …and ${r.unknown.length - 25} more`)
+
+  console.log(`\n  WIDTHS OFF THE BREAKPOINT SCALE (${breakpoints.join(', ')}; reported only): ${r.offScale.length}`)
+  const byWidth = {}
+  for (const o of r.offScale) (byWidth[o.value] ??= []).push(`${o.file}:${o.line}`)
+  for (const [v, at] of Object.entries(byWidth)) console.log(`    ${v}  ${at.slice(0, 3).join(', ')}${at.length > 3 ? ` +${at.length - 3}` : ''}`)
 }
 process.exit(failed ? 1 : 0)
 }

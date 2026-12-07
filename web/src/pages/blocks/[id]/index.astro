@@ -68,7 +68,7 @@ const blocksUsed = [...new Set([...source.code.matchAll(/from '\.\.\/([\w-]+)\//
   .frame-wrap { display: flex; justify-content: center; border: 1px solid var(--line); border-radius: var(--spacing-radius-large); overflow: hidden; background: var(--non-interactive-background-primary); }
   .frame { display: block; width: 100%; height: 760px; border: 0; transition: width 200ms ease; }
   @media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
-  @media (max-width: 719px) { .frame-bar { display: none; } .frame { height: 680px; } }
+  @media (width < 768px) { .frame-bar { display: none; } .frame { height: 680px; } }
   :global(.main h2.rost-text) { margin: var(--spacing-gap-2xlarge) 0 var(--spacing-gap-small-medium); }
 </style>
 

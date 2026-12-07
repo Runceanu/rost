@@ -53,6 +53,10 @@ const ROST = [
 // collection (durations in milliseconds, easings as CSS strings); these notes
 // are the same as each variable's description there.
 const NOTES = {
+  'breakpoint/small': 'Below it: a phone held upright. One column, the tightest padding.',
+  'breakpoint/medium': 'Below it: a phone on its side or a small tablet. Side-by-side layouts stack.',
+  'breakpoint/large': 'Below it: a tablet or a narrow window. A dashboard goes to one column, a docs side nav folds away.',
+  'breakpoint/xlarge': "Figma's desktop frame. Above it, content stops growing.",
   'motion/duration/fast': 'A colour or opacity change on hover, a tooltip appearing.',
   'motion/duration/base': 'Something small moving: the 16px slide of a Projects or Testimonials row.',
   'motion/duration/slow': 'Something big moving: the nav sliding, a banner going away.',
@@ -192,6 +196,7 @@ const SECTIONS = [
   ['Spacing / outline', (n) => n.startsWith('spacing/outline/')],
   ['Opacity', (n) => n.startsWith('opacity/')],
   ['Motion (durations, and easings for transition-timing-function)', (n) => n.startsWith('motion/')],
+  ['Breakpoints (widths where a layout changes; a media query can\'t read a var, so write the number: `@media (width < 768px)`)', (n) => n.startsWith('breakpoint/')],
 ]
 const sorted = Object.keys(tokens).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
 const figma = sorted.filter((n) => tokens[n].source === 'figma')

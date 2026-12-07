@@ -59,7 +59,7 @@ a { color: inherit; }
 .side { display: none; }
 .docs-phone { margin-bottom: var(--spacing-gap-large); }
 .back { margin-bottom: var(--spacing-gap-medium-large); color: var(--fg-3); }
-@media (min-width: 960px) {
+@media (width >= 1024px) {
   .shell { grid-template-columns: 232px minmax(0, 1fr); }
   .side { display: block; position: sticky; top: var(--header); align-self: start; height: calc(100vh - var(--header)); border-right: 1px solid var(--line); }
   /* The browser's scrollbar would take 12px off the rows' right side, so it's
@@ -90,11 +90,11 @@ a { color: inherit; }
 .page h2, .main h2 { margin: var(--spacing-gap-2xlarge) 0 var(--spacing-gap-small-medium); }
 .page h3, .main h3 { margin: var(--spacing-gap-xlarge) 0 var(--spacing-gap-small-medium); }
 .page h4, .main h4 { margin: var(--spacing-gap-medium) 0 var(--spacing-gap-xsmall); }
-@media (max-width: 768px) {
+@media (width < 768px) {
   html body .rost-text.rost-text--variant-display { font-size: var(--typography-font-size-48); line-height: var(--typography-line-height-56); }
   html body .rost-text.rost-text--variant-sub-headline { font-size: var(--typography-font-size-32); line-height: var(--typography-line-height-40); }
 }
-@media (max-width: 480px) {
+@media (width < 480px) {
   html body .rost-text.rost-text--variant-display { font-size: var(--typography-font-size-40); line-height: var(--typography-line-height-48); }
   html body .rost-text.rost-text--variant-sub-headline { font-size: var(--typography-font-size-28); line-height: var(--typography-line-height-32); }
   html body .rost-text.rost-text--variant-lede { font-size: var(--typography-font-size-18); line-height: var(--typography-line-height-28); }
@@ -108,7 +108,7 @@ a { color: inherit; }
 .prose strong { color: var(--fg); font-weight: 600; }
 .prose .rost-table { margin: var(--spacing-gap-small) 0 var(--spacing-gap-medium-large); }
 /* On a phone a wide table scrolls sideways instead of squeezing. */
-@media (max-width: 768px) { .prose .rost-table { display: block; overflow-x: auto; } }
+@media (width < 768px) { .prose .rost-table { display: block; overflow-x: auto; } }
 .prose .rost-code--block { margin: 0 0 var(--spacing-gap-medium); }
 /* Code blocks are Rost's Code. Shiki colours the words with vesper inline,
    and carries GitHub's high-contrast light colours as --shiki-light. */
@@ -124,7 +124,7 @@ a { color: inherit; }
 .count > div { padding: var(--spacing-gap-medium); border-radius: var(--spacing-radius-xlarge); background: var(--non-interactive-background-secondary); }
 .count .rost-text { display: block; font-variant-numeric: tabular-nums; }
 .count .rost-text + .rost-text { margin-top: var(--spacing-gap-2xsmall); }
-@media (max-width: 520px) { .count { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width < 480px) { .count { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Tables sit on the page: no box, no outline, only a hairline between rows. */
 .scroll { overflow-x: auto; }
 table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -133,7 +133,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .t tr:last-child td { border-bottom: none; }
 /* On a phone a token name takes the whole width, so each row stacks: the
    name, then its value and token underneath. */
-@media (max-width: 600px) {
+@media (width < 768px) {
   .t thead { display: none; }
   .t tr { display: block; padding: var(--spacing-gap-small) 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 6%, transparent); }
   .t tr:last-child { border-bottom: none; }
@@ -146,7 +146,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .t td.tk--none { color: var(--fg-3); font-style: italic; }
 .t td.tk--gap { color: var(--bad); }
 
-@media (max-width: 520px) {
+@media (width < 480px) {
   .top { padding: 0 var(--spacing-gap-medium); gap: var(--spacing-gap-small); }
   .page, .main { padding-left: var(--spacing-gap-medium); padding-right: var(--spacing-gap-medium); }
   /* On a phone the nav's Buttons shrink the way the portfolio site's do (40px,
@@ -155,11 +155,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .brand span { display: none; }
   .top-nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .top-nav .gh { display: none; }
-  .top-nav .rost-button.rost-button { height: var(--spacing-size-medium); padding-left: var(--spacing-gap-small-medium); padding-right: var(--spacing-gap-small-medium); }
+  .top-nav .rost-button.rost-button { height: var(--spacing-size-medium); padding-left: var(--spacing-gap-small); padding-right: var(--spacing-gap-small); }
   .top-nav .rost-button .rost-button__label { font-size: 14px; }
-}
-@media (max-width: 380px) {
-  .top-nav .rost-button.rost-button { padding-left: var(--spacing-gap-small); padding-right: var(--spacing-gap-small); }
 }
 /* A linked heading lands below the sticky header, not under it. */
 .prose [id] { scroll-margin-top: calc(var(--header) + var(--spacing-gap-medium)); }

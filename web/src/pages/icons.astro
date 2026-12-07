@@ -118,5 +118,5 @@ const kinds = [
   .info :global(h4) { margin: var(--spacing-gap-medium) 0 var(--spacing-gap-xsmall); }
   .info :global(.meta) { display: flex; flex-wrap: wrap; gap: var(--spacing-gap-medium); margin-top: var(--spacing-gap-xsmall); }
   .info :global(.svg) { margin-top: var(--spacing-gap-medium); }
-  @media (max-width: 640px) { .detail { grid-template-columns: 1fr; padding: var(--spacing-gap-medium); } .big { min-height: 140px; } }
+  @media (width < 768px) { .detail { grid-template-columns: 1fr; padding: var(--spacing-gap-medium); } .big { min-height: 140px; } }
 </style>

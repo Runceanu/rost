@@ -439,6 +439,26 @@ How to use them:
 
 They don't change with the brand. A blue brand would put two blues in a chart, so the series stay where they are and only BarChart's green follows the brand.
 
+## Breakpoints
+
+Four widths where a layout is allowed to change. Rost's components don't use them: they wrap and scroll instead, so they work at any width. The blocks, rost.build and the apps do.
+
+| Token | Width | Below it |
+|---|---|---|
+| `breakpoint/small` | 480px | A phone held upright. One column, the tightest padding. |
+| `breakpoint/medium` | 768px | A phone on its side or a small tablet. Side-by-side layouts stack. |
+| `breakpoint/large` | 1024px | A tablet or a narrow window. A dashboard goes to one column, a docs side nav folds away. |
+| `breakpoint/xlarge` | 1440px | Figma's desktop frame. Above it, content stops growing. |
+
+I picked them from what the apps already used most (480, 768 and 900 or 1024), and Figma's 1440 frame. They're in Figma's base collection as variables, for frame widths.
+
+- A media query can't read a CSS variable, so write the number: `@media (width < 768px)`. The `--breakpoint-*` variables are there for scripts and container sizes.
+- Say "below": `width <` a breakpoint. Then a breakpoint is the first width of the larger layout, and nothing falls between two queries.
+- No other widths. If something breaks between two of them, it's usually a component that should wrap, not a new breakpoint.
+- `npm run audit` lists every width that's off the scale. It only reports them for now, since both apps still have their own. The count per app is on [Adoption](ADOPTION.md).
+
+There are no density tokens. No app has asked for a compact mode yet, and I'd be guessing at the values.
+
 ## Motion
 
 Rost had no motion tokens. Durations and easings were plain numbers, mostly on the portfolio site, a few on rost.build. I went through both and they fall into a handful of values, so those are the tokens. They're in Figma too, in the base collection: durations as numbers (milliseconds), easings as strings, since Figma has no easing type. No layer property in Figma takes either, so they're hidden from every property picker and are there to be read, by people and by the token build.
@@ -462,4 +482,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1428** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1428** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1432** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1432** of them. `npm run tokens` builds it from that read, so they can't come apart.

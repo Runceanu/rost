@@ -18,6 +18,7 @@
  *   open, decided   the app's deviations in Rost's contracts
  *   undefined, hex, unknown   the audit (bin/audit.mjs), skipping what the
  *              app's own CI skips
+ *   offScale   width queries that aren't on the breakpoint scale
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, resolve, relative } from 'node:path'
@@ -83,7 +84,7 @@ function measure({ key, dir }) {
     copied: copied.length, used: used.length, behind: behind.length,
     open: deviations.filter((d) => !d.raisedWithDesign).length,
     decided: deviations.filter((d) => d.raisedWithDesign).length,
-    undefined: a.undef.length, hex: a.hex.length, unknown: a.unknown.length,
+    undefined: a.undef.length, hex: a.hex.length, unknown: a.unknown.length, offScale: a.offScale.length,
     _behind: behind,
   }
 }
@@ -96,7 +97,7 @@ for (const app of apps) {
   console.log(`${app.key}`)
   console.log(`  ${n.copied} copied, ${n.used} used directly, ${n.behind} behind Rost${_behind.length ? ` (${_behind.join(', ')})` : ''}`)
   console.log(`  deviations: ${n.open} open, ${n.decided} decided`)
-  console.log(`  audit: ${n.undefined} undefined vars, ${n.hex} raw hex, ${n.unknown} unknown token names\n`)
+  console.log(`  audit: ${n.undefined} undefined vars, ${n.hex} raw hex, ${n.unknown} unknown token names, ${n.offScale} widths off the breakpoint scale\n`)
   const rows = (history.apps[app.key] ??= []).filter((r) => r.date !== date)
   history.apps[app.key] = [...rows, { date, ...n }].sort((x, y) => x.date.localeCompare(y.date))
 }
