@@ -44,8 +44,8 @@
     "./components/*": "./src/components/*"
   },
   "bin": {
-    "rost": "./bin/rost.mjs",
-    "rost-audit": "./bin/audit.mjs"
+    "rost": "bin/rost.mjs",
+    "rost-audit": "bin/audit.mjs"
   },
   "scripts": {
     "add": "node bin/add.mjs",
@@ -89,7 +89,7 @@
   "homepage": "https://rost.build",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Runceanu/rost.git"
+    "url": "git+https://github.com/Runceanu/rost.git"
   },
   "peerDependenciesMeta": {
     "react": {
