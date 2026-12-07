@@ -15,7 +15,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Release notes](CHANGELOG.md) | What changed in each release |
 | [Adoption](ADOPTION.md) | How much of Rost each app uses, over time |
 
-**88** contracts, **5** stable. **88** have guidance, and I've signed off **32** of those.
+**88** contracts, **12** stable. **88** have guidance, and I've signed off **32** of those.
 
 ## Catalogue
 
@@ -34,7 +34,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Calendar](components/calendar.md) | A month to pick a date from: its name between two arrows, the days of the week, and six weeks of CalendarDays. The arrow keys move a day or a week. | `review` | `proposed` | · |
 | [CalendarDay](components/calendar-day.md) | One day in a Calendar: a 40px square with its number. Green when picked, green text for today, grey for the months either side, faint when it can't be picked. | `review` | `proposed` | · |
 | [Card](components/card.md) | A plate that holds one thing together, like a summary, a setting or a figure. Filled grey, or just an edge. | `review` | `proposed` | · |
-| [Carousel](components/carousel.md) | A card for a carousel: a number, a title and a short description. | `review` | `agreed` | Portfolio site |
+| [Carousel](components/carousel.md) | A card for a carousel: a number, a title and a short description. | `stable` | `agreed` | Portfolio site |
 | [Checkbox](components/checkbox.md) | A choice that's on or off and waits for the form. A 20px box that fills green with a tick, and the words beside it. | `review` | `proposed` | · |
 | [Chip](components/chips.md) | A small outlined label you can click, for filters and quick choices. | `review` | `agreed` | Portfolio site |
 | [Code](components/code.md) | Code in a sentence, or a block of it on its own plate. | `review` | `proposed` | · |
@@ -53,7 +53,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Fieldset](components/fieldset.md) | A question with its choices: the question in medium paragraph type, the Radios or Checkboxes under it, and a line of help. | `review` | `proposed` | · |
 | [Figure](components/figure.md) | A picture, a chart or a drawing with a line about it underneath: the media on a grey plate with 12px corners, the caption in label type. | `review` | `proposed` | · |
 | [Icon](components/icon.md) | One of Rost's 23 glyphs, 24px, in the colour of the text around it. | `review` | `proposed` | · |
-| [IconButton](components/icon-button.md) | A round button with only an icon, including a Project type for sitting on top of images. | `review` | `agreed` | Portfolio site |
+| [IconButton](components/icon-button.md) | A round button with only an icon, including a Project type for sitting on top of images. | `stable` | `agreed` | Portfolio site |
 | [Illustration](components/illustration.md) | One of Rost's 24 small drawings, 72px, in two greys and a green that follow the theme. | `review` | `proposed` | · |
 | [InlineBanner](components/inline-banner.md) | A filled status pill with an icon and a label, in four statuses and two sizes. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [Input](components/input.md) | A 56px text field with a floating label, an optional lock icon, a line of help text and an error state. | `review` | `agreed` | Portfolio site, Accounting app |
@@ -70,7 +70,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Popover](components/popover.md) | A small plate that opens over the page with more about something, and closes when you click away. Card's grey, with an edge and the floating shadow. | `review` | `proposed` | · |
 | [Progress](components/progress.md) | How far along something is, as a thin bar that fills. Green as it goes, amber or red when it needs a look. | `review` | `proposed` | · |
 | [ProgressRing](components/progress-ring.md) | Progress as a 40px ring, for where a bar won't fit: next to a Stat, in a card's corner. Green as it goes, amber or red when it needs a look. | `review` | `proposed` | · |
-| [Projects](components/projects.md) | One row in the project list: number, name, and industry, type and period on the right. | `review` | `agreed` | Portfolio site |
+| [Projects](components/projects.md) | One row in the project list: number, name, and industry, type and period on the right. | `stable` | `agreed` | Portfolio site |
 | [Quote](components/quote.md) | Someone's words, pulled out of the text: a green rule on the left, the words in sub-title type, and who said them under it. | `review` | `proposed` | · |
 | [Radio](components/radio.md) | One choice out of a few, all on show. A 20px circle with a dot in the picked one, and the words beside it. | `review` | `proposed` | · |
 | [Rating](components/rating.md) | Stars out of five: a score to read, or one to give. Lit stars in the warning yellow, the rest in Input's edge grey. | `review` | `proposed` | · |
@@ -92,18 +92,18 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Tabs](components/tabs.md) | A row of tabs on a 1px line. One is selected, and its panel shows below. | `review` | `agreed` | · |
 | [Tag](components/tags.md) | A compact 20px label with small corners, for what a piece of content is about. | `review` | `agreed` | · |
 | [TestimonialPicture](components/testimonials-pics.md) | The photo of the person behind a testimonial. | `review` | `proposed` | Portfolio site |
-| [Testimonials](components/testimonials.md) | A testimonial you can open and close: name and role, with the quote underneath. | `review` | `agreed` | Portfolio site |
+| [Testimonials](components/testimonials.md) | A testimonial you can open and close: name and role, with the quote underneath. | `stable` | `agreed` | Portfolio site |
 | [Text](components/text.md) | Rost's type ramp as one component, from the 64px page title down to the 12px label. | `review` | `proposed` | · |
 | [Textarea](components/textarea.md) | A text field for several lines, with Input's label, help line, error and focus ring. | `review` | `agreed` | · |
-| [Thumbs](components/thumbs.md) | A project thumbnail card, with the project name and details on a frosted panel at the bottom. | `review` | `agreed` | Portfolio site |
+| [Thumbs](components/thumbs.md) | A project thumbnail card, with the project name and details on a frosted panel at the bottom. | `stable` | `agreed` | Portfolio site |
 | [Timeline](components/timeline.md) | What happened to something, in order: a column of TimelineItems, each a dot on a line with what happened and when. | `review` | `proposed` | · |
 | [TimelineItem](components/timeline-item.md) | One event in a Timeline: a 12px dot, a line down to the next event, what happened, when, and a sentence if it needs one. | `review` | `proposed` | · |
 | [Toast](components/toast.md) | A short message that something happened, with one thing you can do about it. Badge's dot, the words and a Borderless Button, on a floating plate. | `review` | `proposed` | · |
 | [ToastStack](components/toast-stack.md) | Where toasts go when there's more than one. A column, newest at the bottom, fixed to the bottom of the window or in place. | `review` | `proposed` | · |
 | [Toggle](components/toggle.md) | A 40×40 icon button that stays on or off, alone or as one choice in a group. | `stable` | `agreed` | Accounting app |
-| [ToggleGroup](components/toggle-group.md) | A row of Toggles where one is chosen, like a year switcher. Arrow keys move the choice, and the row is one stop for Tab. | `review` | `agreed` | Accounting app |
+| [ToggleGroup](components/toggle-group.md) | A row of Toggles where one is chosen, like a year switcher. Arrow keys move the choice, and the row is one stop for Tab. | `stable` | `agreed` | Accounting app |
 | [Toolbar](components/toolbar.md) | A row of IconButtons that act on one thing, on a raised strip, with thin lines between the groups. The arrow keys move between them. | `review` | `proposed` | · |
-| [Tooltip](components/tooltip.md) | A small label that explains something when you point at it or focus it. | `review` | `agreed` | Portfolio site |
+| [Tooltip](components/tooltip.md) | A small label that explains something when you point at it or focus it. | `stable` | `agreed` | Portfolio site |
 
 ### Patterns
 

@@ -3,7 +3,7 @@ schemaVersion: 2
 id: thumbs
 name: Thumbs
 kind: component
-status: review
+status: stable
 summary: A project thumbnail card, with the project name and details on a frosted panel at the bottom.
 category: display
 related: [ projects, carousel, badge ]

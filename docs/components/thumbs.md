@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [thumbs.contract.yaml](../../contracts/thumbs.contract.yaml) |
+| Contract | `stable` · [thumbs.contract.yaml](../../contracts/thumbs.contract.yaml) |
 | Guidance | `agreed` |
 | Source | [Figma 109:79](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=109-79) · read 2026-10-19 · frozen 2026-10-20 |
 | Implemented in | Portfolio site (`src/rost/thumbs/Thumbs.tsx`, `.rost-thumbs`) |

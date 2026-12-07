@@ -3,7 +3,7 @@ schemaVersion: 2
 id: icon-button
 name: IconButton
 kind: component
-status: review
+status: stable
 summary: A round button with only an icon, including a Project type for sitting on top of images.
 category: actions
 related: [ button, toggle ]

@@ -3,7 +3,7 @@ schemaVersion: 2
 id: testimonials
 name: Testimonials
 kind: component
-status: review
+status: stable
 summary: |-
   A testimonial you can open and close: name and role, with the quote underneath.
 category: display

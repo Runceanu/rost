@@ -3,7 +3,7 @@ schemaVersion: 2
 id: tooltip
 name: Tooltip
 kind: component
-status: review
+status: stable
 summary: A small label that explains something when you point at it or focus it.
 category: feedback
 related: [ icon-button, button ]

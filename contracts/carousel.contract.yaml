@@ -3,7 +3,7 @@ schemaVersion: 2
 id: carousel
 name: Carousel
 kind: component
-status: review
+status: stable
 summary: |-
   A card for a carousel: a number, a title and a short description.
 category: navigation

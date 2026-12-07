@@ -3,7 +3,7 @@ schemaVersion: 2
 id: projects
 name: Projects
 kind: component
-status: review
+status: stable
 summary: |-
   One row in the project list: number, name, and industry, type and period on the right.
 category: display

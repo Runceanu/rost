@@ -3,7 +3,7 @@ schemaVersion: 2
 id: toggle-group
 name: ToggleGroup
 kind: component
-status: review
+status: stable
 partOf: toggle
 summary: A row of Toggles where one is chosen, like a year switcher. Arrow keys move the choice, and the row is one stop for Tab.
 category: selection

@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [icon-button.contract.yaml](../../contracts/icon-button.contract.yaml) |
+| Contract | `stable` · [icon-button.contract.yaml](../../contracts/icon-button.contract.yaml) |
 | Guidance | `agreed` |
 | Source | [Figma 93:587](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=93-587) · read 2026-08-19 · frozen 2026-10-20 |
 | Implemented in | Portfolio site (`src/rost/icon-button/IconButton.tsx`, `.rost-icon-button`) |
