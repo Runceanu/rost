@@ -6,10 +6,10 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2450 | 60% | Uses a token, and the check tests it. |
+| Has a token | 2450 | 59% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How Figma builds it | 973 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
-| Figma frame size | 461 | 11% | A root size that is just the Figma frame. Written down, not checked. |
+| How Figma builds it | 975 | 24% | How Figma builds the layer (position, inset, which sides get a stroke). Nothing to tokenise. |
+| Figma frame size | 463 | 11% | A root size that is just the Figma frame. Written down, not checked. |
 | No token, on purpose | 161 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 71 | 2% | No token and no reason. Each one needs a decision from me. |
 
@@ -56,7 +56,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Kbd](components/kbd.md) | 12 | · | 4 | 1 | 1 | 1 |
 | [Legend](components/legend.md) | 57 | · | 23 | 2 | · | · |
 | [Link](components/link.md) | 11 | · | 3 | 9 | 1 | 3 |
-| [ListItem](components/list-item.md) | 99 | · | 32 | 10 | 2 | 1 |
+| [ListItem](components/list-item.md) | 99 | · | 34 | 12 | 2 | 1 |
 | [ListRow](components/list-row.md) | 16 | · | 12 | 4 | · | · |
 | [Lock frame effect](components/effect-lock-frame.md) | 1 | · | · | · | · | · |
 | [Menu effect](components/effect-menu.md) | 1 | · | · | · | · | · |

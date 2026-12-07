@@ -80,6 +80,8 @@ elements:
   label:
     styles:
       white-space: { value: nowrap, assert: false }
+      overflow: { value: hidden, assert: false }
+      text-overflow: { value: ellipsis, assert: false, notes: "Too long for the row, it ends in an ellipsis instead of running out of it. The guidance says one line each; this makes it so." }
       font-family: { token: font-family/base, value: "'General Sans Variable'" }
       font-weight: { token: typography/paragraph/font-weight/regular, value: "400" }
       font-size: { token: typography/paragraph/font-size, value: 14px }
@@ -89,6 +91,8 @@ elements:
     optional: true
     styles:
       white-space: { value: nowrap, assert: false }
+      overflow: { value: hidden, assert: false }
+      text-overflow: { value: ellipsis, assert: false, notes: "Too long for the row, it ends in an ellipsis instead of running out of it. The guidance says one line each; this makes it so." }
       font-family: { token: font-family/base, value: "'General Sans Variable'" }
       font-weight: { token: typography/label/font-weight/regular, value: "400" }
       font-size: { token: typography/placeholder/font-size, value: 10px }

@@ -19,7 +19,7 @@ source:
 props:
   content: { type: slot, notes: "What the cell says. In React, the children." }
   description: { type: slot, notes: "Optional, a line under the content in the quieter colour: what a payment is for, or what an amount would be." }
-  leading: { type: slot, notes: "Optional, before the content: a Badge, or a 20px icon drawn with `currentColor`. The accounting app puts the tax a payment is for here." }
+  leading: { type: slot, notes: "Optional, before the content: a Badge, or a 20px icon drawn with `currentColor`. The accounting app puts the tax a payment is for here. In the cell that names its row it can also be a small picture of the thing, up to 120 by 90 with `spacing/radius/small` corners: a photo of a house in a list of houses, a product shot." }
   trailing: { type: slot, notes: "Optional, after the content: a Badge or an icon. The accounting app marks an estimate here." }
   header:
     type: enum
@@ -201,6 +201,9 @@ guidance:
     - title: Amounts
       text: "`numeric` for every amount, and on that column's header."
       show: header=None, numeric=True, sort=None
+    - title: A picture of the row
+      text: "When people tell rows apart by how the thing looks, a small picture in the header cell's `leading`. Every row gets the same size, and a row with no picture keeps an empty box of that size, so the names line up."
+      show: header=Row, numeric=False, sort=None
   avoid:
     - title: Two lines of description
       text: Two lines of description. Say less, or give it a column.
@@ -211,7 +214,7 @@ guidance:
     A cell doesn't react. In a row with `href` or `onSelect` the header cell holds the link or button, and the row draws hover, press and focus for it.
   accessibility:
     element: "`<td>`, or `<th>` with `scope=\"row\"` or `scope=\"col\"` from `header`."
-    name: "a row's header cell names its row for screen readers, and names its link or button. A Badge in `leading` or `trailing` is read with the cell. An icon there should be `aria-hidden`; if it means something, say it in words too."
+    name: "a row's header cell names its row for screen readers, and names its link or button. A Badge in `leading` or `trailing` is read with the cell. An icon there should be `aria-hidden`; if it means something, say it in words too. A picture there has an empty `alt`, since the row's name already says what it is."
     keyboard: "nothing of its own. See **TableRow**."
     focus: "none of its own. The row draws the ring."
   content: "Short. A date, a name, an amount. The description is one line."

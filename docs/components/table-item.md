@@ -57,6 +57,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - **Every cell.** Every cell of a TableRow.
 - **Leading and trailing.** `leading` for what kind of thing the row is (a Badge), `trailing` for a note on this one value (an estimate Badge).
 - **Amounts.** `numeric` for every amount, and on that column's header.
+- **A picture of the row.** When people tell rows apart by how the thing looks, a small picture in the header cell's `leading`. Every row gets the same size, and a row with no picture keeps an empty box of that size, so the names line up.
 
 ## When not to use
 
@@ -70,7 +71,7 @@ A cell doesn't react. In a row with `href` or `onSelect` the header cell holds t
 ## Accessibility
 
 - **Element**: `<td>`, or `<th>` with `scope="row"` or `scope="col"` from `header`.
-- **Name**: a row's header cell names its row for screen readers, and names its link or button. A Badge in `leading` or `trailing` is read with the cell. An icon there should be `aria-hidden`; if it means something, say it in words too.
+- **Name**: a row's header cell names its row for screen readers, and names its link or button. A Badge in `leading` or `trailing` is read with the cell. An icon there should be `aria-hidden`; if it means something, say it in words too. A picture there has an empty `alt`, since the row's name already says what it is.
 - **Keyboard**: nothing of its own. See **TableRow**.
 - **Focus**: none of its own. The row draws the ring.
 
