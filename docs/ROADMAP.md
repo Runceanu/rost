@@ -28,7 +28,7 @@ On 2026-10-23 I edited Figma for the first time since the freeze, through Figma'
 
 Still open from Figma:
 
-- The Menu effect's blur. I took 12px from the nav, not from the "Menu" style, so that contract is still a draft.
+- ~~The Menu effect's blur.~~ Read on 2026-12-07: Figma's "Menu" style is a Glass effect that bends light, with no blur at all. CSS can't draw that, so code keeps the nav's 12px blur, written down as a deviation for me to decide.
 - ~~A few values have no token and no reason yet.~~ None left since 2026-12-07: each one has a token or says why in [Token coverage](TOKENS.md).
 
 ## Done: a real website

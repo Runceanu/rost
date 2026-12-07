@@ -118,7 +118,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 |---|---|---|---|---|
 | [Floating effect](components/effect-floating.md) | The only drop shadow in the kit, for things that float above the page. | `review` | `agreed` | · |
 | [Lock frame effect](components/effect-lock-frame.md) | An 8px blur over a locked project's thumbnail, the blurred view behind the lock. | `review` | `agreed` | · |
-| [Menu effect](components/effect-menu.md) | Frosted glass, a 12px backdrop blur, for a nav or cards that sit over content. | `draft` | `agreed` | · |
+| [Menu effect](components/effect-menu.md) | Frosted glass, a 12px backdrop blur, for a nav or cards that sit over content. | `review` | `agreed` | · |
 | [Paper effect](components/effect-paper.md) | A sheet of dots behind a hero. It reacts to the cursor, buttons and clicks, can sketch components on itself, and never moves on its own. | `review` | `agreed` | Portfolio site |
 | [Thumb effect](components/effect-thumb.md) | The frosted panel on project thumbnails, a backdrop blur. | `review` | `agreed` | · |
 
@@ -126,6 +126,6 @@ Rost started as a design system for my own needs and grew into a product of its 
 
 What needs attention. It's built from the contracts, so it's only as fresh as the last `npm run docs`.
 
-### Still open from Figma
+### Differences nobody has taken to design yet
 
-- [Menu effect](components/effect-menu.md)
+- [Menu effect](components/effect-menu.md): Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64, splay 0.88, light at -45° and 0.24, and a frost of 0

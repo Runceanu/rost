@@ -3,7 +3,7 @@ schemaVersion: 2
 id: effect-menu
 name: Menu
 kind: effect
-status: draft
+status: review
 summary: Frosted glass, a 12px backdrop blur, for a nav or cards that sit over content.
 category: effects
 related: [ menu, effect-thumb ]
@@ -23,7 +23,7 @@ elements:
       backdrop-filter:
         value: blur(12px)
         notes: |-
-          Frosted glass: it blurs whatever is behind it. 12px is the standard (`--effect-menu`), used on the nav and on the case-study info cards. Figma doesn't hand over this style's blur size through Dev Mode, so I took 12px from where it's really used (the the portfolio site nav, Figma node 179:595: black at 0.48 with a 12px blur). There's also a 24px version, `--effect-menu-lg`, for the bigger case-study surfaces. That one's my choice in code, not a separate Figma style: I treat all frosted glass as one effect. Thumb is a different style, only for project thumbnails.
+          Frosted glass: it blurs whatever is behind it. 12px is the standard (`--effect-menu`), used on the nav and on the case-study info cards. It comes from where the effect is really used, the portfolio site's nav (Figma node 179:595: black at 0.48 with a 12px blur), because Figma's "Menu" style has no blur at all (see the deviation). There's also a 24px version, `--effect-menu-lg`, for the bigger case-study surfaces. That one's my choice in code, not a separate Figma style: I treat all frosted glass as one effect. Thumb is a different style, only for project thumbnails.
         token: effect/menu
 guidance:
   status: agreed
@@ -36,14 +36,14 @@ guidance:
     - title: On another frosted surface
       text: On top of another frosted surface. Two blurs just turn to mud.
   behaviour: |-
-    `backdrop-filter: blur(12px)`, and a 24px version for the bigger case-study surfaces. I took the 12px from how the nav uses it. I haven't read it from the style itself yet (see "Not right yet").
+    `backdrop-filter: blur(12px)`, and a 24px version for the bigger case-study surfaces. The 12px is how the nav uses it. Figma's style is a glass that bends light, which CSS can't draw, so code keeps the blur.
   accessibility:
     contrast: check text against the busiest thing that can scroll under it, not a flat colour.
     fallback: |-
       where `backdrop-filter` doesn't work, use a solid surface. Never a see-through one you can't read.
-pending:
-  reason: |-
-    The 12px comes from how the nav uses it, not from the "Menu" style itself (Dev Mode only gave back the swatch for node 29:5). Worth checking in Figma's effect panel. If the real size is different, update `--effect-menu` and this value.
-  propertiesToRead:
-    - The real blur size of the "Menu" style, and whether it's tied to a variable.
-  nodesToWalk: [ "29:5" ]
+deviations:
+  - what: |-
+      Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64, splay 0.88, light at -45° and 0.24, and a frost of 0. Rost draws a 12px backdrop blur.
+    why: |-
+      CSS has no refraction or dispersion, so the glass can't be drawn on the web. The blur is what the nav has always used and reads as the same frosted surface. Read with the Plugin API on 2026-12-07; Dev Mode only ever gave back the swatch.
+    raisedWithDesign: false

@@ -7,14 +7,10 @@
 | | |
 |---|---|
 | Kind | effect |
-| Contract | `draft` · [effect-menu.contract.yaml](../../contracts/effect-menu.contract.yaml) |
+| Contract | `review` · [effect-menu.contract.yaml](../../contracts/effect-menu.contract.yaml) |
 | Guidance | `agreed` |
 | Source | [Figma 29:5](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=29-5) · read 2026-08-19 · frozen 2026-10-20 |
 | Implemented in | nowhere yet |
-
-## Not right yet
-
-- Still to read: The 12px comes from how the nav uses it, not from the "Menu" style itself (Dev Mode only gave back the swatch for node 29:5). Worth checking in Figma's effect panel. If the real size is different, update `--effect-menu` and this value.
 
 ## Anatomy
 
@@ -31,12 +27,18 @@
 
 ## Behaviour
 
-`backdrop-filter: blur(12px)`, and a 24px version for the bigger case-study surfaces. I took the 12px from how the nav uses it. I haven't read it from the style itself yet (see "Not right yet").
+`backdrop-filter: blur(12px)`, and a 24px version for the bigger case-study surfaces. The 12px is how the nav uses it. Figma's style is a glass that bends light, which CSS can't draw, so code keeps the blur.
 
 ## Accessibility
 
 - **Contrast**: check text against the busiest thing that can scroll under it, not a flat colour.
 - **Fallback**: where `backdrop-filter` doesn't work, use a solid surface. Never a see-through one you can't read.
+
+## Where code differs on purpose
+
+| App | What | Why | Taken to design |
+|---|---|---|---|
+| all | Figma's "Menu" style is a Glass effect, not a blur: refraction 0.64, depth 64, dispersion 0.64, splay 0.88, light at -45° and 0.24, and a frost of 0. Rost draws a 12px backdrop blur. | CSS has no refraction or dispersion, so the glass can't be drawn on the web. The blur is what the nav has always used and reads as the same frosted surface. Read with the Plugin API on 2026-12-07; Dev Mode only ever gave back the swatch. | not yet |
 
 ## Tokens
 
