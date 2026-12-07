@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [stepper.contract.yaml](../../contracts/stepper.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [stepper.contract.yaml](../../contracts/stepper.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 744:31](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=744-31) · read 2026-11-16 · frozen 2026-11-16 |
 | Implemented in | Accounting app (`src/rost/stepper/Stepper.tsx`, `.rost-stepper`) |
 

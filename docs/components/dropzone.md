@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [dropzone.contract.yaml](../../contracts/dropzone.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [dropzone.contract.yaml](../../contracts/dropzone.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 746:132](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=746-132) · read 2026-11-17 · frozen 2026-11-17 |
 | Implemented in | Accounting app (`src/rost/dropzone/Dropzone.tsx`, `.rost-dropzone`) |
 

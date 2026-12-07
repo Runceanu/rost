@@ -3,7 +3,7 @@ schemaVersion: 2
 id: textarea
 name: Textarea
 kind: component
-status: review
+status: stable
 summary: A text field for several lines, with Input's label, help line, error and focus ring.
 category: inputs
 related: [ input ]
@@ -220,7 +220,7 @@ implementations:
     component: src/rost/textarea/Textarea.tsx
     root: .rost-textarea
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: More than a line
       text: "Text that runs to more than a line: a note on a payment, a message, a description."

@@ -3,7 +3,7 @@ schemaVersion: 2
 id: dropzone
 name: Dropzone
 kind: component
-status: review
+status: stable
 summary: "A place to drop a file, with a button for when dragging isn't handy: an arrow, what to drop, what's allowed, and Choose a file."
 category: inputs
 related: [ button, input, inline-banner ]
@@ -107,7 +107,7 @@ implementations:
     component: src/rost/dropzone/Dropzone.tsx
     root: .rost-dropzone
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Bringing in a document
       text: "A bank statement to import, a receipt to attach. Say in the help which kinds of file work and how big."

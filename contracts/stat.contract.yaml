@@ -3,7 +3,7 @@ schemaVersion: 2
 id: stat
 name: Stat
 kind: component
-status: review
+status: stable
 summary: "One figure that matters, with what it is and how it moved. A label, the number in title type, and a line in green or red."
 category: display
 related: [ card, badge, progress ]
@@ -76,7 +76,7 @@ implementations:
     component: src/rost/stat/Stat.tsx
     root: .rost-stat
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: A number to watch
       text: "The few figures a dashboard is for: paid this month, tax set aside, outstanding."

@@ -15,7 +15,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Release notes](CHANGELOG.md) | What changed in each release |
 | [Adoption](ADOPTION.md) | How much of Rost each app uses, over time |
 
-**88** contracts, **17** stable. **88** have guidance, and I've signed off **31** of those.
+**88** contracts, **27** stable. **88** have guidance, and I've signed off **41** of those.
 
 ## Catalogue
 
@@ -27,7 +27,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Avatar](components/avatar.md) | A person or a client as a small circle. Their photo, or their initials on grey when there's no photo. | `review` | `proposed` | · |
 | [AvatarGroup](components/avatar-group.md) | Who is involved, without a list. Medium Avatars overlapping by 8px, each ringed in the page colour, and how many more. | `review` | `proposed` | · |
 | [Badge](components/badge.md) | A small status marker: a coloured dot on its own, or an outlined label. The colour sits in the dot and the outline, never in the text. | `stable` | `agreed` | Portfolio site, Accounting app |
-| [Banner](components/banner.md) | A notice across the top of a page or a section: what happened, a line on what to do, and maybe a way to do it. In four statuses, on a tint of the status's colour. | `review` | `proposed` | Accounting app |
+| [Banner](components/banner.md) | A notice across the top of a page or a section: what happened, a line on what to do, and maybe a way to do it. In four statuses, on a tint of the status's colour. | `stable` | `agreed` | Accounting app |
 | [BarChart](components/bar-chart.md) | A handful of figures side by side as bars, with a label under each: grey, and green for the one that matters now. For months, not for analysis. | `review` | `proposed` | · |
 | [Breadcrumb](components/breadcrumb.md) | Where this page sits, from the top down. Links to the pages above it, a small chevron between, and this page's name last. | `review` | `proposed` | · |
 | [Button](components/button.md) | A 48px button with a label and, if it helps, an icon in front. In four levels of emphasis. | `stable` | `agreed` | Portfolio site, Accounting app |
@@ -43,16 +43,16 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Command](components/command.md) | A palette for doing anything from the keyboard: a search field over the page, and the commands under it in groups, narrowing as you type. | `review` | `proposed` | · |
 | [ContextMenu](components/context-menu.md) | DropdownMenu's plate, opened where you right-click instead of under a button. For the actions on a row or a card, as a shortcut. | `review` | `proposed` | · |
 | [DateField](components/date-field.md) | A date, picked from a Calendar. Select's field, showing the date, and a Calendar in a Popover under it when it's pressed. | `review` | `proposed` | · |
-| [DescriptionList](components/description-list.md) | Facts about one thing, as pairs: a term and its value, a row each, with a line between. For an invoice's details or a client's. | `review` | `proposed` | Accounting app |
+| [DescriptionList](components/description-list.md) | Facts about one thing, as pairs: a term and its value, a row each, with a line between. For an invoice's details or a client's. | `stable` | `agreed` | Accounting app |
 | [Dialog](components/dialog.md) | A question or a short task that stops everything else until it's answered. A grey plate over the page with a title, a few words and its buttons. | `review` | `proposed` | · |
 | [Disclosure](components/disclosure.md) | A line that opens to show more, for things most people won't need. | `review` | `proposed` | · |
 | [Divider](components/divider.md) | A thin line between things. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [DropdownMenu](components/dropdown-menu.md) | A button that opens a short list of actions: MenuItems on Popover's grey plate, with a thin line between groups. The arrow keys move through them, Esc closes it. | `review` | `proposed` | · |
-| [Dropzone](components/dropzone.md) | A place to drop a file, with a button for when dragging isn't handy: an arrow, what to drop, what's allowed, and Choose a file. | `review` | `proposed` | Accounting app |
+| [Dropzone](components/dropzone.md) | A place to drop a file, with a button for when dragging isn't handy: an arrow, what to drop, what's allowed, and Choose a file. | `stable` | `agreed` | Accounting app |
 | [EmptyState](components/empty-state.md) | What a screen says when there's nothing on it yet. One of Rost's drawings, a line saying why, a sentence on what to do, and the button that does it. | `review` | `proposed` | · |
 | [Fieldset](components/fieldset.md) | A question with its choices: the question in medium paragraph type, the Radios or Checkboxes under it, and a line of help. | `review` | `proposed` | · |
 | [Figure](components/figure.md) | A picture, a chart or a drawing with a line about it underneath: the media on a grey plate with 12px corners, the caption in label type. | `review` | `proposed` | · |
-| [Icon](components/icon.md) | One of Rost's 23 glyphs, 24px, in the colour of the text around it. | `review` | `proposed` | Accounting app |
+| [Icon](components/icon.md) | One of Rost's 23 glyphs, 24px, in the colour of the text around it. | `stable` | `agreed` | Accounting app |
 | [IconButton](components/icon-button.md) | A round button with only an icon, including a Project type for sitting on top of images. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [Illustration](components/illustration.md) | One of Rost's 24 small drawings, 72px, in two greys and a green that follow the theme. | `review` | `proposed` | · |
 | [InlineBanner](components/inline-banner.md) | A filled status pill with an icon and a label, in four statuses and two sizes. | `stable` | `agreed` | Portfolio site, Accounting app |
@@ -61,7 +61,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each. | `review` | `proposed` | · |
 | [Link](components/link.md) | A link inside text. Green and underlined, or quiet in the text's own colour. | `review` | `proposed` | · |
 | [ListItem](components/list-item.md) | One row you can pick in a list or a nav. A label, an optional line under it, and optional icons and a status dot. | `review` | `agreed` | · |
-| [ListRow](components/list-row.md) | One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files. | `review` | `proposed` | Accounting app |
+| [ListRow](components/list-row.md) | One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files. | `stable` | `agreed` | Accounting app |
 | [Menu](components/menu.md) | A navigation item: a label with a line underneath, used in the main nav. | `review` | `agreed` | · |
 | [MenuItem](components/menu-item.md) | One action in a DropdownMenu: a 40px row with its words. Green when it's pointed at or has the focus, red for one that can't be undone. | `review` | `proposed` | · |
 | [Navigation](components/navigation.md) | A side navigation on frosted glass. The logo at the top, the main items below it, one action at the bottom. Collapsed to icons, or open with labels. | `review` | `agreed` | · |
@@ -74,16 +74,16 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Quote](components/quote.md) | Someone's words, pulled out of the text: a green rule on the left, the words in sub-title type, and who said them under it. | `review` | `proposed` | · |
 | [Radio](components/radio.md) | One choice out of a few, all on show. A 20px circle with a dot in the picked one, and the words beside it. | `review` | `proposed` | · |
 | [Rating](components/rating.md) | Stars out of five: a score to read, or one to give. Lit stars in the warning yellow, the rest in Input's edge grey. | `review` | `proposed` | · |
-| [SearchField](components/search-field.md) | Search above a list: a 40px field with the search icon, Input's colours and focus ring, and a clear button once there's something in it. | `review` | `proposed` | Accounting app |
+| [SearchField](components/search-field.md) | Search above a list: a 40px field with the search icon, Input's colours and focus ring, and a clear button once there's something in it. | `stable` | `agreed` | Accounting app |
 | [Select](components/select.md) | One choice from a list that's too long to show. Input's filled field, with a chevron, and the browser's own list when it opens. | `review` | `proposed` | · |
 | [Sheet](components/sheet.md) | A panel that slides over the page from the right, for a task with more to it than a dialog: editing a client, an invoice's details. | `review` | `proposed` | · |
 | [Skeleton](components/skeleton.md) | Grey shapes where content is about to be, so the page doesn't jump when it arrives. A line of text, a circle or a block. | `review` | `proposed` | · |
 | [Slider](components/slider.md) | A number picked by dragging, when about right is right: a 4px track, a green fill and a 20px thumb. The arrow keys move it a step at a time. | `review` | `proposed` | · |
 | [Sparkline](components/sparkline.md) | Which way something has been going, as a small line with a dot at now. Green when that's good, red when it isn't, grey when it's neither. | `review` | `proposed` | · |
 | [Spinner](components/spinner.md) | Something is working and you can't tell how long it'll take. A grey ring with a green quarter that turns. | `review` | `proposed` | · |
-| [Stat](components/stat.md) | One figure that matters, with what it is and how it moved. A label, the number in title type, and a line in green or red. | `review` | `proposed` | Accounting app |
-| [Step](components/step.md) | One step of a Stepper: a 24px marker and its name. A green tick when done, a green ring when current, grey when it is still to come. | `review` | `proposed` | Accounting app |
-| [Stepper](components/stepper.md) | Where someone is in a few steps, and how many are left. The steps in a row, a short line between each. | `review` | `proposed` | Accounting app |
+| [Stat](components/stat.md) | One figure that matters, with what it is and how it moved. A label, the number in title type, and a line in green or red. | `stable` | `agreed` | Accounting app |
+| [Step](components/step.md) | One step of a Stepper: a 24px marker and its name. A green tick when done, a green ring when current, grey when it is still to come. | `stable` | `agreed` | Accounting app |
+| [Stepper](components/stepper.md) | Where someone is in a few steps, and how many are left. The steps in a row, a short line between each. | `stable` | `agreed` | Accounting app |
 | [Switch](components/switch.md) | A setting that's on or off and takes effect straight away. A pill track with a thumb that moves across. The label is SwitchField's. | `review` | `agreed` | · |
 | [TabItem](components/tab-item.md) | One tab in a row of tabs. A label, optional icons before and after it, and a green underline when it's the one selected. | `review` | `agreed` | · |
 | [Table](components/table.md) | Rows of the same kind of thing, side by side in columns, like the accounting app's payments. No box, a hairline between rows. | `stable` | `agreed` | Accounting app |
@@ -94,7 +94,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [TestimonialPicture](components/testimonials-pics.md) | The photo of the person behind a testimonial. | `review` | `proposed` | Portfolio site |
 | [Testimonials](components/testimonials.md) | A testimonial you can open and close: name and role, with the quote underneath. | `stable` | `agreed` | Portfolio site |
 | [Text](components/text.md) | Rost's type ramp as one component, from the 64px page title down to the 12px label. | `review` | `proposed` | · |
-| [Textarea](components/textarea.md) | A text field for several lines, with Input's label, help line, error and focus ring. | `review` | `proposed` | Accounting app |
+| [Textarea](components/textarea.md) | A text field for several lines, with Input's label, help line, error and focus ring. | `stable` | `agreed` | Accounting app |
 | [Thumbs](components/thumbs.md) | A project thumbnail card, with the project name and details on a frosted panel at the bottom. | `stable` | `agreed` | Portfolio site |
 | [Timeline](components/timeline.md) | What happened to something, in order: a column of TimelineItems, each a dot on a line with what happened and when. | `review` | `proposed` | · |
 | [TimelineItem](components/timeline-item.md) | One event in a Timeline: a 12px dot, a line down to the next event, what happened, when, and a sentence if it needs one. | `review` | `proposed` | · |

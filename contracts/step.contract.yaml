@@ -3,7 +3,7 @@ schemaVersion: 2
 id: step
 name: Step
 kind: component
-status: review
+status: stable
 partOf: stepper
 summary: "One step of a Stepper: a 24px marker and its name. A green tick when done, a green ring when current, grey when it is still to come."
 category: navigation
@@ -102,7 +102,7 @@ implementations:
     component: src/rost/step/Step.tsx
     root: .rost-step
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Done, here, to come
       text: "Each step says which it is: a tick for done, a green ring for where you are, grey for what's left."

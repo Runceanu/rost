@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [search-field.contract.yaml](../../contracts/search-field.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [search-field.contract.yaml](../../contracts/search-field.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 773:37](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=773-37) · read 2026-11-30 · frozen 2026-11-30 |
 | Implemented in | Accounting app (`src/rost/search-field/SearchField.tsx`, `.rost-search-field`) |
 

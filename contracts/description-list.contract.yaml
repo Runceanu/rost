@@ -3,7 +3,7 @@ schemaVersion: 2
 id: description-list
 name: DescriptionList
 kind: component
-status: review
+status: stable
 summary: "Facts about one thing, as pairs: a term and its value, a row each, with a line between. For an invoice's details or a client's."
 category: display
 related: [ table, card ]
@@ -51,7 +51,7 @@ implementations:
     component: src/rost/description-list/DescriptionList.tsx
     root: .rost-description-list
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: One thing's details
       text: "An invoice's number, date, client and total. A client's address and VAT number."

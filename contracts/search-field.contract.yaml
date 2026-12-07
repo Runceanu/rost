@@ -3,7 +3,7 @@ schemaVersion: 2
 id: search-field
 name: SearchField
 kind: component
-status: review
+status: stable
 summary: "Search above a list: a 40px field with the search icon, Input's colours and focus ring, and a clear button once there's something in it."
 category: inputs
 related: [ input, combobox, command ]
@@ -211,7 +211,7 @@ implementations:
     component: src/rost/search-field/SearchField.tsx
     root: .rost-search-field
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Narrowing a list
       text: "Above a list or a table: invoices by client, the docs by title. The list narrows as you type."

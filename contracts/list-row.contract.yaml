@@ -3,7 +3,7 @@ schemaVersion: 2
 id: list-row
 name: ListRow
 kind: component
-status: review
+status: stable
 summary: "One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files."
 category: display
 related: [ list-item, description-list, table ]
@@ -76,7 +76,7 @@ implementations:
     component: src/rost/list-row/ListRow.tsx
     root: .rost-list-row
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: A list of things to read
       text: "Payments coming up, deadlines, files. Each row has a title, maybe a line of detail and a value at the end."

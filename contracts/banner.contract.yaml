@@ -3,7 +3,7 @@ schemaVersion: 2
 id: banner
 name: Banner
 kind: component
-status: review
+status: stable
 summary: "A notice across the top of a page or a section: what happened, a line on what to do, and maybe a way to do it. In four statuses, on a tint of the status's colour."
 category: feedback
 related: [ inline-banner, toast, empty-state ]
@@ -154,7 +154,7 @@ implementations:
     component: src/rost/banner/Banner.tsx
     root: .rost-banner
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Something about the whole page
       text: "A card that was declined, a bank that needs connecting again, a tax year that closes on Friday. Above everything it's about."

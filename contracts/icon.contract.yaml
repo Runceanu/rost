@@ -3,7 +3,7 @@ schemaVersion: 2
 id: icon
 name: Icon
 kind: component
-status: review
+status: stable
 summary: One of Rost's 23 glyphs, 24px, in the colour of the text around it.
 category: display
 related: [ icon-button, button, illustration ]
@@ -151,7 +151,7 @@ implementations:
     component: src/rost/icon/Icon.tsx
     root: .rost-icon
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Next to a label
       text: Next to a label, when the shape says the same thing faster. An arrow on "Back", a chevron on something that opens.

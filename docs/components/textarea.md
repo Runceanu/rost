@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [textarea.contract.yaml](../../contracts/textarea.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [textarea.contract.yaml](../../contracts/textarea.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 528:814](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=528-814) · read 2026-10-30 · frozen 2026-10-30 |
 | Implemented in | Accounting app (`src/rost/textarea/Textarea.tsx`, `.rost-textarea`) |
 

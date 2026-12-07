@@ -3,7 +3,7 @@ schemaVersion: 2
 id: stepper
 name: Stepper
 kind: component
-status: review
+status: stable
 summary: "Where someone is in a few steps, and how many are left. The steps in a row, a short line between each."
 category: navigation
 related: [ step, progress, tabs ]
@@ -39,7 +39,7 @@ implementations:
     component: src/rost/stepper/Stepper.tsx
     root: .rost-stepper
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: A few steps in order
       text: "Three to five steps that build on each other: setting up a vault, closing a year."

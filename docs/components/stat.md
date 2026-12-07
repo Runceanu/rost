@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [stat.contract.yaml](../../contracts/stat.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [stat.contract.yaml](../../contracts/stat.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 743:40](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=743-40) · read 2026-11-16 · frozen 2026-11-16 |
 | Implemented in | Accounting app (`src/rost/stat/Stat.tsx`, `.rost-stat`) |
 
