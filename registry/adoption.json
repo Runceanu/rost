@@ -1,7 +1,7 @@
 {
   "note": "Rows before 2026-12-07 come from the audit table in docs/ROADMAP.md, which only had the audit numbers.",
   "built": {
-    "2026-12-07": 83
+    "2026-12-07": 84
   },
   "apps": {
     "accounting-app": [
