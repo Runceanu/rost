@@ -7,6 +7,7 @@ How much of Rost each app uses, measured now and then so I can see it move inste
 - **Copied**: Rost components in the app's `src/rost/`.
 - **Used**: how many of those the app's own code imports. The rest came along because another component needs them.
 - **Behind Rost**: copies, component or contract, that differ from Rost as it was that day. `npm run add` brings them up to date.
+- **Tokens behind**: tokens in the app's own copy of `tokens.css` that are missing or have another value than Rost's. A token counts once per theme, so one missing token is usually 2. The copy is found by its first line, wherever the app keeps it. `npm run add -- <app-dir> --tokens <its path>` updates it. Counted since 2026-12-08; before that this column didn't exist, and the portfolio site's copy fell 43 tokens behind while everything else said 0.
 - **Deviations**: what the app does differently, from the contracts. Open ones haven't been decided yet.
 - The next three are the audit (`bin/audit.mjs`) over the whole app, the same one each app's CI runs with `--strict`. A folder its CI leaves out with `--skip` is left out here too.
 - **Off-scale widths**: media queries on a width that isn't one of the [breakpoints](TOKENS.md#breakpoints), give or take a pixel. Counted since 2026-12-07. **Kept** are the ones an app needs where its content stops fitting, each marked with an `off-scale:` comment that says why. They don't fail CI.
@@ -15,19 +16,19 @@ The rows from October only have the audit numbers, because that's all I wrote do
 
 ## Accounting app
 
-| Date | Copied | Used | Behind Rost | Deviations open | Decided | Undefined vars | Raw hex | Unknown tokens | Off-scale widths | Kept |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-08 | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2026-12-07 | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2026-10-26 |  |  |  |  |  | 0 | 0 | 0 |  |  |
+| Date | Copied | Used | Behind Rost | Tokens behind | Deviations open | Decided | Undefined vars | Raw hex | Unknown tokens | Off-scale widths | Kept |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-08 | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-07 | 22 | 21 | 0 |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-10-26 |  |  |  |  |  |  | 0 | 0 | 0 |  |  |
 
 ## Portfolio site
 
-| Date | Copied | Used | Behind Rost | Deviations open | Decided | Undefined vars | Raw hex | Unknown tokens | Off-scale widths | Kept |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-08 | 14 | 14 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 4 |
-| 2026-12-07 | 14 | 14 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 4 |
-| 2026-10-26 |  |  |  |  |  | 0 | 0 | 0 |  |  |
-| 2026-10-22 |  |  |  |  |  | 2 | 99 | 78 |  |  |
+| Date | Copied | Used | Behind Rost | Tokens behind | Deviations open | Decided | Undefined vars | Raw hex | Unknown tokens | Off-scale widths | Kept |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-08 | 14 | 14 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 4 |
+| 2026-12-07 | 14 | 14 | 0 |  | 0 | 7 | 0 | 0 | 0 | 0 | 4 |
+| 2026-10-26 |  |  |  |  |  |  | 0 | 0 | 0 |  |  |
+| 2026-10-22 |  |  |  |  |  |  | 2 | 99 | 78 |  |  |
 
 Rost had 84 components in code on 2026-12-08.
