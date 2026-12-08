@@ -1,7 +1,8 @@
 {
   "note": "Rows before 2026-12-07 come from the audit table in docs/ROADMAP.md, which only had the audit numbers.",
   "built": {
-    "2026-12-07": 84
+    "2026-12-07": 84,
+    "2026-12-08": 84
   },
   "apps": {
     "accounting-app": [
@@ -18,6 +19,19 @@
       },
       {
         "date": "2026-12-07",
+        "copied": 22,
+        "used": 21,
+        "behind": 0,
+        "open": 0,
+        "decided": 0,
+        "undefined": 0,
+        "hex": 0,
+        "unknown": 0,
+        "offScale": 0,
+        "kept": 0
+      },
+      {
+        "date": "2026-12-08",
         "copied": 22,
         "used": 21,
         "behind": 0,
@@ -55,6 +69,19 @@
       },
       {
         "date": "2026-12-07",
+        "copied": 14,
+        "used": 14,
+        "behind": 0,
+        "open": 0,
+        "decided": 7,
+        "undefined": 0,
+        "hex": 0,
+        "unknown": 0,
+        "offScale": 0,
+        "kept": 4
+      },
+      {
+        "date": "2026-12-08",
         "copied": 14,
         "used": 14,
         "behind": 0,
