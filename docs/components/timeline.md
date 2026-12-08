@@ -17,7 +17,7 @@
 It lands in `src/rost/timeline/`, with what it needs and its contract:
 
 ```sh
-npx github:Runceanu/rost add timeline
+npx @runceanu/rost add timeline
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).

@@ -1,6 +1,6 @@
 /**
  * Rost as a registry: one JSON item per built component, which Rost's own
- * installer reads: `npx github:Runceanu/rost add button` (bin/rost.mjs).
+ * installer reads: `npx @runceanu/rost add button` (bin/rost.mjs).
  *
  * Every file is a plain file with a target, so it lands where `bin/add.mjs`
  * puts it: `src/rost/<id>/` and `contracts/rost/<id>.contract.yaml`. Nothing

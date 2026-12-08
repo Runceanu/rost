@@ -44,7 +44,7 @@ function page(e) {
   if (existsSync(new URL(`../src/components/${e.id}/`, import.meta.url))) lines.push(
     '## Install', '',
     `It lands in \`src/rost/${e.id}/\`, with what it needs and its contract:`, '',
-    '```sh', `npx github:Runceanu/rost add ${e.id}`, '```', '',
+    '```sh', `npx @runceanu/rost add ${e.id}`, '```', '',
     `Then import \`src/rost/fonts.css\` and \`src/rost/tokens.css\` once, at the root of the app. More on this in [Install](../INSTALL.md).`, '',
   )
 
@@ -282,7 +282,7 @@ What changes: every token that points at the green scale, \`color/*/primary/*\`,
 An app can make its own from any colour. Only its hue is used:
 
 \`\`\`sh
-npx github:Runceanu/rost brand acme '#ff6a00'
+npx @runceanu/rost brand acme '#ff6a00'
 \`\`\`
 
 That writes \`src/rost/brand-acme.css\`. Import it after \`tokens.css\` and set \`data-brand="acme"\`. Pick a hue away from red and orange, or the brand will look like Rost's warnings and errors.

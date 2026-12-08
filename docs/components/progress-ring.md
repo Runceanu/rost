@@ -17,7 +17,7 @@
 It lands in `src/rost/progress-ring/`, with what it needs and its contract:
 
 ```sh
-npx github:Runceanu/rost add progress-ring
+npx @runceanu/rost add progress-ring
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).

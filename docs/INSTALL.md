@@ -2,25 +2,25 @@
 
 Rost's components get copied into your app. You own the copy, under [MIT-0](../LICENSE): no notice to keep, no credit owed. Nothing to import from a package, nothing to keep in step with a version number.
 
-Rost has its own installer, `bin/rost.mjs`. It reads the registry on rost.build, where every component that's in code is a file at `https://rost.build/r/<id>.json` (the list is at [`/r/registry.json`](https://rost.build/r/registry.json)). Run it straight from GitHub, in your app's folder:
+Rost has its own installer, `bin/rost.mjs`. It reads the registry on rost.build, where every component that's in code is a file at `https://rost.build/r/<id>.json` (the list is at [`/r/registry.json`](https://rost.build/r/registry.json)). It's on npm as `@runceanu/rost`. Run it in your app's folder:
 
 ```sh
-npx github:Runceanu/rost add button input
-npx github:Runceanu/rost list
+npx @runceanu/rost add button input
+npx @runceanu/rost list
 ```
 
 Add as many as you like in one go. A component brings what it needs: Input brings IconButton, Tabs brings TabItem.
 
 Run `add` with no names to bring every component the app already has up to the current version.
 
-Blocks install the same way. A block is a whole screen made only of Rost's components: `sidebar`, `login` and `dashboard` so far ([Blocks](https://rost.build/blocks/)). `npx github:Runceanu/rost add dashboard` brings the Dashboard, the Sidebar block it sits in, and every component either uses. It lands in `src/rost/dashboard/`, next to them, and it's yours to change from there.
+Blocks install the same way. A block is a whole screen made only of Rost's components: `sidebar`, `login` and `dashboard` so far ([Blocks](https://rost.build/blocks/)). `npx @runceanu/rost add dashboard` brings the Dashboard, the Sidebar block it sits in, and every component either uses. It lands in `src/rost/dashboard/`, next to them, and it's yours to change from there.
 
-On npm it's `@runceanu/rost` (npm wouldn't take plain `rost`, it said the name was too close to others). The command inside is still `rost`, so `npx @runceanu/rost add button` does the same as the GitHub line.
+The name has my scope because npm wouldn't take plain `rost`: too close to other packages' names. `npx github:Runceanu/rost` still works too, straight from GitHub.
 
 ## What lands where
 
 - `src/rost/<id>/` holds the component, its CSS and its icons.
-- `src/rost/tokens.css` and `src/rost/fonts.css` are the tokens, in dark and light, and General Sans. `src/rost/brands.css` holds the blue and violet brands, for an app that isn't green ([Brands](TOKENS.md#brands)). `npx github:Runceanu/rost brand <name> <hex>` makes one of your own.
+- `src/rost/tokens.css` and `src/rost/fonts.css` are the tokens, in dark and light, and General Sans. `src/rost/brands.css` holds the blue and violet brands, for an app that isn't green ([Brands](TOKENS.md#brands)). `npx @runceanu/rost brand <name> <hex>` makes one of your own.
 - `src/rost/conform.ts` is the check that a copy still matches its contract. The apps run it in their tests.
 - `contracts/rost/<id>.contract.yaml` is the contract, the same file as in this repo.
 

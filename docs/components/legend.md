@@ -17,7 +17,7 @@
 It lands in `src/rost/legend/`, with what it needs and its contract:
 
 ```sh
-npx github:Runceanu/rost add legend
+npx @runceanu/rost add legend
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).
