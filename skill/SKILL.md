@@ -22,10 +22,10 @@ If the app already has the contract in `contracts/rost/<id>.contract.yaml`, that
 In the app's folder:
 
 ```sh
-npx github:Runceanu/rost add button input
+npx rost-build add button input
 ```
 
-A component brings what it needs. `add` with no names updates everything the app already has. `npx github:Runceanu/rost list` says what's there.
+A component brings what it needs. `add` with no names updates everything the app already has. `npx rost-build list` says what's there.
 
 The first time, import these once, at the root of the app:
 
@@ -45,7 +45,7 @@ import './rost/tokens.css'
 ## Styling
 
 - Colours, spacing, radius, type and motion come from tokens: `var(--spacing-gap-medium)`, `var(--non-interactive-foreground-primary)`. They're all in `src/rost/tokens.css`. Dark and light both come from the same names, so never hard-code a colour.
-- If the app isn't green, it has a brand: `data-brand` on `<html>` and a brand file after `tokens.css`. Don't recolour Rost's green by hand; `npx github:Runceanu/rost brand <name> <hex>` makes a brand that keeps every contrast.
+- If the app isn't green, it has a brand: `data-brand` on `<html>` and a brand file after `tokens.css`. Don't recolour Rost's green by hand; `npx rost-build brand <name> <hex>` makes a brand that keeps every contrast.
 - No raw hex, no invented token names. If a value you need has no token, say so and stop to ask.
 - Don't edit files in `src/rost/`. The next `add` puts Rost's version back. Layout and placement go in the app's own CSS.
 - Rost's stylesheet can load after the app's. If an app rule on a Rost class doesn't take, double the class (`.rost-banner.app-banner`) rather than reaching for `!important`.
@@ -74,7 +74,7 @@ Rost has no claude.ai design system artifact. When a tool looks for "a design sy
 ## Checking your work
 
 ```sh
-npx github:Runceanu/rost audit
+npx rost-build audit
 ```
 
 It finds `var(--...)` names that don't exist (they fail silently in CSS), raw hex colours, and token names Rost doesn't know. Undefined names always fail it. `--strict` fails on the other two as well, for an app that's already clean.

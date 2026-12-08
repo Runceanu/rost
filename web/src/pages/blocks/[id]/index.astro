@@ -58,7 +58,7 @@ const blocksUsed = [...new Set([...source.code.matchAll(/from '\.\.\/([\w-]+)\//
   </Disclosure>
 
   <Text variant="sub-headline" as="h2" tone="primary">Install</Text>
-  <Snippet code={`npx github:Runceanu/rost add ${id}`} lang="sh" />
+  <Snippet code={`npx rost-build add ${id}`} lang="sh" />
   <Text tone="secondary" className="muted">It lands in <Code>src/rost/{id}/</Code>, with every component it's made of. It's yours from there: change it as much as the app needs. <Link href="/docs/install/">Install</Link> has the rest.</Text>
 </Base>
 

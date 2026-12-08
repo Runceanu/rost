@@ -5,7 +5,7 @@ Most of the UI in my apps gets written with an agent beside me now. Rost has a s
 Put it in your app:
 
 ```sh
-npx github:Runceanu/rost skill
+npx rost-build skill
 ```
 
 That writes `.claude/skills/rost/SKILL.md`, where Claude Code finds it. For every session on a machine, whatever folder it starts in, copy the same file to `~/.claude/skills/rost/SKILL.md`. That's how I have it. Run it again to get the current version. Any other agent can read the same file: it's in this repo at [`skill/SKILL.md`](../skill/SKILL.md) and on the site at [rost.build/skill.md](https://rost.build/skill.md).
@@ -21,8 +21,8 @@ A single HTML file or a claude.ai artifact can't run the installer, and claude.a
 The skill ends with a check, which works without the skill too:
 
 ```sh
-npx github:Runceanu/rost audit
-npx github:Runceanu/rost audit --strict
+npx rost-build audit
+npx rost-build audit --strict
 ```
 
 It looks through the app's CSS and code for three things that ship without anyone noticing: a `var(--...)` that doesn't exist, a raw hex colour, and a token name Rost doesn't have. The first always fails it. `--strict` fails on all three, for an app that's already clean.

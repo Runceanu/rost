@@ -17,7 +17,7 @@
 It lands in `src/rost/testimonials-pics/`, with what it needs and its contract:
 
 ```sh
-npx github:Runceanu/rost add testimonials-pics
+npx rost-build add testimonials-pics
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).

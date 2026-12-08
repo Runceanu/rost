@@ -17,7 +17,7 @@
 It lands in `src/rost/textarea/`, with what it needs and its contract:
 
 ```sh
-npx github:Runceanu/rost add textarea
+npx rost-build add textarea
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).

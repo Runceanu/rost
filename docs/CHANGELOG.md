@@ -6,7 +6,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-08
 
-- **The npm package is `rost-build`.** npm refused plain `rost` when I went to publish: too close to `st`, `jest` and a few others. So it lives under my name. The command inside is still `rost`, which means `npx rost-build add button` and `npx rost-build list`. Imports change with it: `rost-build/tokens.css` instead of `rost/tokens.css`. Until it's published, `npx github:Runceanu/rost` is the way in.
+- **The npm package is `rost-build`.** npm refused plain `rost` when I went to publish: too close to `st`, `jest` and a few others. So it lives under my name. The command inside is still `rost`, which means `npx rost-build add button` and `npx rost-build list`. Imports change with it: `rost-build/tokens.css` instead of `rost/tokens.css`. It's published, version 0.1.0, and every install line in the docs, on rost.build and in the skill uses it now. `npx github:Runceanu/rost` still works.
 
 ## 2026-12-07
 

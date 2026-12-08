@@ -17,7 +17,7 @@
 It lands in `src/rost/banner/`, with what it needs and its contract:
 
 ```sh
-npx github:Runceanu/rost add banner
+npx rost-build add banner
 ```
 
 Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).

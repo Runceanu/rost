@@ -152,7 +152,7 @@ const specLabel = (gr: any, t: any) => [title(e), gr.axes.join(' and '), t.headi
   {installable && (
     <>
       <Text variant="sub-headline" as="h2" tone="primary" id={k('install')}>Install</Text>
-      <Snippet code={`npx github:Runceanu/rost add ${id}`} lang="sh" />
+      <Snippet code={`npx rost-build add ${id}`} lang="sh" />
       <Text tone="secondary" className="muted">It lands in <Code>src/rost/{id}/</Code>, with what it needs and its contract. <Link href="/docs/install/">Install</Link> has the rest.</Text>
     </>
   )}
