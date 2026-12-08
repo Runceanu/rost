@@ -45,7 +45,8 @@
   },
   "bin": {
     "rost": "bin/rost.mjs",
-    "rost-audit": "bin/audit.mjs"
+    "rost-audit": "bin/audit.mjs",
+    "rost-build": "bin/rost.mjs"
   },
   "scripts": {
     "add": "node bin/add.mjs",
@@ -95,8 +96,5 @@
     "react": {
       "optional": true
     }
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

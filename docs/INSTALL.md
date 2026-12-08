@@ -2,7 +2,7 @@
 
 Rost's components get copied into your app. You own the copy, under [MIT-0](../LICENSE): no notice to keep, no credit owed. Nothing to import from a package, nothing to keep in step with a version number.
 
-Rost has its own installer, `bin/rost.mjs`. It reads the registry on rost.build, where every component that's in code is a file at `https://rost.build/r/<id>.json` (the list is at [`/r/registry.json`](https://rost.build/r/registry.json)). It's on npm as `rost-build`. Run it in your app's folder:
+Rost has its own installer, `bin/rost.mjs`. It reads the registry on rost.build, where every component that's in code is a file at `https://rost.build/r/<id>.json` (the list is at [`/r/registry.json`](https://rost.build/r/registry.json)). It's on npm as `rost-build`, after the site. Run it in your app's folder:
 
 ```sh
 npx rost-build add button input
@@ -17,7 +17,7 @@ Blocks install the same way. A block is a whole screen made only of Rost's compo
 
 So does the Paper effect, the sheet of dots behind rost.build's home page: `npx rost-build add effect-paper` puts `paper.ts` in `src/rost/effect-paper/`. It's a script, not a component. Call `mountPaper(canvas, ...)` on a canvas behind your hero ([Paper](https://rost.build/components/effect-paper/)). The other effects are only token values, and those come with `tokens.css`.
 
-The name has my scope because npm wouldn't take plain `rost`: too close to other packages' names. `npx github:Runceanu/rost` still works too, straight from GitHub.
+npm wouldn't take plain `rost`, too close to other packages' names. `npx github:Runceanu/rost` still works too, straight from GitHub.
 
 ## What lands where
 
