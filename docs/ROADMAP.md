@@ -65,7 +65,7 @@ Building them turned up four things to fix:
 
 Next:
 
-- **~~Both apps on Rost's components.~~** Done by 2026-12-03, with `npm run add`. The accounting app draws nothing of its own any more: the last two pieces, its lock icon and the rows of its payment schedule, became Icon's `lock` and ListRow. The portfolio site uses Button, Chips, Divider, Hero Media, Carousel, Projects, Testimonials, TestimonialPicture, Thumbs, Tooltip and a few more. What's left there are sections only that site has (the hero, the footer, the availability bar), and those are pages, not components. A real `npx rost add` waits until Rost is published to npm.
+- **~~Both apps on Rost's components.~~** Done by 2026-12-03, with `npm run add`. The accounting app draws nothing of its own any more: the last two pieces, its lock icon and the rows of its payment schedule, became Icon's `lock` and ListRow. The portfolio site uses Button, Chips, Divider, Hero Media, Carousel, Projects, Testimonials, TestimonialPicture, Thumbs, Tooltip and a few more. What's left there are sections only that site has (the hero, the footer, the availability bar), and those are pages, not components. The npm package is `rost-build`, so `npx rost-build add` works once it's published.
 
 ## Now: make the contracts something I can trust
 

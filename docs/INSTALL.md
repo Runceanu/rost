@@ -15,7 +15,7 @@ Run `add` with no names to bring every component the app already has up to the c
 
 Blocks install the same way. A block is a whole screen made only of Rost's components: `sidebar`, `login` and `dashboard` so far ([Blocks](https://rost.build/blocks/)). `npx github:Runceanu/rost add dashboard` brings the Dashboard, the Sidebar block it sits in, and every component either uses. It lands in `src/rost/dashboard/`, next to them, and it's yours to change from there.
 
-Rost isn't on npm yet. When it is, that's `npx rost add button`.
+On npm it's `rost-build` (npm wouldn't take plain `rost`, it said the name was too close to others). The command inside is still `rost`, so `npx rost-build add button` does the same as the GitHub line.
 
 ## What lands where
 

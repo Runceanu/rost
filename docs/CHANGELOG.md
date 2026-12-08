@@ -4,6 +4,10 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 
 The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs` reads the contracts from git as they were before that day and after it, and lists what changed, with layers applied, so moving a value into a layer doesn't count. `npm run docs` writes it. `npm run changes` shows today's before I write the notes, and `npm run changes -- --date 2026-12-03` any day's.
 
+## 2026-12-08
+
+- **The npm package is `rost-build`.** npm refused plain `rost` when I went to publish: too close to `st`, `jest` and a few others. So it lives under my name. The command inside is still `rost`, which means `npx rost-build add button` and `npx rost-build list`. Imports change with it: `rost-build/tokens.css` instead of `rost/tokens.css`. Until it's published, `npx github:Runceanu/rost` is the way in.
+
 ## 2026-12-07
 
 - **A compact density, for rows.** Put `data-density="compact"` on anything and the TableRows, TableItems and ListItems inside go from 48px to 40px, with 4px above and below the text instead of 8px. Two tokens do it, `density/row/min-height` and `density/row/padding-block`, and in Figma they're a collection of their own with two modes, so a frame set to compact shrinks its rows the same way. The default looks exactly as before and still matches Figma, and a compact ListItem is in the visual test too (0.15% differ). These are my first choice of values, and easy to change. The fields aren't in it: Input and Select hold their label inside the box, so a compact field needs drawing first. [Density](TOKENS.md#density) has the rest.
