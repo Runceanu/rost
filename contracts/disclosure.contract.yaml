@@ -3,7 +3,7 @@ schemaVersion: 2
 id: disclosure
 name: Disclosure
 kind: component
-status: review
+status: stable
 summary: A line that opens to show more, for things most people won't need.
 category: display
 related: [ code, text ]
@@ -87,7 +87,7 @@ implementations:
     component: src/rost/disclosure/Disclosure.tsx
     root: .rost-disclosure
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: The long version
       text: "A component's full source, a whole contract, the raw SVG. There for the few who want it, out of the way for the rest."
@@ -102,5 +102,7 @@ guidance:
   accessibility:
     element: "`<details>` and `<summary>`. The browser says whether it's open."
     keyboard: Tab to the summary, Enter or Space to open and close.
+    name: "The summary's own words. Nothing else names it."
+    focus: "`focus-ring` (2px, `actions/primary/focus/focus-ring`, 2px out) round the summary, on `:focus-visible`."
     icon: "`aria-hidden`. The open state is said by the element, not by the chevron."
   content: A few words saying what's inside, as a noun ("The SVG", "Source"). Not "Click to show".

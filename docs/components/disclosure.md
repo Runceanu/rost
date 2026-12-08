@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | Kind | component |
-| Contract | `review` · [disclosure.contract.yaml](../../contracts/disclosure.contract.yaml) |
-| Guidance | `proposed` |
+| Contract | `stable` · [disclosure.contract.yaml](../../contracts/disclosure.contract.yaml) |
+| Guidance | `agreed` |
 | Source | [Figma 705:142](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=705-142) · read 2026-11-04 · frozen 2026-11-04 |
 | Implemented in | Accounting app (`src/rost/disclosure/Disclosure.tsx`, `.rost-disclosure`) |
 
@@ -58,6 +58,8 @@ A line with a chevron. Clicking it, or Enter and Space on it, opens what's under
 
 - **Element**: `<details>` and `<summary>`. The browser says whether it's open.
 - **Keyboard**: Tab to the summary, Enter or Space to open and close.
+- **Name**: The summary's own words. Nothing else names it.
+- **Focus**: `focus-ring` (2px, `actions/primary/focus/focus-ring`, 2px out) round the summary, on `:focus-visible`.
 - **Icon**: `aria-hidden`. The open state is said by the element, not by the chevron.
 
 ## Content

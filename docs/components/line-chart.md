@@ -8,7 +8,7 @@
 |---|---|
 | Kind | component |
 | Contract | `review` · [line-chart.contract.yaml](../../contracts/line-chart.contract.yaml) |
-| Guidance | `proposed` |
+| Guidance | `agreed` |
 | Source | [Figma 1011:4](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=1011-4) · read 2026-12-07 · frozen 2026-12-07 |
 | Implemented in | nowhere yet |
 
@@ -86,6 +86,8 @@ The axis starts at 0 unless a value is below it or you set `min`, and rounds up 
 
 - **Element**: `<figure>` named by `label`. The drawing is hidden from screen readers; a hidden `<table>` holds the same numbers, a row per category.
 - **Keyboard**: The plot takes focus. Left and right move between categories, Home and End go to the first and last, Escape hides the values.
+- **Name**: `label` names the figure. The plot is read as the label and how to use the arrows, and the values it shows are read out as they change.
+- **Focus**: No ring. Reaching the plot with the keyboard shows the crosshair and every value at the last category, and that's how you see it has focus. A click doesn't.
 - **Colour**: The series colours are at least 4.9:1 on the dark page and 3.2:1 in light, and neighbours stay apart for red-green colour blindness. A line is never told apart by its colour alone: the Legend names it, the end labels name it when there are four or fewer, and the tooltip names every row.
 - **Text**: Every label and number is in the text colours, never the series colour.
 

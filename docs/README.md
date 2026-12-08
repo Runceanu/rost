@@ -15,7 +15,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Release notes](CHANGELOG.md) | What changed in each release |
 | [Adoption](ADOPTION.md) | How much of Rost each app uses, over time |
 
-**89** contracts, **27** stable. **89** have guidance, and I've signed off **41** of those.
+**89** contracts, **28** stable. **89** have guidance, and I've signed off **43** of those.
 
 ## Catalogue
 
@@ -45,7 +45,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [DateField](components/date-field.md) | A date, picked from a Calendar. Select's field, showing the date, and a Calendar in a Popover under it when it's pressed. | `review` | `proposed` | · |
 | [DescriptionList](components/description-list.md) | Facts about one thing, as pairs: a term and its value, a row each, with a line between. For an invoice's details or a client's. | `stable` | `agreed` | Accounting app |
 | [Dialog](components/dialog.md) | A question or a short task that stops everything else until it's answered. A grey plate over the page with a title, a few words and its buttons. | `review` | `proposed` | · |
-| [Disclosure](components/disclosure.md) | A line that opens to show more, for things most people won't need. | `review` | `proposed` | Accounting app |
+| [Disclosure](components/disclosure.md) | A line that opens to show more, for things most people won't need. | `stable` | `agreed` | Accounting app |
 | [Divider](components/divider.md) | A thin line between things. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [DropdownMenu](components/dropdown-menu.md) | A button that opens a short list of actions: MenuItems on Popover's grey plate, with a thin line between groups. The arrow keys move through them, Esc closes it. | `review` | `proposed` | · |
 | [Dropzone](components/dropzone.md) | A place to drop a file, with a button for when dragging isn't handy: an arrow, what to drop, what's allowed, and Choose a file. | `stable` | `agreed` | Accounting app |
@@ -59,7 +59,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Input](components/input.md) | A 56px text field with a floating label, an optional lock icon, a line of help text and an error state. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [Kbd](components/kbd.md) | A key on the keyboard, written in the text. A small grey cap with the key's name in mono. | `review` | `proposed` | · |
 | [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each. | `review` | `proposed` | · |
-| [LineChart](components/line-chart.md) | How a few things changed over the same stretch of time: one line each, in the series colours, on a quiet grid, with a Legend under it. Point at a moment to read every value there. | `review` | `proposed` | · |
+| [LineChart](components/line-chart.md) | How a few things changed over the same stretch of time: one line each, in the series colours, on a quiet grid, with a Legend under it. Point at a moment to read every value there. | `review` | `agreed` | · |
 | [Link](components/link.md) | A link inside text. Green and underlined, or quiet in the text's own colour. | `review` | `proposed` | · |
 | [ListItem](components/list-item.md) | One row you can pick in a list or a nav. A label, an optional line under it, and optional icons and a status dot. | `review` | `agreed` | · |
 | [ListRow](components/list-row.md) | One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files. | `stable` | `agreed` | Accounting app |

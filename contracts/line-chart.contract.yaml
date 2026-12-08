@@ -258,7 +258,7 @@ elements:
       clip-path: { value: inset(50%), assert: false }
       white-space: { value: nowrap, assert: false }
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: A few things over the same months
       text: "Spending on rent, tools and travel across a year. Each gets a line, and you can see which one is growing."
@@ -277,6 +277,8 @@ guidance:
   accessibility:
     element: "`<figure>` named by `label`. The drawing is hidden from screen readers; a hidden `<table>` holds the same numbers, a row per category."
     keyboard: "The plot takes focus. Left and right move between categories, Home and End go to the first and last, Escape hides the values."
+    name: "`label` names the figure. The plot is read as the label and how to use the arrows, and the values it shows are read out as they change."
+    focus: "No ring. Reaching the plot with the keyboard shows the crosshair and every value at the last category, and that's how you see it has focus. A click doesn't."
     colour: "The series colours are at least 4.9:1 on the dark page and 3.2:1 in light, and neighbours stay apart for red-green colour blindness. A line is never told apart by its colour alone: the Legend names it, the end labels name it when there are four or fewer, and the tooltip names every row."
     text: "Every label and number is in the text colours, never the series colour."
   content: "Short categories, like Jan or Q3. Give `format` so the axis and the tooltip read in the units people use, like €1,200. Name series for what they are (Rent, Tools), not their colour."
