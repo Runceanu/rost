@@ -10,7 +10,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
 | How it's built | 1318 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
 | Figma frame size | 235 | 6% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 176 | 4% | Plain on purpose, and the contract says why. |
+| No token, on purpose | 186 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 0 | 0% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
@@ -48,7 +48,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Figure](components/figure.md) | 10 | · | 6 | · | · | · |
 | [Floating effect](components/effect-floating.md) | 1 | · | · | · | · | · |
 | [Hero Media](components/hero-media.md) | 6 | · | 10 | 1 | · | · |
-| [Icon](components/icon.md) | 6 | · | 4 | 3 | 24 | · |
+| [Icon](components/icon.md) | 6 | · | 4 | 3 | 34 | · |
 | [IconButton](components/icon-button.md) | 87 | · | 39 | 2 | 6 | · |
 | [Illustration](components/illustration.md) | 5 | · | 6 | · | · | · |
 | [InlineBanner](components/inline-banner.md) | 48 | · | 38 | 3 | 8 | · |
@@ -210,7 +210,7 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [DropdownMenu](components/dropdown-menu.md), [Toast](components/toast.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside the plate. |
 | [Dropzone](components/dropzone.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` and 1 more, one per state | Composed from a token: the edge sits inside. |
 | [EmptyState](components/empty-state.md) | `body.max-width` | `320px` | About two lines of paragraph text. |
-| [Icon](components/icon.md) | `root.mask-image` | `url(./svg/arrow-down.svg)` and 23 more, one per state | The icon file, `assets/icons/arrow-down.svg`. |
+| [Icon](components/icon.md) | `root.mask-image` | `url(./svg/alarm.svg)` and 33 more, one per state | The icon file, `assets/icons/alarm.svg`. |
 | [Illustration](components/illustration.md) | `drawing.width` | `100%` | The drawing fills the 72px box. |
 | [Illustration](components/illustration.md) | `drawing.height` | `100%` | The drawing fills the 72px box. |
 | [Kbd](components/kbd.md), [Toolbar](components/toolbar.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |

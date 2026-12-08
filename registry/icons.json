@@ -42,13 +42,25 @@
       "nodeId": "93:457",
       "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=93-457"
     },
+    "circle-outline": {
+      "nodeId": "355:774",
+      "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=355-774"
+    },
     "clear": {
       "nodeId": "241:625",
       "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=241-625"
     },
+    "dashboard": {
+      "nodeId": "368:116",
+      "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=368-116"
+    },
     "desktop": {
       "nodeId": "168:1333",
       "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=168-1333"
+    },
+    "documents": {
+      "nodeId": "368:118",
+      "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=368-118"
     },
     "dot": {
       "nodeId": "93:718",
@@ -61,6 +73,10 @@
     "drag": {
       "nodeId": "201:13",
       "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=201-13"
+    },
+    "estimation": {
+      "nodeId": "368:117",
+      "url": "https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=368-117"
     },
     "hide": {
       "nodeId": "241:606",

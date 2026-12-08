@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react'
 import './icon.css'
 
-export const ICON_NAMES = ['arrow-down', 'arrow-down-left', 'arrow-left', 'arrow-right', 'arrow-up', 'chevron-down', 'chevron-left', 'chevron-right', 'chevron-up', 'circle-outline', 'desktop', 'dot', 'down-right', 'drag', 'lock', 'map-pin', 'minus', 'mobile', 'plus', 'scroll', 'search', 'star', 'up-left', 'up-right'] as const
+export const ICON_NAMES = ['alarm', 'arrow-down', 'arrow-down-left', 'arrow-left', 'arrow-right', 'arrow-up', 'chevron-down', 'chevron-left', 'chevron-right', 'chevron-up', 'circle-outline', 'clear', 'dashboard', 'desktop', 'documents', 'dot', 'down-right', 'drag', 'estimation', 'hide', 'lock', 'map-pin', 'minus', 'mobile', 'plus', 'positive', 'scroll', 'search', 'show', 'star', 'up-left', 'up-right', 'user', 'warning'] as const
 export type IconName = (typeof ICON_NAMES)[number]
 export type IconSize = 'medium' | 'small' | 'xsmall'
 

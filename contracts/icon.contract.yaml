@@ -4,7 +4,7 @@ id: icon
 name: Icon
 kind: component
 status: stable
-summary: One of Rost's 24 glyphs, 24px, in the colour of the text around it.
+summary: One of Rost's 34 glyphs, 24px, in the colour of the text around it.
 category: display
 related: [ icon-button, button, illustration ]
 source:
@@ -18,9 +18,9 @@ source:
 props:
   name:
     type: enum
-    values: [ arrow-down, arrow-down-left, arrow-left, arrow-right, arrow-up, chevron-down, chevron-left, chevron-right, chevron-up, circle-outline, desktop, dot, down-right, drag, lock, map-pin, minus, mobile, plus, scroll, search, star, up-left, up-right ]
+    values: [ alarm, arrow-down, arrow-down-left, arrow-left, arrow-right, arrow-up, chevron-down, chevron-left, chevron-right, chevron-up, circle-outline, clear, dashboard, desktop, documents, dot, down-right, drag, estimation, hide, lock, map-pin, minus, mobile, plus, positive, scroll, search, show, star, up-left, up-right, user, warning ]
     default: arrow-right
-    notes: "The file in `assets/icons/`, without `.svg`. Figma calls it `icons/<name>`. `circle-outline` is a file with no frame in Figma's set."
+    notes: "The file in `assets/icons/`, without `.svg`. Figma calls it `icons/<name>`."
   size:
     type: enum
     values: [ Medium, Small, XSmall ]
@@ -54,6 +54,10 @@ variants:
       root:
         width: { token: spacing/size/2xsmall, value: 16px }
         height: { token: spacing/size/2xsmall, value: 16px }
+  - when: { name: alarm }
+    elements:
+      root:
+        mask-image: { value: url(./svg/alarm.svg), untokenised: "The icon file, `assets/icons/alarm.svg`." }
   - when: { name: arrow-down }
     elements:
       root:
@@ -94,10 +98,22 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/circle-outline.svg), untokenised: "The icon file, `assets/icons/circle-outline.svg`." }
+  - when: { name: clear }
+    elements:
+      root:
+        mask-image: { value: url(./svg/clear.svg), untokenised: "The icon file, `assets/icons/clear.svg`." }
+  - when: { name: dashboard }
+    elements:
+      root:
+        mask-image: { value: url(./svg/dashboard.svg), untokenised: "The icon file, `assets/icons/dashboard.svg`." }
   - when: { name: desktop }
     elements:
       root:
         mask-image: { value: url(./svg/desktop.svg), untokenised: "The icon file, `assets/icons/desktop.svg`." }
+  - when: { name: documents }
+    elements:
+      root:
+        mask-image: { value: url(./svg/documents.svg), untokenised: "The icon file, `assets/icons/documents.svg`." }
   - when: { name: dot }
     elements:
       root:
@@ -110,6 +126,14 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/drag.svg), untokenised: "The icon file, `assets/icons/drag.svg`." }
+  - when: { name: estimation }
+    elements:
+      root:
+        mask-image: { value: url(./svg/estimation.svg), untokenised: "The icon file, `assets/icons/estimation.svg`." }
+  - when: { name: hide }
+    elements:
+      root:
+        mask-image: { value: url(./svg/hide.svg), untokenised: "The icon file, `assets/icons/hide.svg`." }
   - when: { name: lock }
     elements:
       root:
@@ -130,6 +154,10 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/plus.svg), untokenised: "The icon file, `assets/icons/plus.svg`." }
+  - when: { name: positive }
+    elements:
+      root:
+        mask-image: { value: url(./svg/positive.svg), untokenised: "The icon file, `assets/icons/positive.svg`." }
   - when: { name: scroll }
     elements:
       root:
@@ -138,6 +166,10 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/search.svg), untokenised: "The icon file, `assets/icons/search.svg`." }
+  - when: { name: show }
+    elements:
+      root:
+        mask-image: { value: url(./svg/show.svg), untokenised: "The icon file, `assets/icons/show.svg`." }
   - when: { name: star }
     elements:
       root:
@@ -150,6 +182,14 @@ variants:
     elements:
       root:
         mask-image: { value: url(./svg/up-right.svg), untokenised: "The icon file, `assets/icons/up-right.svg`." }
+  - when: { name: user }
+    elements:
+      root:
+        mask-image: { value: url(./svg/user.svg), untokenised: "The icon file, `assets/icons/user.svg`." }
+  - when: { name: warning }
+    elements:
+      root:
+        mask-image: { value: url(./svg/warning.svg), untokenised: "The icon file, `assets/icons/warning.svg`." }
 implementations:
   accounting-app:
     component: src/rost/icon/Icon.tsx

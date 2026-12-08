@@ -29,6 +29,10 @@
   height: var(--spacing-size-2xsmall);
 }
 
+.rost-icon.rost-icon--name-alarm {
+  mask-image: url(./svg/alarm.svg);
+}
+
 .rost-icon.rost-icon--name-arrow-down {
   mask-image: url(./svg/arrow-down.svg);
 }
@@ -69,8 +73,20 @@
   mask-image: url(./svg/circle-outline.svg);
 }
 
+.rost-icon.rost-icon--name-clear {
+  mask-image: url(./svg/clear.svg);
+}
+
+.rost-icon.rost-icon--name-dashboard {
+  mask-image: url(./svg/dashboard.svg);
+}
+
 .rost-icon.rost-icon--name-desktop {
   mask-image: url(./svg/desktop.svg);
+}
+
+.rost-icon.rost-icon--name-documents {
+  mask-image: url(./svg/documents.svg);
 }
 
 .rost-icon.rost-icon--name-dot {
@@ -83,6 +99,14 @@
 
 .rost-icon.rost-icon--name-drag {
   mask-image: url(./svg/drag.svg);
+}
+
+.rost-icon.rost-icon--name-estimation {
+  mask-image: url(./svg/estimation.svg);
+}
+
+.rost-icon.rost-icon--name-hide {
+  mask-image: url(./svg/hide.svg);
 }
 
 .rost-icon.rost-icon--name-lock {
@@ -105,12 +129,20 @@
   mask-image: url(./svg/plus.svg);
 }
 
+.rost-icon.rost-icon--name-positive {
+  mask-image: url(./svg/positive.svg);
+}
+
 .rost-icon.rost-icon--name-scroll {
   mask-image: url(./svg/scroll.svg);
 }
 
 .rost-icon.rost-icon--name-search {
   mask-image: url(./svg/search.svg);
+}
+
+.rost-icon.rost-icon--name-show {
+  mask-image: url(./svg/show.svg);
 }
 
 .rost-icon.rost-icon--name-star {
@@ -123,4 +155,12 @@
 
 .rost-icon.rost-icon--name-up-right {
   mask-image: url(./svg/up-right.svg);
+}
+
+.rost-icon.rost-icon--name-user {
+  mask-image: url(./svg/user.svg);
+}
+
+.rost-icon.rost-icon--name-warning {
+  mask-image: url(./svg/warning.svg);
 }

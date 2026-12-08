@@ -102,7 +102,18 @@
       { "nodeId": "765:13", "name": "icons/search", "width": 24, "height": 24 },
       { "nodeId": "765:17", "name": "icons/star", "width": 24, "height": 24 },
       { "nodeId": "208:84", "name": "icons/lock", "width": 24, "height": 24 },
-      { "nodeId": "1008:2", "name": "icons/map-pin", "width": 24, "height": 24 }
+      { "nodeId": "1008:2", "name": "icons/map-pin", "width": 24, "height": 24 },
+      { "nodeId": "205:713", "name": "icons/alarm", "width": 24, "height": 24 },
+      { "nodeId": "355:774", "name": "icons/circle-outline", "width": 24, "height": 24 },
+      { "nodeId": "241:625", "name": "icons/clear", "width": 24, "height": 24 },
+      { "nodeId": "368:116", "name": "icons/dashboard", "width": 24, "height": 24 },
+      { "nodeId": "368:118", "name": "icons/documents", "width": 24, "height": 24 },
+      { "nodeId": "368:117", "name": "icons/estimation", "width": 24, "height": 24 },
+      { "nodeId": "241:606", "name": "icons/hide", "width": 24, "height": 24 },
+      { "nodeId": "205:712", "name": "icons/positive", "width": 24, "height": 24 },
+      { "nodeId": "241:611", "name": "icons/show", "width": 24, "height": 24 },
+      { "nodeId": "238:169", "name": "icons/user", "width": 24, "height": 24 },
+      { "nodeId": "205:711", "name": "icons/warning", "width": 24, "height": 24 }
     ]
   },
   "icon-button": {
