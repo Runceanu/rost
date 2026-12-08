@@ -1,4 +1,4 @@
-// One registry item per built component and per block, plus `rost` (tokens, font, conform.ts).
+// One registry item per built component, per effect in code and per block, plus `rost` (tokens, font, conform.ts).
 //   npx @runceanu/rost add button
 import type { APIRoute } from 'astro'
 import { registryIds, blockIds, baseItem, componentItem, blockItem, json } from '../../lib/registry'

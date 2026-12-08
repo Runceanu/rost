@@ -12,6 +12,16 @@
 | Source | `portfolio-site/src/components/HeroBackdrop.jsx` · read 2026-10-19 · frozen 2026-10-20 |
 | Implemented in | Portfolio site (`src/components/HeroBackdrop.jsx`) |
 
+## Install
+
+It lands in `src/rost/effect-paper/`, with what it needs and its contract:
+
+```sh
+npx @runceanu/rost add effect-paper
+```
+
+Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of the app. More on this in [Install](../INSTALL.md).
+
 ## Anatomy
 
 - `sheet`: A canvas of dots behind the hero. A CSS mask shapes it: on the portfolio site that's a 1104px circle centred on the hero text (a 552px radial gradient, solid to 40%, gone by 92%). It's sized so the dot grid lines up with the content, not the container. When nothing's happening it costs one still frame, and with reduced motion you get the still sheet and none of what's below.

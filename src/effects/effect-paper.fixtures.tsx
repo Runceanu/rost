@@ -3,7 +3,7 @@
 export const fixtures = []
 
 /** What a caller writes. */
-export const usage = `import { mountPaper } from 'rost/effects/paper'
+export const usage = `import { mountPaper } from './rost/effect-paper/paper'
 
 const stop = mountPaper(canvas, { area: hero, buttons: hero.querySelectorAll('.rost-button'), sketches: true })`
 
