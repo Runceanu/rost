@@ -26,7 +26,7 @@ bin/        building CSS, tokens and docs, the visual test, copying into apps, a
 ## Using it
 
 ```bash
-npm run validate                 # schema, links between files, token names
+npm run validate                 # schema, links between files, token names and their values
 npm run docs                     # validate, then rebuild docs/
 npm run css -- thumbs            # write a component's CSS from its contract
 npm run test:visual -- thumbs    # render every variant and compare it with Figma's screenshot

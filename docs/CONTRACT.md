@@ -37,7 +37,7 @@ Most of this comes from Nathan Curtis ([component contracts and schemas](https:/
 2. **Write by hand only what can't be generated, and keep it in the same file.** A side file is a second truth, and second truths drift.
 3. **Same input, same output.** Reading Figma again when nothing changed gives an empty diff. If the diff isn't empty, something really changed.
 4. **States aren't props.** Hover, pressed and focus come from the browser, not from whoever uses the component. They get their own list.
-5. **Check it, don't describe it.** Every value carries its token name *and* what it resolves to. `npm run validate` checks the files, the conformance check reads the CSS.
+5. **Check it, don't describe it.** Every value carries its token name *and* what it resolves to. `npm run validate` checks the files, and that each value is what its token really gives (a colour, what it gives in dark). The conformance check reads the CSS.
 6. **Version the format.** It's `schemaVersion: 2`. If the shape changes, the version changes with it.
 
 ## What's in one
