@@ -12,7 +12,7 @@ const sample = (
 export const fixtures = [{ node: '744:3', name: 'sheet', element: <div style={{ width: 'fit-content', height: 360 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Sheet } from 'rost/components/sheet/Sheet'
+export const usage = `import { Sheet } from './rost/sheet/Sheet'
 
 <Sheet open={editing} onClose={() => setEditing(false)} title="Edit client"
   actions={<><Button variant="secondary" onClick={() => setEditing(false)}>Cancel</Button><Button onClick={save}>Save</Button></>}>

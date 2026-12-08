@@ -21,7 +21,7 @@ export const fixtures = VARIANTS.map(([state, checked, node]) => {
 })
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Switch } from 'rost/components/switch/Switch'
+export const usage = `import { Switch } from './rost/switch/Switch'
 
 <Switch aria-label="Email me receipts" checked={receipts} onCheckedChange={setReceipts} />
 

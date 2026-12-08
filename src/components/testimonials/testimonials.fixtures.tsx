@@ -29,7 +29,7 @@ export const fixtures = NODES.map(([state, expanded, node]) => {
 })
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Testimonials } from 'rost/components/testimonials/Testimonials'
+export const usage = `import { Testimonials } from './rost/testimonials/Testimonials'
 
 <Testimonials name="Client 1" jobDescription="Head of product" testimonial="He found the problem before we did.">
   <img src="/people/client-1.jpg" alt="" />

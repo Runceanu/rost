@@ -4,7 +4,7 @@ import { Tooltip } from './Tooltip'
 export const fixtures = [{ node: '138:276', name: 'tooltip', element: <Tooltip>label</Tooltip> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Tooltip } from 'rost/components/tooltip/Tooltip'
+export const usage = `import { Tooltip } from './rost/tooltip/Tooltip'
 
 <span className="has-tip" aria-describedby="tip-here">
   Work

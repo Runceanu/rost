@@ -10,7 +10,7 @@ export const fixtures = [{
 }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { ListRow } from 'rost/components/list-row/ListRow'
+export const usage = `import { ListRow } from './rost/list-row/ListRow'
 
 <ul>
   <ListRow leading={<Badge status="warning" size="medium">Tax</Badge>} description="Income tax, fourth quarter" trailing="€1,240">

@@ -10,7 +10,7 @@ export const fixtures = (['small', 'medium', 'large'] as const).map((size, i) =>
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Avatar } from 'rost/components/avatar/Avatar'
+export const usage = `import { Avatar } from './rost/avatar/Avatar'
 
 <Avatar name="Client One" />
 <Avatar name="Client One" src={photo} size="large" />`

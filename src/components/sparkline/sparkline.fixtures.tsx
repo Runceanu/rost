@@ -10,7 +10,7 @@ export const fixtures = (['neutral', 'positive', 'negative'] as const).map((tone
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Sparkline } from 'rost/components/sparkline/Sparkline'
+export const usage = `import { Sparkline } from './rost/sparkline/Sparkline'
 
 <Sparkline tone="positive" data={incomeByMonth} label="Income, last seven months, up to €12,000" />`
 

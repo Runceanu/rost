@@ -22,7 +22,7 @@ export const fixtures = VARIANTS.map(([status, size, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { InlineBanner } from 'rost/components/inline-banner/InlineBanner'
+export const usage = `import { InlineBanner } from './rost/inline-banner/InlineBanner'
 
 <InlineBanner status="positive">Saved just now</InlineBanner>
 <InlineBanner status="negative" size="small">Payment failed</InlineBanner>`

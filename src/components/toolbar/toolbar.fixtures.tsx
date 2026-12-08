@@ -15,7 +15,7 @@ const sample = (
 export const fixtures = [{ node: '746:135', name: 'toolbar', element: <div style={{ display: 'flex', width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Toolbar, ToolbarSeparator } from 'rost/components/toolbar/Toolbar'
+export const usage = `import { Toolbar, ToolbarSeparator } from './rost/toolbar/Toolbar'
 
 <Toolbar label="Preview">
   <IconButton variant="tertiary" aria-label="Back" icon={<Icon name="arrow-left" size="small" />} onClick={back} />

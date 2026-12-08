@@ -15,7 +15,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Disclosure } from 'rost/components/disclosure/Disclosure'
+export const usage = `import { Disclosure } from './rost/disclosure/Disclosure'
 
 <Disclosure summary="The SVG">
   <Code block>{svg}</Code>

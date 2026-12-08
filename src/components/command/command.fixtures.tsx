@@ -11,7 +11,7 @@ const sample = <Command preview groups={groups} />
 export const fixtures = [{ node: '758:10', name: 'command', element: <div style={{ width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Command } from 'rost/components/command/Command'
+export const usage = `import { Command } from './rost/command/Command'
 
 // Open it with ⌘K.
 useEffect(() => {

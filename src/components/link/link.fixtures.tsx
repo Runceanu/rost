@@ -17,7 +17,7 @@ export const fixtures = (['Default', 'Hover', 'Pressed', 'Focus'] as const).flat
 })))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Link } from 'rost/components/link/Link'
+export const usage = `import { Link } from './rost/link/Link'
 
 <p>Read the <Link href="/docs/contract/">contract guide</Link> first.</p>
 <Link href="https://github.com/Runceanu/rost" tone="quiet" external>GitHub</Link>`

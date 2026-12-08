@@ -23,7 +23,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { HeroMedia } from 'rost/components/hero-media/HeroMedia'
+export const usage = `import { HeroMedia } from './rost/hero-media/HeroMedia'
 
 <HeroMedia media={<div className="hero-art" />}>
   <h1>Creator first finance</h1>

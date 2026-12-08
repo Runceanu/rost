@@ -5,7 +5,7 @@ const sample = <Quote cite="Client 2, finance lead">We stopped chasing invoices.
 export const fixtures = [{ node: '748:37', name: 'quote', element: <div style={{ width: 400 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Quote } from 'rost/components/quote/Quote'
+export const usage = `import { Quote } from './rost/quote/Quote'
 
 <Quote cite="Client 2, finance lead">
   We stopped chasing invoices. The reminders do it, and they sound like us.

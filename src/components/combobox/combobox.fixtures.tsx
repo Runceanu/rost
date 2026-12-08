@@ -27,7 +27,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Combobox } from 'rost/components/combobox/Combobox'
+export const usage = `import { Combobox } from './rost/combobox/Combobox'
 
 <Combobox
   label="Client"

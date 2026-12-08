@@ -16,7 +16,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Tag } from 'rost/components/tags/Tag'
+export const usage = `import { Tag } from './rost/tags/Tag'
 
 <Tag>Fintech</Tag>
 <Tag href="/work?tag=fintech" aria-label="Projects tagged Fintech">Fintech</Tag>`

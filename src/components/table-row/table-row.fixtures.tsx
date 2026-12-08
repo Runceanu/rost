@@ -31,7 +31,7 @@ export const fixtures = NODES.map(([state, selected, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { TableRow } from 'rost/components/table-row/TableRow'
+export const usage = `import { TableRow } from './rost/table-row/TableRow'
 
 // A link: the header cell holds it, and the whole row is the target.
 <TableRow href={\`/payments/\${p.id}\`} selected={p.id === current}>

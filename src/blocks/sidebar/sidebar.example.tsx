@@ -12,7 +12,7 @@ export function Example() {
   )
 }
 
-export const usage = `import { Sidebar } from 'rost/blocks/sidebar/Sidebar'
+export const usage = `import { Sidebar } from './rost/sidebar/Sidebar'
 
 <Sidebar
   logo={<Logo />}

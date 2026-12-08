@@ -24,7 +24,7 @@ export const fixtures = VARIANTS.map(([state, checked, node]) => {
 })
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Radio } from 'rost/components/radio/Radio'
+export const usage = `import { Radio } from './rost/radio/Radio'
 
 <fieldset>
   <legend>How often do you invoice?</legend>

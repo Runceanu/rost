@@ -19,7 +19,7 @@ export function Example() {
   )
 }
 
-export const usage = `import { Login } from 'rost/blocks/login/Login'
+export const usage = `import { Login } from './rost/login/Login'
 
 <Login
   logo={<Logo />}

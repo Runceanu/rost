@@ -24,7 +24,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Banner } from 'rost/components/banner/Banner'
+export const usage = `import { Banner } from './rost/banner/Banner'
 
 <Banner
   status="negative"

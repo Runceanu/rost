@@ -24,7 +24,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { DateField } from 'rost/components/date-field/DateField'
+export const usage = `import { DateField } from './rost/date-field/DateField'
 
 <DateField label="Invoice date" value={date} onValueChange={setDate} max={new Date()} />
 

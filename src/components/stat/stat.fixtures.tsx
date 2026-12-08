@@ -10,7 +10,7 @@ export const fixtures = (['positive', 'negative', 'neutral'] as const).map((tone
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Stat } from 'rost/components/stat/Stat'
+export const usage = `import { Stat } from './rost/stat/Stat'
 
 <Stat label="Paid this month" value="€12,480" delta="Up 12% on October" tone="positive" />`
 

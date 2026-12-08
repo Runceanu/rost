@@ -12,7 +12,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Rating } from 'rost/components/rating/Rating'
+export const usage = `import { Rating } from './rost/rating/Rating'
 
 // A score to read
 <Rating value={4.5} />

@@ -15,7 +15,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Carousel } from 'rost/components/carousel/Carousel'
+export const usage = `import { Carousel } from './rost/carousel/Carousel'
 
 <Carousel href="/work/accounting" number="01" title="Accounting app" description="Bookkeeping that explains itself." />`
 

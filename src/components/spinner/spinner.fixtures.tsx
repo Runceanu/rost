@@ -11,7 +11,7 @@ export const fixtures = (['small', 'medium'] as const).map((size, i) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Spinner } from 'rost/components/spinner/Spinner'
+export const usage = `import { Spinner } from './rost/spinner/Spinner'
 
 <Spinner label="Syncing with the bank" />`
 

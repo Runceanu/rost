@@ -24,7 +24,7 @@ export const fixtures = VARIANTS.map(([status, size, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Badge } from 'rost/components/badge/Badge'
+export const usage = `import { Badge } from './rost/badge/Badge'
 
 <Badge status="negative">Overdue</Badge>
 <Badge status="positive" showIcon>Paid</Badge>

@@ -26,7 +26,7 @@ export const fixtures = VARIANTS.map(([state, checked, node, indeterminate = fal
 })
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Checkbox } from 'rost/components/checkbox/Checkbox'
+export const usage = `import { Checkbox } from './rost/checkbox/Checkbox'
 
 <Checkbox name="vat" checked={vat} onCheckedChange={setVat}>Include VAT</Checkbox>`
 

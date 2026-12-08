@@ -19,7 +19,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { SearchField } from 'rost/components/search-field/SearchField'
+export const usage = `import { SearchField } from './rost/search-field/SearchField'
 
 <SearchField
   label="Search invoices"

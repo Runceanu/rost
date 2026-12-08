@@ -11,7 +11,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Legend } from 'rost/components/legend/Legend'
+export const usage = `import { Legend } from './rost/legend/Legend'
 
 <Legend items={[{ label: 'Earlier months' }, { label: 'November', value: '€2,760', current: true }]} />
 

@@ -24,7 +24,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Select } from 'rost/components/select/Select'
+export const usage = `import { Select } from './rost/select/Select'
 
 <Select label="Currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
   <option value="eur">Euro</option>

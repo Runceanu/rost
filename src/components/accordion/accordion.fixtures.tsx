@@ -10,7 +10,7 @@ const items = ['What counts as an expense?', 'When is tax due?', 'Can I export m
 export const fixtures = [{ node: '745:29', name: 'accordion', element: <div style={{ width: 400 }}><Accordion items={items} /></div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Accordion } from 'rost/components/accordion/Accordion'
+export const usage = `import { Accordion } from './rost/accordion/Accordion'
 
 <Accordion items={[
   { summary: 'When is tax due?', content: <Text>By 25 May for the year before.</Text> },

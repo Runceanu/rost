@@ -30,7 +30,7 @@ export const fixtures = Object.entries(NODES).flatMap(([type, states]) =>
 ])
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Button } from 'rost/components/button/Button'
+export const usage = `import { Button } from './rost/button/Button'
 
 <Button>Get in touch</Button>
 <Button variant="secondary" href="/work">See the work</Button>

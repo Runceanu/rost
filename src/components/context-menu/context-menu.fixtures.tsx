@@ -17,8 +17,8 @@ const items = (
 export const fixtures = [{ node: '781:5', name: 'context-menu', element: <div style={{ width: 'fit-content' }}><ContextMenu preview label="Invoice actions" items={items}><span /></ContextMenu></div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { ContextMenu, MenuSeparator } from 'rost/components/context-menu/ContextMenu'
-import { MenuItem } from 'rost/components/menu-item/MenuItem'
+export const usage = `import { ContextMenu, MenuSeparator } from './rost/context-menu/ContextMenu'
+import { MenuItem } from './rost/menu-item/MenuItem'
 
 <ContextMenu
   label="Invoice actions"

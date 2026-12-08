@@ -11,7 +11,7 @@ const sample = (
 export const fixtures = [{ node: '745:6', name: 'fieldset', element: <div style={{ width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Fieldset } from 'rost/components/fieldset/Fieldset'
+export const usage = `import { Fieldset } from './rost/fieldset/Fieldset'
 
 <Fieldset legend="How often do you invoice?" help="You can change this later in Settings.">
   <Radio name="often" value="month" defaultChecked>Every month</Radio>

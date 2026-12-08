@@ -12,8 +12,8 @@ const sample = (
 export const fixtures = [{ node: '744:31', name: 'stepper', element: <div style={{ width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Stepper } from 'rost/components/stepper/Stepper'
-import { Step } from 'rost/components/step/Step'
+export const usage = `import { Stepper } from './rost/stepper/Stepper'
+import { Step } from './rost/step/Step'
 
 <Stepper>
   <Step status="done" number={1}>Details</Step>

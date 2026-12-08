@@ -5,7 +5,7 @@ const people = ['Client One', 'Second Client', 'Third Client', 'Fourth Client', 
 export const fixtures = [{ node: '744:48', name: 'avatar-group', element: <div style={{ display: 'flex', width: 'fit-content' }}><AvatarGroup people={people} /></div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { AvatarGroup } from 'rost/components/avatar-group/AvatarGroup'
+export const usage = `import { AvatarGroup } from './rost/avatar-group/AvatarGroup'
 
 <AvatarGroup people={team} max={3} />`
 

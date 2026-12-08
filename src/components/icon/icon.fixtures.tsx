@@ -30,7 +30,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Icon } from 'rost/components/icon/Icon'
+export const usage = `import { Icon } from './rost/icon/Icon'
 
 <Icon name="arrow-right" />
 <Icon name="chevron-down" size="small" />
