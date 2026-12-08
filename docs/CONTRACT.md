@@ -210,7 +210,7 @@ A variant passes when its size is exact and almost nothing differs. Figma and Ch
 ```ts
 import { readFileSync } from 'node:fs'
 import YAML from 'yaml'
-import { conform, forApp } from 'rost/conform'
+import { conform, forApp } from '@runceanu/rost/conform'
 
 const contract = forApp(YAML.parse(readFileSync('contracts/badge.contract.yaml', 'utf8')), 'accounting-app')
 expect(conform(contract, css, tokensCss)).toEqual([])
