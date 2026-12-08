@@ -6,7 +6,7 @@ const sample = <Calendar month={new Date(2026, 10, 1)} today={new Date(2026, 10,
 export const fixtures = [{ node: '750:34', name: 'calendar', element: <div style={{ display: 'flex', width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Calendar } from 'rost/components/calendar/Calendar'
+export const usage = `import { Calendar } from './rost/calendar/Calendar'
 
 <Calendar value={date} onValueChange={setDate} max={new Date()} />
 

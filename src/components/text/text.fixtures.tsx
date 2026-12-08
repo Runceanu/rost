@@ -20,7 +20,7 @@ export const fixtures = sample.map(([variant, as, words, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Text } from 'rost/components/text/Text'
+export const usage = `import { Text } from './rost/text/Text'
 
 <Text variant="eyebrow" as="span">Foundations</Text>
 <Text variant="display" as="h1">Tokens</Text>

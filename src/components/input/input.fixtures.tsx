@@ -34,7 +34,7 @@ export const fixtures = VARIANTS.map(([state, filled, selected, error, node]) =>
 ])
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Input } from 'rost/components/input/Input'
+export const usage = `import { Input } from './rost/input/Input'
 
 <Input label="Email address" type="email" supportive="We'll send the receipt here." />
 <Input label="Amount" error supportive="Use a number, like 1200." />`

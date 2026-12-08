@@ -11,7 +11,7 @@ const sample = (
 export const fixtures = [{ node: '738:35', name: 'dialog', element: <div style={{ width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Dialog } from 'rost/components/dialog/Dialog'
+export const usage = `import { Dialog } from './rost/dialog/Dialog'
 
 <Dialog
   open={asking}

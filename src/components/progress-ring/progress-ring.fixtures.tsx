@@ -9,7 +9,7 @@ export const fixtures = (['positive', 'warning', 'negative'] as const).map((tone
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { ProgressRing } from 'rost/components/progress-ring/ProgressRing'
+export const usage = `import { ProgressRing } from './rost/progress-ring/ProgressRing'
 
 <ProgressRing value={4550} max={7000} label="Tax set aside for 2026" />`
 

@@ -24,14 +24,14 @@ const svg = (path: string) => readRepo(path).replace(/ preserveAspectRatio="none
 const icons = ICON_NAMES.map((name) => ({
   name,
   figma: figmaIcon[name],
-  react: `import { Icon } from 'rost/components/icon/Icon'\n\n<Icon name="${name}" />`,
+  react: `import { Icon } from './rost/icon/Icon'\n\n<Icon name="${name}" />`,
   html: `<!-- with rost/components/icon/icon.css loaded -->\n<span class="rost-icon rost-icon--name-${name} rost-icon--size-medium" aria-hidden="true"></span>`,
   svg: svg(`assets/icons/${name}.svg`),
 }))
 const illustrations = ILLUSTRATION_NAMES.map((name) => ({
   name,
   figma: figmaIllo[name],
-  react: `import { Illustration } from 'rost/components/illustration/Illustration'\n\n<Illustration name="${name}" />`,
+  react: `import { Illustration } from './rost/illustration/Illustration'\n\n<Illustration name="${name}" />`,
   html: `<!-- with rost/components/illustration/illustration.css and the tokens loaded -->\n<span class="rost-illustration" aria-hidden="true">${DRAWINGS[name]}</span>`,
   svg: svg(`assets/illustrations/${name}.svg`),
 }))

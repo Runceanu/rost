@@ -33,7 +33,7 @@ export function Example() {
   )
 }
 
-export const usage = `import { Dashboard } from 'rost/blocks/dashboard/Dashboard'
+export const usage = `import { Dashboard } from './rost/dashboard/Dashboard'
 
 <Dashboard
   logo={<Logo />} name="Accounts" links={links}

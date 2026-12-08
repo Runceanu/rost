@@ -5,7 +5,7 @@ const items = [{ label: 'Clients', href: '#clients' }, { label: 'Client One', hr
 export const fixtures = [{ node: '742:29', name: 'breadcrumb', element: <div style={{ width: 'fit-content' }}><Breadcrumb items={items} /></div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Breadcrumb } from 'rost/components/breadcrumb/Breadcrumb'
+export const usage = `import { Breadcrumb } from './rost/breadcrumb/Breadcrumb'
 
 <Breadcrumb items={[
   { label: 'Clients', href: '/clients' },

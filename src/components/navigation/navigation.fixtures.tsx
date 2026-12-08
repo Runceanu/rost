@@ -37,9 +37,9 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Navigation } from 'rost/components/navigation/Navigation'
-import { ListItem } from 'rost/components/list-item/ListItem'
-import { Button } from 'rost/components/button/Button'
+export const usage = `import { Navigation } from './rost/navigation/Navigation'
+import { ListItem } from './rost/list-item/ListItem'
+import { Button } from './rost/button/Button'
 
 <Navigation aria-label="Main" logo={<Logo />} action={<Button variant="secondary">New invoice</Button>}>
   <ListItem href="/" selected aria-current="page" leading={<HomeIcon />}>Home</ListItem>

@@ -17,7 +17,7 @@ export const fixtures = VARIANTS.map(([side, disabled, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { SwitchField } from 'rost/components/switch-field/SwitchField'
+export const usage = `import { SwitchField } from './rost/switch-field/SwitchField'
 
 <SwitchField checked={receipts} onCheckedChange={setReceipts}>
   Email me receipts

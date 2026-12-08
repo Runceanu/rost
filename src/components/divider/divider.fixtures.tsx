@@ -6,7 +6,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Divider } from 'rost/components/divider/Divider'
+export const usage = `import { Divider } from './rost/divider/Divider'
 
 <Divider />`
 

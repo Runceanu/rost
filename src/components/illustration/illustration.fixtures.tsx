@@ -29,7 +29,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Illustration } from 'rost/components/illustration/Illustration'
+export const usage = `import { Illustration } from './rost/illustration/Illustration'
 
 <Illustration name="structured-system" />
 <Illustration name="timezones" label="Works across time zones" />`

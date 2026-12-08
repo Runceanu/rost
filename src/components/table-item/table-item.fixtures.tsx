@@ -29,7 +29,7 @@ export const fixtures = NODES.map(([header, numeric, node, sort]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { TableItem } from 'rost/components/table-item/TableItem'
+export const usage = `import { TableItem } from './rost/table-item/TableItem'
 
 <TableItem header="row" leading={<Badge status="warning">Income tax</Badge>} trailing={<Badge>estimate</Badge>} description="Instalment 2 of 3">
   15 Nov

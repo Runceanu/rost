@@ -12,7 +12,7 @@ const sample = (
 export const fixtures = [{ node: '741:84', name: 'placement=inline', element: <div style={{ width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { ToastStack } from 'rost/components/toast-stack/ToastStack'
+export const usage = `import { ToastStack } from './rost/toast-stack/ToastStack'
 
 <ToastStack>
   {toasts.map((t) => <Toast key={t.id} tone={t.tone} onClose={() => dismiss(t.id)}>{t.text}</Toast>)}

@@ -15,7 +15,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { NumberField } from 'rost/components/number-field/NumberField'
+export const usage = `import { NumberField } from './rost/number-field/NumberField'
 
 <NumberField label="Seats" value={seats} onValueChange={setSeats} min={1} max={50} />`
 

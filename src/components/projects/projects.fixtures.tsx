@@ -16,7 +16,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Projects } from 'rost/components/projects/Projects'
+export const usage = `import { Projects } from './rost/projects/Projects'
 
 <Projects href="/work/accounting" number="01" name="Accounting app" industry="Finance" kind="Product" period="2025" />
 <Projects locked number="02" name="Client 1" industry="Health" kind="Platform" period="2024" />`

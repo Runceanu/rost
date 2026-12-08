@@ -16,8 +16,8 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { ToggleGroup } from 'rost/components/toggle-group/ToggleGroup'
-import { Toggle } from 'rost/components/toggle/Toggle'
+export const usage = `import { ToggleGroup } from './rost/toggle-group/ToggleGroup'
+import { Toggle } from './rost/toggle/Toggle'
 
 <ToggleGroup label="Tax year">
   {years.map((y) => (

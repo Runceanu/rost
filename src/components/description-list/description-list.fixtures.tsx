@@ -9,7 +9,7 @@ const items = [
 export const fixtures = [{ node: '743:45', name: 'description-list', element: <div style={{ width: 400 }}><DescriptionList items={items} /></div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { DescriptionList } from 'rost/components/description-list/DescriptionList'
+export const usage = `import { DescriptionList } from './rost/description-list/DescriptionList'
 
 <DescriptionList items={[
   { term: 'Invoice', detail: '2026-014' },

@@ -14,7 +14,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Toast } from 'rost/components/toast/Toast'
+export const usage = `import { Toast } from './rost/toast/Toast'
 
 <Toast tone="positive" action={<Button variant="borderless" onClick={undo}>Undo</Button>}>
   Invoice sent

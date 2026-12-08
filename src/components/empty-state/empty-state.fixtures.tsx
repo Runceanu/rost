@@ -11,7 +11,7 @@ const sample = (
 export const fixtures = [{ node: '742:62', name: 'empty-state', element: <div style={{ width: 400 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { EmptyState } from 'rost/components/empty-state/EmptyState'
+export const usage = `import { EmptyState } from './rost/empty-state/EmptyState'
 
 <EmptyState
   illustration={<Illustration name="design-system" />}

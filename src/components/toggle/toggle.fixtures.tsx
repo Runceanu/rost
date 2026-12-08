@@ -32,7 +32,7 @@ fixtures.push(
 )
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Toggle } from 'rost/components/toggle/Toggle'
+export const usage = `import { Toggle } from './rost/toggle/Toggle'
 
 <Toggle selected aria-label="Show archived" />
 

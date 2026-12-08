@@ -21,8 +21,8 @@ const bar = (
 export const fixtures = [{ node: '448:56', name: 'tabs', element: <div style={{ display: 'inline-block' }}>{bar}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Tabs } from 'rost/components/tabs/Tabs'
-import { TabItem } from 'rost/components/tab-item/TabItem'
+export const usage = `import { Tabs } from './rost/tabs/Tabs'
+import { TabItem } from './rost/tab-item/TabItem'
 import { Text } from '../text/Text'
 
 <Tabs aria-label="Invoice">

@@ -12,7 +12,7 @@ export const fixtures = VARIANTS.map(([state, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Slider } from 'rost/components/slider/Slider'
+export const usage = `import { Slider } from './rost/slider/Slider'
 
 <Slider label="Share set aside for tax" value={share} valueText={\`\${share}%\`} onValueChange={setShare} />`
 

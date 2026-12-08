@@ -12,8 +12,8 @@ const sample = (
 export const fixtures = [{ node: '746:64', name: 'timeline', element: <div style={{ width: 320 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Timeline } from 'rost/components/timeline/Timeline'
-import { TimelineItem } from 'rost/components/timeline-item/TimelineItem'
+export const usage = `import { Timeline } from './rost/timeline/Timeline'
+import { TimelineItem } from './rost/timeline-item/TimelineItem'
 
 <Timeline aria-label="Invoice history">
   <TimelineItem current title="Paid" time="14 Nov, 09:12" dateTime="2026-11-14T09:12">

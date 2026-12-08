@@ -19,7 +19,7 @@ export const fixtures = (['filled', 'outlined'] as const).map((tone, i) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Card } from 'rost/components/card/Card'
+export const usage = `import { Card } from './rost/card/Card'
 
 <Card>
   <Text variant="label" tone="secondary">Tax set aside</Text>

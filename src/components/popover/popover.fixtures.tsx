@@ -10,7 +10,7 @@ const sample = (
 export const fixtures = [{ node: '738:48', name: 'popover', element: <div style={{ width: 'fit-content' }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Popover } from 'rost/components/popover/Popover'
+export const usage = `import { Popover } from './rost/popover/Popover'
 
 <button popovertarget="paid">Paid</button>
 <Popover id="paid">

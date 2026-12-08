@@ -11,7 +11,7 @@ const sample = <BarChart label="Income by month" data={data} current={5} />
 export const fixtures = [{ node: '749:23', name: 'bar-chart', element: <div style={{ width: 316 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { BarChart } from 'rost/components/bar-chart/BarChart'
+export const usage = `import { BarChart } from './rost/bar-chart/BarChart'
 
 <BarChart
   label="Income by month"

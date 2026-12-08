@@ -8,7 +8,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Skeleton } from 'rost/components/skeleton/Skeleton'
+export const usage = `import { Skeleton } from './rost/skeleton/Skeleton'
 
 <div aria-busy="true">
   <Skeleton shape="circle" />

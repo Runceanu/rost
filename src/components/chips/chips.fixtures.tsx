@@ -17,7 +17,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Chip } from 'rost/components/chips/Chip'
+export const usage = `import { Chip } from './rost/chips/Chip'
 
 <div role="group" aria-label="Filter by category">
   <Chip selected={filter === 'product'} onClick={() => setFilter('product')}>Product</Chip>

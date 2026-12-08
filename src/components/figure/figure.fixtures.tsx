@@ -10,7 +10,7 @@ const sample = (
 export const fixtures = [{ node: '748:28', name: 'figure', element: <div style={{ width: 320 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Figure } from 'rost/components/figure/Figure'
+export const usage = `import { Figure } from './rost/figure/Figure'
 
 <Figure caption="Payments come in faster after the reminder.">
   <img src={chart} alt="Days to payment, before and after the reminder" />

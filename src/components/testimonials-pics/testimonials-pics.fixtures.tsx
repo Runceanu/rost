@@ -21,7 +21,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { TestimonialPicture } from 'rost/components/testimonials-pics/TestimonialPicture'
+export const usage = `import { TestimonialPicture } from './rost/testimonials-pics/TestimonialPicture'
 
 <TestimonialPicture src="/people/client-1.jpg" alt="" />`
 

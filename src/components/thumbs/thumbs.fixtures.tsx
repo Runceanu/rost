@@ -19,7 +19,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Thumbs } from 'rost/components/thumbs/Thumbs'
+export const usage = `import { Thumbs } from './rost/thumbs/Thumbs'
 
 <Thumbs href="/work/accounting" number="01" name="Accounting app" industry="Finance" kind="Product" period="2025">
   <img src="/work/accounting.jpg" alt="" />

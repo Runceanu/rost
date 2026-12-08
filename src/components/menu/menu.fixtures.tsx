@@ -20,7 +20,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Menu } from 'rost/components/menu/Menu'
+export const usage = `import { Menu } from './rost/menu/Menu'
 
 <nav aria-label="Main">
   <Menu href="/work" title="Work" description="Products and case studies" aria-current="page" />

@@ -14,7 +14,7 @@ const sample = <LineChart label="Spending by category, Jun to Nov" categories={c
 export const fixtures = [{ node: '1011:4', name: 'line-chart', element: <div style={{ width: 480 }}>{sample}</div> }]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { LineChart } from 'rost/components/line-chart/LineChart'
+export const usage = `import { LineChart } from './rost/line-chart/LineChart'
 
 <LineChart
   label="Spending by category, Jun to Nov"

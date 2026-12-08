@@ -8,7 +8,7 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Code } from 'rost/components/code/Code'
+export const usage = `import { Code } from './rost/code/Code'
 
 <p>Pass <Code>tone="quiet"</Code> for a footer.</p>
 <Code block>{\`npm run deploy\`}</Code>

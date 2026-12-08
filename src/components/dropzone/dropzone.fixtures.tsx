@@ -14,7 +14,7 @@ export const fixtures = VARIANTS.map(([name, over, error, help, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Dropzone } from 'rost/components/dropzone/Dropzone'
+export const usage = `import { Dropzone } from './rost/dropzone/Dropzone'
 
 <Dropzone
   title="Drop a bank statement here"

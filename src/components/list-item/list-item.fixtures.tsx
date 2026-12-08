@@ -37,7 +37,7 @@ export const fixtures = NODES.map(([selected, state, node]) => ({
 })
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { ListItem } from 'rost/components/list-item/ListItem'
+export const usage = `import { ListItem } from './rost/list-item/ListItem'
 
 <ListItem href="/invoices" selected aria-current="page" leading={<InvoiceIcon />}>Invoices</ListItem>
 <ListItem href="/clients" description="12 active" badge action={<ChevronRight />}>Clients</ListItem>`

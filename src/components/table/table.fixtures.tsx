@@ -34,10 +34,10 @@ export const fixtures = [
 ]
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Table } from 'rost/components/table/Table'
-import { TableRow } from 'rost/components/table-row/TableRow'
-import { TableItem } from 'rost/components/table-item/TableItem'
-import { Checkbox } from 'rost/components/checkbox/Checkbox'
+export const usage = `import { Table } from './rost/table/Table'
+import { TableRow } from './rost/table-row/TableRow'
+import { TableItem } from './rost/table-item/TableItem'
+import { Checkbox } from './rost/checkbox/Checkbox'
 
 <Table caption="What to pay, and when">
   {payments.map((p) => (

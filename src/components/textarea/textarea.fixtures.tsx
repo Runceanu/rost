@@ -31,7 +31,7 @@ export const fixtures = VARIANTS.map(([state, selected, error, node]) => ({
 ])
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Textarea } from 'rost/components/textarea/Textarea'
+export const usage = `import { Textarea } from './rost/textarea/Textarea'
 
 <Textarea label="Note" supportive="Only you see this." />
 <Textarea label="Note" error supportive="Keep it under 500 characters." />`

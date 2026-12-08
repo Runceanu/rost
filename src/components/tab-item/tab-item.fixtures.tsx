@@ -18,8 +18,8 @@ export const fixtures = NODES.map(([selected, state, node]) => ({
 }))
 
 /** What a caller writes. Shown on the component's page. */
-export const usage = `import { Tabs } from 'rost/components/tabs/Tabs'
-import { TabItem } from 'rost/components/tab-item/TabItem'
+export const usage = `import { Tabs } from './rost/tabs/Tabs'
+import { TabItem } from './rost/tab-item/TabItem'
 
 <Tabs aria-label="Invoice">
   <TabItem selected aria-controls="panel-details">Details</TabItem>
