@@ -1254,6 +1254,13 @@
       "file": "208-84.png",
       "width": 24,
       "height": 24
+    },
+    {
+      "nodeId": "1008:2",
+      "name": "icons/map-pin",
+      "file": "1008-2.png",
+      "width": 24,
+      "height": 24
     }
   ],
   "testimonials-pics": [
