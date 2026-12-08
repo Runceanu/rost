@@ -41,7 +41,7 @@ function page(e) {
   if (problems.length) lines.push('## Not right yet', '', ...problems.map((p) => `- ${p}`), '')
 
   // Built components are in the registry on rost.build.
-  if (existsSync(new URL(`../src/components/${e.id}/`, import.meta.url))) lines.push(
+  if (existsSync(new URL(`../src/components/${e.id}/`, import.meta.url)) || (e.id.startsWith('effect-') && existsSync(new URL(`../src/effects/${e.id.slice(7)}.ts`, import.meta.url)))) lines.push(
     '## Install', '',
     `It lands in \`src/rost/${e.id}/\`, with what it needs and its contract:`, '',
     '```sh', `npx rost-build add ${e.id}`, '```', '',

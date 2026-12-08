@@ -112,12 +112,43 @@ export function blockItem(repo, id, base = `${SITE}/r`) {
   }
 }
 
+/**
+ * The effects that are in code: a contract `effect-<name>` with a
+ * `src/effects/<name>.ts` beside it. Only Paper so far. The others are CSS
+ * values that live in tokens.css already.
+ */
+export function effectIds(repo) {
+  return readdirSync(join(repo, 'contracts'))
+    .map((f) => f.match(/^(effect-[\w-]+)\.contract\.yaml$/)?.[1])
+    .filter((id) => id && existsSync(join(repo, 'src/effects', `${id.slice(7)}.ts`)))
+    .sort()
+}
+
+/** One effect as a registry item: its script and its contract, in src/rost/<id>/. */
+export function effectItem(repo, id, base = `${SITE}/r`) {
+  const name = `${id.slice(7)}.ts`
+  const contract = readFileSync(join(repo, 'contracts', `${id}.contract.yaml`), 'utf8')
+  const c = YAML.parse(contract)
+  return {
+    name: id,
+    type: 'registry:lib',
+    title: c.name ?? id,
+    description: String(c.summary ?? '').trim().replace(/\s+/g, ' '),
+    docs: `${SITE}/components/${id}/`,
+    registryDependencies: [`${base}/rost.json`],
+    files: [
+      file(`rost/${id}/${name}`, `src/rost/${id}/${name}`, readFileSync(join(repo, 'src/effects', name), 'utf8')),
+      file(`contracts/${id}.contract.yaml`, `contracts/rost/${id}.contract.yaml`, contract),
+    ],
+  }
+}
+
 /** The index at /r/registry.json: every item, without its files. */
 export function registryIndex(repo, base = `${SITE}/r`) {
   const strip = ({ $schema, files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })
   return {
     name: 'rost',
     homepage: SITE,
-    items: [strip(baseItem(repo)), ...builtIds(repo).map((id) => strip(componentItem(repo, id, base))), ...blocks(repo).map((b) => strip(blockItem(repo, b.id, base)))],
+    items: [strip(baseItem(repo)), ...builtIds(repo).map((id) => strip(componentItem(repo, id, base))), ...effectIds(repo).map((id) => strip(effectItem(repo, id, base))), ...blocks(repo).map((b) => strip(blockItem(repo, b.id, base)))],
   }
 }

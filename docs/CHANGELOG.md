@@ -6,6 +6,7 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 
 ## 2026-12-08
 
+- **Paper installs like a component.** `npx rost-build add effect-paper` copies the dot sheet's script and its contract into `src/rost/effect-paper/`. Until now it was the one thing on rost.build with code you couldn't get, and its example imported from a path that didn't exist. Any effect with a script in `src/effects/` goes into the registry the same way. Paper is the only one with a script; the other four are values in `tokens.css`.
 - **The npm package is `rost-build`.** npm refused plain `rost` when I went to publish: too close to `st`, `jest` and a few others. So it lives under my name. The command inside is still `rost`, which means `npx rost-build add button` and `npx rost-build list`. Imports change with it: `rost-build/tokens.css` instead of `rost/tokens.css`. It's published, version 0.1.0, and every install line in the docs, on rost.build and in the skill uses it now. `npx github:Runceanu/rost` still works.
 - **The code examples import from your copy.** Every component's and block's Code tab said `from 'rost/components/...'`, a path that never existed: not in the package, and not where `add` puts the files. They say `from './rost/accordion/Accordion'` now, the folder `add` copies into, which is what the skill already told agents. The conformance example in [Checking an app](CONTRACT.md#checking-an-app) imports `./rost/conform` the same way. The roadmap's charts row lost its "still to do", since LineChart is that chart.
 
