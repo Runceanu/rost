@@ -40,7 +40,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 ## When not to use
 
-- **Something to click.** A whole card that's a link. That's **Thumbs**, which has hover, press and focus.
+- **Something to click.** A whole card that's a link. That's **LinkCard**, with a photo and facts, or **Thumbs** for a project in a portfolio. Both have hover, press and focus.
 - **Rows of data.** Rows you compare. That's **Table**.
 - **Cards in cards.** One card inside another. Use spacing and a heading instead.
 

@@ -6,11 +6,11 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2524 | 59% | Uses a token, and the check tests it. |
+| Has a token | 2616 | 59% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How it's built | 1318 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
-| Figma frame size | 235 | 6% | A root size that is just the Figma frame. Written down, not checked. |
-| No token, on purpose | 186 | 4% | Plain on purpose, and the contract says why. |
+| How it's built | 1409 | 32% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
+| Figma frame size | 256 | 6% | A root size that is just the Figma frame. Written down, not checked. |
+| No token, on purpose | 190 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 0 | 0% | No token and no reason. Each one needs a decision from me. |
 
 ## By contract
@@ -55,8 +55,10 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Input](components/input.md) | 155 | · | 55 | 3 | 4 | · |
 | [Kbd](components/kbd.md) | 13 | · | 5 | · | 1 | · |
 | [Legend](components/legend.md) | 57 | · | 24 | 1 | · | · |
+| [Lightbox](components/lightbox.md) | 36 | · | 47 | 11 | 2 | · |
 | [LineChart](components/line-chart.md) | 69 | · | 46 | 17 | · | · |
 | [Link](components/link.md) | 12 | · | 8 | 6 | 1 | · |
+| [LinkCard](components/link-card.md) | 56 | · | 44 | 10 | 2 | · |
 | [ListItem](components/list-item.md) | 99 | · | 43 | 4 | 2 | · |
 | [ListRow](components/list-row.md) | 16 | · | 14 | 2 | · | · |
 | [Lock frame effect](components/effect-lock-frame.md) | 1 | · | · | · | · | · |
@@ -132,8 +134,9 @@ The ring sits `spacing/gap/2xsmall` outside the element, so its inset is that to
 
 | Where | Part | Value |
 |---|---|---|
-| [Button](components/button.md), [Carousel](components/carousel.md), [Checkbox](components/checkbox.md), [Chip](components/chips.md), [Combobox](components/combobox.md), [DateField](components/date-field.md), [IconButton](components/icon-button.md), [Input](components/input.md), [NumberField](components/number-field.md), [Projects](components/projects.md), [Radio](components/radio.md), [Rating](components/rating.md), [SearchField](components/search-field.md), [Select](components/select.md), [Slider](components/slider.md), [Switch](components/switch.md), [Tag](components/tags.md), [Testimonials](components/testimonials.md), [Textarea](components/textarea.md), [Thumbs](components/thumbs.md), [Toggle](components/toggle.md) | `focus-ring.inset` | `calc(-1 * var(--spacing-gap-2xsmall))` |
+| [Button](components/button.md), [Carousel](components/carousel.md), [Checkbox](components/checkbox.md), [Chip](components/chips.md), [Combobox](components/combobox.md), [DateField](components/date-field.md), [IconButton](components/icon-button.md), [Input](components/input.md), [LinkCard](components/link-card.md), [NumberField](components/number-field.md), [Projects](components/projects.md), [Radio](components/radio.md), [Rating](components/rating.md), [SearchField](components/search-field.md), [Select](components/select.md), [Slider](components/slider.md), [Switch](components/switch.md), [Tag](components/tags.md), [Testimonials](components/testimonials.md), [Textarea](components/textarea.md), [Thumbs](components/thumbs.md), [Toggle](components/toggle.md) | `focus-ring.inset` | `calc(-1 * var(--spacing-gap-2xsmall))` |
 | [Carousel](components/carousel.md), [Thumbs](components/thumbs.md) | `focus-ring.border-radius` | `calc(var(--spacing-radius-xlarge) + var(--spacing-gap-2xsmall))` |
+| [LinkCard](components/link-card.md) | `focus-ring.border-radius` | `calc(var(--spacing-radius-large) + var(--spacing-gap-2xsmall))` |
 | [Menu](components/menu.md) | `focus-ring.inset` | `var(--spacing-gap-medium-large) calc(-1 * var(--spacing-gap-2xsmall))` |
 
 ### Colours at an opacity
@@ -143,6 +146,7 @@ A colour token at an opacity token. A token can't hold both, so `color-mix()` pu
 | Where | Part | Value |
 |---|---|---|
 | [Carousel](components/carousel.md) | `background.background` | `color-mix(in srgb, var(--carousel-background) calc(var(--opacity-medium) * 100%), transparent)` |
+| [LinkCard](components/link-card.md) | `count.background` | `color-mix(in srgb, var(--link-card-count-background) calc(var(--opacity-hard) * 100%), transparent)` |
 | [Navigation](components/navigation.md) | `background.background` | `color-mix(in srgb, var(--non-interactive-background-primary) 48%, transparent)` |
 | [Thumbs](components/thumbs.md) | `shadow.background` | `linear-gradient(to bottom, transparent, var(--thumbs-shade))` |
 | [Thumbs](components/thumbs.md) | `content.background` | `color-mix(in srgb, var(--thumbs-panel) calc(var(--opacity-medium) * 100%), transparent)` |
@@ -214,6 +218,10 @@ Sizes and offsets that belong to one component, at a number no size token has.
 | [Illustration](components/illustration.md) | `drawing.width` | `100%` | The drawing fills the 72px box. |
 | [Illustration](components/illustration.md) | `drawing.height` | `100%` | The drawing fills the 72px box. |
 | [Kbd](components/kbd.md), [Toolbar](components/toolbar.md) | `root.outline-offset` | `calc(-1 * var(--spacing-outline-small))` | Composed from a token: the edge sits inside. |
+| [Lightbox](components/lightbox.md) | `root.width` | `100%` | The whole screen. The margin is the panel's padding. |
+| [Lightbox](components/lightbox.md) | `root.height` | `100%` | The whole screen. |
+| [Lightbox](components/lightbox.md) | `strip.max-width` | `calc(100% + 2 * var(--spacing-gap-2xsmall))` | Composed from a token: the full width, plus the padding the margin takes back. |
+| [Lightbox](components/lightbox.md) | `strip.margin` | `calc(-1 * var(--spacing-gap-2xsmall))` | Composed from a token: takes back the padding. |
 | [LineChart](components/line-chart.md) | `tooltip.min-width` | `120px` | Wide enough that the values don't jump about as you move. It's a floor, not a size. |
 | [Link](components/link.md) | `root.text-underline-offset` | `0.2em` | Follows the text's size, so it's in em, not a space token. |
 | [ListItem](components/list-item.md) | `root.width` | `100%` | As wide as its list. Figma's sample is 208px. |
@@ -282,7 +290,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 940 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 958 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -443,4 +451,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1443** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1443** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1461** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1461** of them. `npm run tokens` builds it from that read, so they can't come apart.

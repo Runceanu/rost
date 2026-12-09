@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=../schema/component-contract.schema.json
+schemaVersion: 2
+id: link-card
+name: LinkCard
+kind: component
+status: review
+summary: "One thing in a list you browse and open, like a property: an optional photo on top, its name and price, two lines of text and a row of short facts. The whole card is one link."
+category: display
+related: [ card, thumbs, list-item, badge, lightbox ]
+source:
+  tool: figma
+  fileKey: 1Zy0wiWKXQAvsfDBX3KR0d
+  nodeId: "1018:143"
+  url: https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=1018-143
+  extractedAt: "2026-12-09"
+  extractedBy: hand
+  frozenAt: "2026-12-09"
+props:
+  title: { type: slot, required: true, notes: "The thing's name, like the place. It names the link." }
+  href: { type: string, notes: "Where it goes. With it the card is an `<a>`; without it, a `<button>` that calls `onClick`. `as=\"span\"` draws it without either, for a preview inside something that's already a link." }
+  value: { type: slot, notes: "A short figure at the end of the title row, like the price." }
+  leading: { type: slot, notes: "Something small before the name: a score, or a Badge." }
+  text: { type: slot, notes: "A line or two about it. Cut at two lines." }
+  facts: { type: node, notes: "Short facts, as a list: `['180 m²', '4,000 m² land', '25 min to town']`." }
+  badge: { type: slot, notes: "A Badge at the end of the facts, for a status." }
+  picture: { type: string, notes: "A photo's address. It sits on top at 16:9, cropped to fit. Left out, the card starts with the title." }
+  count: { type: slot, notes: "A small label over the photo, like 24 photos." }
+  selected: { type: boolean, default: false, notes: "The one that's showing somewhere else, like on a map beside the list. Figma's `state=Selected`." }
+states: [ Default, Hover, Pressed, Focus, Selected ]
+elements:
+  root:
+    notes: "An `<a>` or a `<button>`, the whole card. A column: the photo, then the words. It takes the width of its column."
+    styles:
+      position: { value: relative, assert: false }
+      display: { value: flex, assert: false }
+      flex-direction: { value: column, assert: false }
+      width: { value: 384px, assert: false, notes: "Just the size of the Figma frame. In a list it's the list's width, in a column the screen's, less its margins." }
+      padding: { token: spacing/gap/none, value: 0px }
+      border: { value: none, assert: false }
+      border-radius: { token: spacing/radius/large, value: 16px }
+      background: { token: link-card/background, value: "#171717" }
+      text-align: { value: start, assert: false }
+      text-decoration: { value: none, assert: false, notes: "It's a link. The whole card is the target." }
+      color: { value: inherit, assert: false }
+      font: { value: inherit, assert: false }
+      cursor: { value: pointer, assert: false }
+      outline: { value: none, assert: false, notes: "The focus ring is its own part, drawn as Figma draws it." }
+  picture:
+    optional: true
+    notes: "The photo's box, 16:9, with the card's top corners. Grey until the photo loads."
+    styles:
+      position: { value: relative, assert: false }
+      aspect-ratio: { value: 16 / 9, assert: false }
+      overflow: { value: hidden, assert: false }
+      background: { token: link-card/picture, value: "#3a3a3a" }
+      border-top-left-radius: { token: spacing/radius/large, value: 16px }
+      border-top-right-radius: { token: spacing/radius/large, value: 16px }
+  image:
+    optional: true
+    notes: "The photo, filling its box and cropped to fit. Its `alt` is empty: the card's name already says what it is."
+    styles:
+      display: { value: block, assert: false }
+      width: { value: 100%, assert: false }
+      height: { value: 100%, assert: false }
+      object-fit: { value: cover, assert: false }
+  count:
+    optional: true
+    notes: "A pill 8px in from the photo's bottom right corner: the page colour at 72%, label type, medium."
+    styles:
+      position: { value: absolute, assert: false }
+      right: { token: spacing/gap/small, value: 8px }
+      bottom: { token: spacing/gap/small, value: 8px }
+      padding-top: { token: spacing/gap/2xsmall, value: 4px }
+      padding-bottom: { token: spacing/gap/2xsmall, value: 4px }
+      padding-left: { token: spacing/gap/small, value: 8px }
+      padding-right: { token: spacing/gap/small, value: 8px }
+      border-radius: { token: spacing/radius/full, value: 10000px }
+      background: { value: "color-mix(in srgb, var(--link-card-count-background) calc(var(--opacity-hard) * 100%), transparent)", untokenised: "Composed from tokens: the page colour at opacity/hard, so it reads on any photo." }
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/medium, value: "500" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: link-card/count/label, value: "#ededed" }
+  body:
+    notes: "The words, 16px in and 8px apart."
+    styles:
+      display: { value: flex, assert: false }
+      flex-direction: { value: column, assert: false }
+      padding: { token: spacing/gap/medium, value: 16px }
+      gap: { token: spacing/gap/small, value: 8px }
+  title-row:
+    notes: "What comes first, the name, the value: in a row, 8px apart."
+    styles:
+      display: { value: flex, assert: false }
+      align-items: { value: center }
+      gap: { token: spacing/gap/small, value: 8px }
+  leading:
+    optional: true
+    notes: "Holds a score or a Badge before the name."
+    styles:
+      display: { value: flex, assert: false }
+      flex-shrink: { value: "0", assert: false }
+  name:
+    notes: "The name, body type, medium, underlined like a link. One line; a long one ends in an ellipsis."
+    styles:
+      flex: { value: 1 1 0, assert: false }
+      min-width: { value: "0", assert: false }
+      overflow: { value: hidden, assert: false }
+      white-space: { value: nowrap, assert: false }
+      text-overflow: { value: ellipsis, assert: false }
+      text-decoration: { value: underline, assert: false }
+      text-decoration-thickness: { token: spacing/outline/small, value: 1px }
+      text-underline-offset: { token: spacing/outline/medium, value: 2px, notes: "Set in Figma too, so the line lands on the same pixel in both." }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/body/font-weight/medium, value: "500" }
+      font-size: { token: typography/body/font-size, value: 16px }
+      line-height: { token: typography/body/line-height, value: 22px }
+      letter-spacing: { token: typography/body/letter-spacing, value: 0px }
+      color: { token: link-card/title, value: "#ededed" }
+  value:
+    optional: true
+    notes: "The figure at the end, like the price, in the same type as the name."
+    styles:
+      flex-shrink: { value: "0", assert: false }
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/body/font-weight/medium, value: "500" }
+      font-size: { token: typography/body/font-size, value: 16px }
+      line-height: { token: typography/body/line-height, value: 22px }
+      letter-spacing: { token: typography/body/letter-spacing, value: 0px }
+      color: { token: link-card/value, value: "#ededed" }
+  text:
+    optional: true
+    notes: "A line or two in paragraph type, cut at two lines with an ellipsis."
+    styles:
+      display: { value: -webkit-box, assert: false }
+      -webkit-box-orient: { value: vertical, assert: false }
+      -webkit-line-clamp: { value: "2", assert: false }
+      overflow: { value: hidden, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/paragraph/font-weight/regular, value: "400" }
+      font-size: { token: typography/paragraph/font-size, value: 14px }
+      line-height: { token: typography/paragraph/line-height, value: 20px }
+      letter-spacing: { token: typography/paragraph/letter-spacing, value: 0px }
+      color: { token: link-card/text, value: "#d3d9d5" }
+  facts:
+    optional: true
+    notes: "The facts and the Badge in a row, 12px apart. It wraps when they don't fit."
+    styles:
+      display: { value: flex, assert: false }
+      flex-wrap: { value: wrap, assert: false }
+      align-items: { value: center }
+      gap: { token: spacing/gap/small-medium, value: 12px }
+  fact:
+    optional: true
+    notes: "One short fact in label type, the tertiary grey."
+    styles:
+      white-space: { value: nowrap, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/label/font-weight/regular, value: "400" }
+      font-size: { token: typography/label/font-size, value: 12px }
+      line-height: { token: typography/label/line-height, value: 14px }
+      letter-spacing: { token: typography/label/letter-spacing, value: 0px }
+      color: { token: link-card/fact, value: "#999999" }
+  edge:
+    notes: "The selected card's 2px edge, inside it, in the brand green. Drawn on top of the photo."
+    styles:
+      display: { value: none, assert: false }
+      position: { value: absolute, assert: false }
+      inset: { value: "0", assert: false }
+      border-style: { value: solid, assert: false }
+      border-width: { token: spacing/outline/medium, value: 2px }
+      border-color: { token: link-card/selected/edge, value: "#00d669" }
+      border-radius: { token: spacing/radius/large, value: 16px }
+      pointer-events: { value: none, assert: false }
+  focus-ring:
+    notes: "A 2px ring, 4px outside the card."
+    styles:
+      display: { value: none, assert: false }
+      position: { value: absolute, assert: false }
+      inset: { value: "calc(-1 * var(--spacing-gap-2xsmall))", untokenised: "Composed from a token: the ring sits spacing/gap/2xsmall outside the card." }
+      border-style: { value: solid, assert: false }
+      border-width: { token: spacing/outline/medium, value: 2px }
+      border-color: { token: link-card/focus-ring, value: "#999999" }
+      border-radius: { value: "calc(var(--spacing-radius-large) + var(--spacing-gap-2xsmall))", untokenised: "Composed from tokens: the card's spacing/radius/large plus the ring's spacing/gap/2xsmall." }
+      pointer-events: { value: none, assert: false }
+variants:
+  - when: { state: Default }
+    figmaNode: "1018:3"
+  - when: { state: Hover }
+    figmaNode: "1018:34"
+    elements:
+      root:
+        background: { token: link-card/hover/background, value: "#282828" }
+  - when: { state: Pressed }
+    figmaNode: "1018:61"
+    elements:
+      root:
+        background: { token: link-card/pressed/background, value: "#3a3a3a" }
+  - when: { state: Focus }
+    figmaNode: "1018:88"
+    elements:
+      focus-ring:
+        display: { value: block, assert: false }
+  - when: { state: Selected }
+    figmaNode: "1018:116"
+    elements:
+      edge:
+        display: { value: block, assert: false }
+guidance:
+  status: proposed
+  use:
+    - title: Things to browse and open
+      text: "Properties for sale, each with a photo, a place, a price and a few facts. The card opens the thing's own page."
+    - title: Beside a map
+      text: "A list next to a map, where `selected` marks the one the map is showing. In a column on a phone, where a table doesn't fit."
+  avoid:
+    - title: Rows to compare
+      text: "When people read across, price against price. That's **Table**."
+    - title: A project in a portfolio
+      text: "A big picture with a name on it. That's **Thumbs**."
+    - title: One line to pick
+      text: "A short row with no photo. That's **ListItem**."
+    - title: Links inside the card
+      text: "The card is one link. A second link or button inside it can't be reached properly. Put it on the thing's page."
+  behaviour: |-
+    The whole card goes to one place. With `href` it's a link, without it a button. Hover and press lift the grey a step; focus draws a ring 4px outside. `selected` draws a green edge inside, for the card whose pin is showing on a map. The photo is cropped to 16:9 to keep a list even; to see it whole, open the thing's page. The name stays on one line and the text stops at two. The facts wrap when the card is narrow.
+  accessibility:
+    element: "`<a>` with `href`, or `<button>`. Everything inside is plain text, never another link or button."
+    name: "The name. The value, the text and the facts are its description (`aria-describedby`), so a screen reader says the name first and doesn't read the whole card as one long label."
+    keyboard: "Tab reaches the card. Enter opens it, and so does Space when it's a button."
+    focus: "A 2px ring, 4px outside the card, on `:focus-visible`."
+    colour: "The name and value are 15:1 on the card in dark, the facts 6.3:1. While it is pressed the facts drop to 4:1, for as long as the press lasts. The selected edge is 9:1 against the card in dark and 5.4:1 in light. Selected isn't only the edge, though: it sets `aria-current`, and the map beside it shows the same thing."
+  content: "Name it the way people look for it, like the village. Keep facts short and in the same order on every card: size, land, distance. The value is one figure, with its unit."

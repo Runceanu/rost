@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=../schema/component-contract.schema.json
+schemaVersion: 2
+id: lightbox
+name: Lightbox
+kind: component
+status: review
+summary: "Photos full screen, one at a time, over everything. Previous and next, a count like 3 of 12, an optional caption and a strip of thumbnails to jump with. The picture is always whole, never cropped."
+category: surfaces
+related: [ dialog, figure, icon-button, thumbs ]
+source:
+  tool: figma
+  fileKey: 1Zy0wiWKXQAvsfDBX3KR0d
+  nodeId: "1017:3"
+  url: https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=1017-3
+  extractedAt: "2026-12-09"
+  extractedBy: hand
+  frozenAt: "2026-12-09"
+props:
+  open: { type: boolean, default: false, notes: "Shows it over everything, with `showModal()`. The page behind can't be reached until it closes." }
+  photos: { type: node, required: true, notes: "`{ src, alt, caption?, thumb? }`, in order. `alt` says what's in the photo. `thumb` is a smaller file for the strip; `src` by default." }
+  index: { type: number, default: 0, notes: "The photo it opens on, counted from 0. Usually the one that was clicked." }
+  label: { type: string, required: true, notes: "What the photos are of, like Photos of the farmhouse. Its accessible name." }
+  onIndexChange: { type: node, notes: "`(index) => void`, when it moves to another photo." }
+  onClose: { type: node, notes: "`() => void`, when it closes, by Escape, Close or otherwise." }
+elements:
+  root:
+    notes: "The browser's `<dialog>`, as big as the screen, in the page's own colour. The browser puts it above everything and keeps the page behind out of reach."
+    styles:
+      width: { value: 100%, untokenised: "The whole screen. The margin is the panel's padding." }
+      height: { value: 100%, untokenised: "The whole screen." }
+      max-width: { value: none, assert: false }
+      max-height: { value: none, assert: false }
+      margin: { token: spacing/gap/none, value: 0px }
+      padding: { token: spacing/gap/none, value: 0px }
+      border: { value: none, assert: false }
+      overflow: { value: hidden, assert: false }
+      color: { value: inherit, assert: false }
+      background: { token: lightbox/backdrop, value: "#060805" }
+  backdrop:
+    pseudo: "::backdrop"
+    notes: "What the browser draws behind a modal. The same colour as the root, so nothing shows through while it opens."
+    styles:
+      background: { token: lightbox/backdrop, value: "#060805" }
+  panel:
+    notes: "Everything in a column, 16px in from the screen's edge and 16px apart: the top row, the stage, the caption, the strip."
+    styles:
+      display: { value: flex, assert: false }
+      flex-direction: { value: column, assert: false }
+      align-items: { value: center }
+      height: { value: 100%, assert: false }
+      padding: { token: spacing/gap/medium, value: 16px }
+      gap: { token: spacing/gap/medium, value: 16px }
+  top:
+    notes: "The count on the left and Close on the right, as tall as Close."
+    styles:
+      display: { value: flex, assert: false }
+      align-self: { value: stretch, assert: false }
+      justify-content: { value: space-between }
+      align-items: { value: center }
+      gap: { token: spacing/gap/medium, value: 16px }
+  counter:
+    notes: "Which photo this is, like 3 of 12, in paragraph type. Read out when it changes."
+    styles:
+      font-variant-numeric: { value: tabular-nums, assert: false }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/paragraph/font-weight/regular, value: "400" }
+      font-size: { token: typography/paragraph/font-size, value: 14px }
+      line-height: { token: typography/paragraph/line-height, value: 20px }
+      letter-spacing: { token: typography/paragraph/letter-spacing, value: 0px }
+      color: { token: lightbox/counter, value: "#d3d9d5" }
+  close:
+    notes: "IconButton, Project type, with Icon's `clear` glyph. It's the component itself, so it brings its own states and focus ring."
+  stage:
+    notes: "Where the photo is. It takes the room the other rows leave, and swiping on it moves on a phone."
+    styles:
+      position: { value: relative, assert: false }
+      display: { value: flex, assert: false }
+      align-items: { value: center }
+      justify-content: { value: center }
+      align-self: { value: stretch, assert: false }
+      flex: { value: 1 1 0, assert: false }
+      min-height: { value: "0", assert: false }
+      touch-action: { value: pan-y pinch-zoom, assert: false, notes: "Sideways swipes are the component's, up and down and pinching stay the browser's." }
+  picture:
+    notes: "The photo, an `<img>` filling the stage and contained in it: as big as it fits, never cropped, with the page colour around it."
+    styles:
+      display: { value: block, assert: false }
+      width: { value: 100%, assert: false }
+      height: { value: 100%, assert: false }
+      object-fit: { value: contain, assert: false }
+      user-select: { value: none, assert: false }
+  previous:
+    notes: "Holds an IconButton, Project type, with its own arrow, 8px in from the stage's left edge and halfway down. Over the photo on a phone, beside it on a wide screen. The holder does the placing, so IconButton's own styles stay as they are."
+    styles:
+      display: { value: flex, assert: false }
+      position: { value: absolute, assert: false }
+      top: { value: 50%, assert: false }
+      left: { token: spacing/gap/small, value: 8px }
+      transform: { value: translateY(-50%), assert: false }
+  next:
+    notes: "The same on the right, with Icon's `arrow-right`."
+    styles:
+      display: { value: flex, assert: false }
+      position: { value: absolute, assert: false }
+      top: { value: 50%, assert: false }
+      right: { token: spacing/gap/small, value: 8px }
+      transform: { value: translateY(-50%), assert: false }
+  caption:
+    optional: true
+    notes: "What's in the photo, when it says more than the alt. Paragraph type, centred, under the stage."
+    styles:
+      max-width: { value: 100%, assert: false }
+      text-align: { value: center }
+      font-family: { token: font-family/base, value: "'General Sans Variable'" }
+      font-weight: { token: typography/paragraph/font-weight/regular, value: "400" }
+      font-size: { token: typography/paragraph/font-size, value: 14px }
+      line-height: { token: typography/paragraph/line-height, value: 20px }
+      letter-spacing: { token: typography/paragraph/letter-spacing, value: 0px }
+      color: { token: lightbox/caption, value: "#d3d9d5" }
+  strip:
+    notes: "The thumbnails in a row, 8px apart, centred. When they don't fit, the row scrolls sideways and keeps the current one in view. 4px of padding, taken back by the margin, leave room for the focus ring."
+    styles:
+      display: { value: flex, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      max-width: { value: "calc(100% + 2 * var(--spacing-gap-2xsmall))", untokenised: "Composed from a token: the full width, plus the padding the margin takes back." }
+      gap: { token: spacing/gap/small, value: 8px }
+      padding: { token: spacing/gap/2xsmall, value: 4px }
+      margin: { value: "calc(-1 * var(--spacing-gap-2xsmall))", untokenised: "Composed from a token: takes back the padding." }
+      overflow-x: { value: auto, assert: false }
+      scrollbar-width: { value: none, assert: false }
+  thumb:
+    notes: "A `<button>` for each photo, 64 by 48 with 4px corners. The ones that aren't showing are at 48%."
+    styles:
+      position: { value: relative, assert: false }
+      flex-shrink: { value: "0", assert: false }
+      width: { token: spacing/size/xlarge, value: 64px }
+      height: { token: spacing/size/medium-large, value: 48px }
+      padding: { token: spacing/gap/none, value: 0px }
+      border: { value: none, assert: false }
+      border-radius: { token: spacing/radius/xsmall, value: 4px }
+      overflow: { value: hidden, assert: false }
+      cursor: { value: pointer, assert: false }
+      outline: { value: none, assert: false }
+      background: { token: lightbox/thumb/background, value: "#171717" }
+      opacity: { token: opacity/medium, value: "0.48" }
+  thumb-current:
+    pseudo: "[aria-current=\"true\"]"
+    of: thumb
+    notes: "The thumb of the photo that's showing, at full strength, with an edge."
+    styles:
+      opacity: { token: opacity/solid, value: "1" }
+  thumb-focus:
+    pseudo: ":focus-visible"
+    of: thumb
+    notes: "A 2px ring, 2px outside the thumb, when it's reached with the keyboard."
+    styles:
+      outline-style: { value: solid, assert: false }
+      outline-width: { token: spacing/outline/medium, value: 2px }
+      outline-offset: { token: spacing/outline/medium, value: 2px }
+      outline-color: { token: lightbox/focus-ring, value: "#999999" }
+  thumb-picture:
+    notes: "The photo, small, filling the thumb. Here cropping is fine: it's a way to find the photo, not the photo."
+    styles:
+      display: { value: block, assert: false }
+      width: { value: 100%, assert: false }
+      height: { value: 100%, assert: false }
+      object-fit: { value: cover, assert: false }
+  thumb-edge:
+    optional: true
+    notes: "The current thumb's 2px edge, inside it, in the main text colour."
+    styles:
+      position: { value: absolute, assert: false }
+      inset: { value: "0", assert: false }
+      border-style: { value: solid, assert: false }
+      border-width: { token: spacing/outline/medium, value: 2px }
+      border-color: { token: lightbox/thumb/selected, value: "#ededed" }
+      border-radius: { token: spacing/radius/xsmall, value: 4px }
+      pointer-events: { value: none, assert: false }
+guidance:
+  status: proposed
+  use:
+    - title: Photos you want to see big
+      text: "A property's 5 to 40 photos, a project's screens. Tap one on the page and it opens there, at that photo."
+  avoid:
+    - title: One picture with a caption
+      text: "That's **Figure**, in the page. Open a Lightbox only when there's more to see than the page has room for."
+    - title: A question
+      text: "Something to answer before going on. That's **Dialog**."
+    - title: Cards to scroll through
+      text: "Words and links in a row. That's **Carousel**."
+  behaviour: |-
+    It opens at the photo that was clicked and covers the screen in the page's colour, 16px in from every edge. The photo is as big as the stage allows and never cropped. Previous and next go round: after the last comes the first. The count says where you are and the strip shows every photo; when the strip is wider than the screen it scrolls and keeps the current one in view. On a phone, a sideways swipe on the photo moves too. I keep the backdrop solid, not see-through, so the photo is the only thing on the screen.
+  accessibility:
+    element: "`<dialog>` opened with `showModal()`, named by `label`. Each photo is an `<img>` with its own `alt`; the thumbs are buttons."
+    name: "`label` names it, like Photos of the farmhouse. Previous, Next and Close are named in words. Each thumb is named Photo 3 of 12, and the current one has `aria-current`."
+    keyboard: "Left and right arrows move, anywhere inside, unless a thumb or button has focus and you're tabbing. Home and End go to the first and last. Escape closes it. Tab moves between Close, Previous, Next and the thumbs, and stays inside."
+    focus: "Focus starts on Close. When it closes, focus goes back to the photo that opened it; the browser does that. Close, Previous and Next have IconButton's ring, the thumbs a 2px ring 2px outside."
+    colour: "The count and caption are 14:1 on the backdrop in dark. The current thumb has an edge as well as full strength, so it doesn't rely on the dimming alone."
+  content: "`alt` says what's in the photo (Kitchen, looking towards the garden), not that it's a photo. A caption is for what the photo can't say. Leave it out when it would repeat the alt."

@@ -15,7 +15,7 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Release notes](CHANGELOG.md) | What changed in each release |
 | [Adoption](ADOPTION.md) | How much of Rost each app uses, over time |
 
-**89** contracts, **28** stable. **89** have guidance, and I've signed off **43** of those.
+**91** contracts, **28** stable. **91** have guidance, and I've signed off **43** of those.
 
 ## Catalogue
 
@@ -59,8 +59,10 @@ Rost started as a design system for my own needs and grew into a product of its 
 | [Input](components/input.md) | A 56px text field with a floating label, an optional lock icon, a line of help text and an error state. | `stable` | `agreed` | Portfolio site, Accounting app |
 | [Kbd](components/kbd.md) | A key on the keyboard, written in the text. A small grey cap with the key's name in mono. | `review` | `proposed` | · |
 | [Legend](components/legend.md) | What a chart's colours mean: a small square of each, its name and, if it helps, its value, in a row that wraps. BarChart's grey and green, or a series colour each. | `review` | `proposed` | · |
+| [Lightbox](components/lightbox.md) | Photos full screen, one at a time, over everything. Previous and next, a count like 3 of 12, an optional caption and a strip of thumbnails to jump with. The picture is always whole, never cropped. | `review` | `proposed` | · |
 | [LineChart](components/line-chart.md) | How a few things changed over the same stretch of time: one line each, in the series colours, on a quiet grid, with a Legend under it. Point at a moment to read every value there. | `review` | `agreed` | · |
 | [Link](components/link.md) | A link inside text. Green and underlined, or quiet in the text's own colour. | `review` | `proposed` | · |
+| [LinkCard](components/link-card.md) | One thing in a list you browse and open, like a property: an optional photo on top, its name and price, two lines of text and a row of short facts. The whole card is one link. | `review` | `proposed` | · |
 | [ListItem](components/list-item.md) | One row you can pick in a list or a nav. A label, an optional line under it, and optional icons and a status dot. | `review` | `agreed` | · |
 | [ListRow](components/list-row.md) | One line in a list you read, not pick: something small at the start, a title over a line of detail, a value at the end, a line under it. For a list of payments, deadlines or files. | `stable` | `agreed` | Accounting app |
 | [Menu](components/menu.md) | A navigation item: a label with a line underneath, used in the main nav. | `review` | `agreed` | · |

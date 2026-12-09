@@ -91,6 +91,8 @@ guidance:
       text: "Extra detail next to something. That's **Popover**, or **Disclosure** in the page."
     - title: Long forms
       text: "Anything that scrolls. Give it a page."
+    - title: Photos
+      text: "Looking at photos big, one after another. That's **Lightbox**, which takes the whole screen."
   behaviour: |-
     It opens as a modal: focus moves into it, the page behind can't be reached, and Esc closes it. That's the browser's `<dialog>` doing the work, not mine. The plate is Card's grey with an edge and the floating shadow. Behind it, the page dims to 72% of its own colour: the contract styles the browser's `::backdrop` as a part of its own.
   accessibility:

@@ -235,12 +235,14 @@
             "type": "boolean"
           },
           "pseudo": {
-            "description": "The part is a pseudo-element of the root, not an element of its own: `.rost-<id>::backdrop`, not `.rost-<id>__<part>`. For what the browser draws itself, like a dialog's backdrop. With `of`, it belongs to that part instead.",
+            "description": "The part is a pseudo-element of the root, not an element of its own: `.rost-<id>::backdrop`, not `.rost-<id>__<part>`. For what the browser draws itself, like a dialog's backdrop. With `of`, it belongs to that part instead, and it can also be a state of that part: `pseudo: :focus-visible`, `of: thumb` is `.rost-<id>__thumb:focus-visible`.",
             "enum": [
               "::backdrop",
               "::before",
               "::after",
-              "::placeholder"
+              "::placeholder",
+              ":focus-visible",
+              "[aria-current=\"true\"]"
             ]
           },
           "of": {

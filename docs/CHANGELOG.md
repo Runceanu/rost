@@ -4,6 +4,22 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 
 The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs` reads the contracts from git as they were before that day and after it, and lists what changed, with layers applied, so moving a value into a layer doesn't count. `npm run docs` writes it. `npm run changes` shows today's before I write the notes, and `npm run changes -- --date 2026-12-03` any day's.
 
+## 2026-12-09
+
+- **Lightbox.** Photos full screen, one at a time. It opens at the photo you tapped and covers the screen in the page's colour, with previous and next, a count like 3 of 12, an optional caption and a strip of thumbnails to jump with. The photo is always whole, never cropped. Arrows move, Home and End go to the ends, Escape closes it, a swipe moves on a phone, and focus goes back to the photo that opened it. It's the browser's `<dialog>`, like Dialog, but it replaces the Dialog an app had to stretch over its photos, overriding the panel's width, height, padding and actions to do it. Previous, next and Close are IconButton's Project type. It's in Figma on its own page, with six new `lightbox/*` tokens that point at colours already there, and it matches Figma (0.01% of pixels differ beyond 1px). Dialog's guidance now sends photos here. ([#3](https://github.com/Runceanu/rost/issues/3))
+- **LinkCard.** One thing in a list you browse and open, like a property for sale: a 16:9 photo with a small count over it, the name and price, two lines of text and a row of facts with an optional Badge. The whole card is one link, or a button without `href`. Hover and press lift the grey a step, focus draws a ring outside, and `selected` draws a green edge, for the one a map beside the list is showing. It replaces the card an app built from tokens, because Card isn't clickable and Thumbs is a portfolio picture. It's in Figma on its own page, five states, with twelve new `link-card/*` tokens, and all five match Figma (0.12% to 0.21% differ). Card's guidance now points here for a card that's a link. The name came with a question mark in the issue, so it can still change. ([#4](https://github.com/Runceanu/rost/issues/4))
+- Both have their guidance `proposed` until I've read it, and no app uses either yet.
+- A part can now be a state of another part. `pseudo: :focus-visible` with `of: thumb` styles `.rost-lightbox__thumb:focus-visible`, and `[aria-current="true"]` works the same way. Lightbox needed it for its thumbs, which are buttons inside the component, not components of their own.
+
+<!-- contracts 2026-12-09: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Lightbox**: new, `review`.
+- **LinkCard**: new, `review`.
+
+</details>
+<!-- /contracts -->
+
 ## 2026-12-08
 
 - **Disclosure is stable; LineChart's guidance is agreed.** I read both and signed them off. Each one's accessibility notes now say how it's named and how focus shows, which they didn't before. Disclosure's summary is its name, with the usual focus ring. LineChart's `label` names it, and it has no ring: reaching the plot with the keyboard brings up the crosshair and the values, and that's the sign. Disclosure ticks every box now, with the accounting app using it, so it's stable, 28 out of 89. LineChart stays in review until an app uses it.

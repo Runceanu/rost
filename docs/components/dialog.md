@@ -50,6 +50,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - **News.** Telling someone something happened. That's **Toast**: it doesn't stop them.
 - **More detail.** Extra detail next to something. That's **Popover**, or **Disclosure** in the page.
 - **Long forms.** Anything that scrolls. Give it a page.
+- **Photos.** Looking at photos big, one after another. That's **Lightbox**, which takes the whole screen.
 
 ## Behaviour
 

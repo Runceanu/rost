@@ -131,6 +131,7 @@
   --interactive-inactive-pressed-background: #2c7edc;
   --interactive-inactive-pressed-icon: #8bbdff;
   --legend-current-swatch: #8bbdff;
+  --link-card-selected-edge: #8bbdff;
   --list-item-selected-default-background: #8bbdff;
   --list-item-selected-disabled-background: #8bbdff;
   --list-item-selected-focus-background: #8bbdff;
@@ -347,6 +348,7 @@
   --interactive-inactive-pressed-background: #cbe2ff;
   --interactive-inactive-pressed-icon: #1d5fad;
   --legend-current-swatch: #8bbdff;
+  --link-card-selected-edge: #1d5fad;
   --list-item-selected-default-background: #8bbdff;
   --list-item-selected-disabled-background: #8bbdff;
   --list-item-selected-focus-background: #8bbdff;
@@ -585,6 +587,7 @@
   --interactive-inactive-pressed-background: #8b69d8;
   --interactive-inactive-pressed-icon: #c3aeff;
   --legend-current-swatch: #c3aeff;
+  --link-card-selected-edge: #c3aeff;
   --list-item-selected-default-background: #c3aeff;
   --list-item-selected-disabled-background: #c3aeff;
   --list-item-selected-focus-background: #c3aeff;
@@ -801,6 +804,7 @@
   --interactive-inactive-pressed-background: #e4dbff;
   --interactive-inactive-pressed-icon: #6a4fa9;
   --legend-current-swatch: #c3aeff;
+  --link-card-selected-edge: #6a4fa9;
   --list-item-selected-default-background: #c3aeff;
   --list-item-selected-disabled-background: #c3aeff;
   --list-item-selected-focus-background: #c3aeff;

@@ -819,11 +819,29 @@
       { "nodeId": "1001:2", "name": "legend series", "width": 212, "height": 14 }
     ]
   },
+  "lightbox": {
+    "name": "Lightbox",
+    "setNodeId": "1017:3",
+    "variants": [
+      { "nodeId": "1017:3", "name": "lightbox", "width": 1024, "height": 640 }
+    ]
+  },
   "line-chart": {
     "name": "LineChart",
     "setNodeId": "1011:4",
     "variants": [
       { "nodeId": "1011:4", "name": "line-chart", "width": 480, "height": 260 }
+    ]
+  },
+  "link-card": {
+    "name": "LinkCard",
+    "setNodeId": "1018:143",
+    "variants": [
+      { "nodeId": "1018:3", "name": "state=Default", "width": 384, "height": 352 },
+      { "nodeId": "1018:34", "name": "state=Hover", "width": 384, "height": 352 },
+      { "nodeId": "1018:61", "name": "state=Pressed", "width": 384, "height": 352 },
+      { "nodeId": "1018:88", "name": "state=Focus", "width": 392, "height": 360 },
+      { "nodeId": "1018:116", "name": "state=Selected", "width": 384, "height": 352 }
     ]
   },
   "menu-item": {

@@ -1,0 +1,170 @@
+/* Generated from contracts/link-card.contract.yaml by bin/build-css.mjs. Don't edit: change the contract and rebuild. */
+
+.rost-link-card, .rost-link-card :where(:not([class*="rost-"]), [class*="rost-link-card__"]) { box-sizing: border-box; margin: 0; }
+.rost-link-card > img, .rost-link-card [class*="__icons-"] > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rost-link-card ::placeholder { color: inherit; opacity: 1; }
+
+.rost-link-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-gap-none);
+  border: none;
+  border-radius: var(--spacing-radius-large);
+  background: var(--link-card-background);
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.rost-link-card__picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--link-card-picture);
+  border-top-left-radius: var(--spacing-radius-large);
+  border-top-right-radius: var(--spacing-radius-large);
+}
+
+.rost-link-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rost-link-card__count {
+  position: absolute;
+  right: var(--spacing-gap-small);
+  bottom: var(--spacing-gap-small);
+  padding-top: var(--spacing-gap-2xsmall);
+  padding-bottom: var(--spacing-gap-2xsmall);
+  padding-left: var(--spacing-gap-small);
+  padding-right: var(--spacing-gap-small);
+  border-radius: var(--spacing-radius-full);
+  background: color-mix(in srgb, var(--link-card-count-background) calc(var(--opacity-hard) * 100%), transparent);
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-medium);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--link-card-count-label);
+}
+
+.rost-link-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-gap-medium);
+  gap: var(--spacing-gap-small);
+}
+
+.rost-link-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-small);
+}
+
+.rost-link-card__leading {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.rost-link-card__name {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-decoration: underline;
+  text-decoration-thickness: var(--spacing-outline-small);
+  text-underline-offset: var(--spacing-outline-medium);
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-body-font-weight-medium);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  color: var(--link-card-title);
+}
+
+.rost-link-card__value {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-body-font-weight-medium);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  color: var(--link-card-value);
+}
+
+.rost-link-card__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-paragraph-font-weight-regular);
+  font-size: var(--typography-paragraph-font-size);
+  line-height: var(--typography-paragraph-line-height);
+  letter-spacing: var(--typography-paragraph-letter-spacing);
+  color: var(--link-card-text);
+}
+
+.rost-link-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-gap-small-medium);
+}
+
+.rost-link-card__fact {
+  white-space: nowrap;
+  font-family: var(--font-family-base);
+  font-weight: var(--typography-label-font-weight-regular);
+  font-size: var(--typography-label-font-size);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--link-card-fact);
+}
+
+.rost-link-card__edge {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+  border-width: var(--spacing-outline-medium);
+  border-color: var(--link-card-selected-edge);
+  border-radius: var(--spacing-radius-large);
+  pointer-events: none;
+}
+
+.rost-link-card__focus-ring {
+  display: none;
+  position: absolute;
+  inset: calc(-1 * var(--spacing-gap-2xsmall));
+  border-style: solid;
+  border-width: var(--spacing-outline-medium);
+  border-color: var(--link-card-focus-ring);
+  border-radius: calc(var(--spacing-radius-large) + var(--spacing-gap-2xsmall));
+  pointer-events: none;
+}
+
+.rost-link-card:hover {
+  background: var(--link-card-hover-background);
+}
+
+.rost-link-card:active {
+  background: var(--link-card-pressed-background);
+}
+
+.rost-link-card:focus-visible .rost-link-card__focus-ring {
+  display: block;
+}
+
+.rost-link-card.rost-link-card--state-selected .rost-link-card__edge {
+  display: block;
+}
