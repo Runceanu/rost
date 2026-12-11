@@ -8,7 +8,7 @@
 |---|---|
 | Kind | component |
 | Contract | `review` · [lightbox.contract.yaml](../../contracts/lightbox.contract.yaml) |
-| Guidance | `proposed` |
+| Guidance | `agreed` |
 | Source | [Figma 1017:3](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=1017-3) · read 2026-12-09 · frozen 2026-12-09 |
 | Implemented in | nowhere yet |
 
@@ -73,7 +73,7 @@ It opens at the photo that was clicked and covers the screen in the page's colou
 - **Name**: `label` names it, like Photos of the farmhouse. Previous, Next and Close are named in words. Each thumb is named Photo 3 of 12, and the current one has `aria-current`.
 - **Keyboard**: Left and right arrows move, anywhere inside, unless a thumb or button has focus and you're tabbing. Home and End go to the first and last. Escape closes it. Tab moves between Close, Previous, Next and the thumbs, and stays inside.
 - **Focus**: Focus starts on Close. When it closes, focus goes back to the photo that opened it; the browser does that. Close, Previous and Next have IconButton's ring, the thumbs a 2px ring 2px outside.
-- **Colour**: The count and caption are 14:1 on the backdrop in dark. The current thumb has an edge as well as full strength, so it doesn't rely on the dimming alone.
+- **Colour**: The Lightbox is dark in both themes, so the count and caption are 14:1 on the backdrop either way, and previous and next keep their plate over a light photo. The current thumb has an edge as well as full strength, so it doesn't rely on the dimming alone.
 
 ## Content
 

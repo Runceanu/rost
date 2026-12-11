@@ -7,15 +7,19 @@ The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs`
 ## 2026-12-11
 
 - **Lightbox is dark in both themes, and its arrows have a plate.** I read the open questions and picked. Photos read best on dark, so the Lightbox carries `data-theme="dark"` and everything in it takes the dark values, even when the page is light. In Figma the frame is set to the dark mode. Previous and next sit on a round plate in the backdrop's own colour, a new `lightbox/control/background`. Beside the photo the plate disappears into the backdrop; over a light photo on a phone it keeps the green arrow readable. Figma's frame looks exactly as before, since there the arrows sit beside the photo.
-- **LinkCard's Pressed goes darker, not lighter.** It used the tertiary grey, and on it a Badge's outline vanished and the facts dropped to 4:1 for as long as the press lasted. Now `link-card/pressed/background` is the page colour, so a press reads as pushed in. The facts stay at 7:1 in dark and 5.2:1 in light, and a Badge keeps its outline. The underline under the name stays: that's what I meant. Both still match Figma (Pressed 0.27%), and both guidances are still `proposed` until I've read them.
+- **LinkCard's Pressed goes darker, not lighter.** It used the tertiary grey, and on it a Badge's outline vanished and the facts dropped to 4:1 for as long as the press lasted. Now `link-card/pressed/background` is the page colour, so a press reads as pushed in. The facts stay at 7:1 in dark and 5.2:1 in light, and a Badge keeps its outline. The underline under the name stays: that's what I meant. Both still match Figma (Pressed 0.27%).
+- **Lightbox's and LinkCard's guidance is agreed.** I read both and signed them off. Two colour notes had gone out of date with today's changes, so they say what's true now: the Lightbox is dark in both themes, and a pressed LinkCard keeps its facts at 7:1. Both stay in review until an app uses them.
 
 <!-- contracts 2026-12-11: written by bin/changes.mjs -->
 <details><summary>In the contracts</summary>
 
 - **Lightbox**:
+  - guidance signed off.
   - `previous`: new `background` `lightbox/control/background` (#060805), new `border-radius` `spacing/radius/full` (10000px).
   - `next`: new `background` `lightbox/control/background` (#060805), new `border-radius` `spacing/radius/full` (10000px).
-- **LinkCard**: `root` when state: Pressed: `background` `link-card/pressed/background` (#3a3a3a) → `link-card/pressed/background` (#060805).
+- **LinkCard**:
+  - guidance signed off.
+  - `root` when state: Pressed: `background` `link-card/pressed/background` (#3a3a3a) → `link-card/pressed/background` (#060805).
 
 </details>
 <!-- /contracts -->

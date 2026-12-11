@@ -8,7 +8,7 @@
 |---|---|
 | Kind | component |
 | Contract | `review` · [link-card.contract.yaml](../../contracts/link-card.contract.yaml) |
-| Guidance | `proposed` |
+| Guidance | `agreed` |
 | Source | [Figma 1018:143](https://www.figma.com/design/1Zy0wiWKXQAvsfDBX3KR0d/UI-Kit-v01?node-id=1018-143) · read 2026-12-09 · frozen 2026-12-09 |
 | Implemented in | nowhere yet |
 
@@ -80,7 +80,7 @@ The whole card goes to one place. With `href` it's a link, without it a button. 
 - **Name**: The name. The value, the text and the facts are its description (`aria-describedby`), so a screen reader says the name first and doesn't read the whole card as one long label.
 - **Keyboard**: Tab reaches the card. Enter opens it, and so does Space when it's a button.
 - **Focus**: A 2px ring, 4px outside the card, on `:focus-visible`.
-- **Colour**: The name and value are 15:1 on the card in dark, the facts 6.3:1. While it is pressed the facts drop to 4:1, for as long as the press lasts. The selected edge is 9:1 against the card in dark and 5.4:1 in light. Selected isn't only the edge, though: it sets `aria-current`, and the map beside it shows the same thing.
+- **Colour**: The name and value are 15:1 on the card in dark, the facts 6.3:1. While it's pressed the card goes to the page colour, and the facts stay at 7:1 in dark and 5.2:1 in light. The selected edge is 9:1 against the card in dark and 5.4:1 in light. Selected isn't only the edge, though: it sets `aria-current`, and the map beside it shows the same thing.
 
 ## Content
 

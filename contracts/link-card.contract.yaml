@@ -210,7 +210,7 @@ variants:
       edge:
         display: { value: block, assert: false }
 guidance:
-  status: proposed
+  status: agreed
   use:
     - title: Things to browse and open
       text: "Properties for sale, each with a photo, a place, a price and a few facts. The card opens the thing's own page."
@@ -232,5 +232,5 @@ guidance:
     name: "The name. The value, the text and the facts are its description (`aria-describedby`), so a screen reader says the name first and doesn't read the whole card as one long label."
     keyboard: "Tab reaches the card. Enter opens it, and so does Space when it's a button."
     focus: "A 2px ring, 4px outside the card, on `:focus-visible`."
-    colour: "The name and value are 15:1 on the card in dark, the facts 6.3:1. While it is pressed the facts drop to 4:1, for as long as the press lasts. The selected edge is 9:1 against the card in dark and 5.4:1 in light. Selected isn't only the edge, though: it sets `aria-current`, and the map beside it shows the same thing."
+    colour: "The name and value are 15:1 on the card in dark, the facts 6.3:1. While it's pressed the card goes to the page colour, and the facts stay at 7:1 in dark and 5.2:1 in light. The selected edge is 9:1 against the card in dark and 5.4:1 in light. Selected isn't only the edge, though: it sets `aria-current`, and the map beside it shows the same thing."
   content: "Name it the way people look for it, like the village. Keep facts short and in the same order on every card: size, land, distance. The value is one figure, with its unit."
