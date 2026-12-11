@@ -99,7 +99,7 @@ Every token this component uses, across all its variants.
 | `link-card/focus-ring` | `#999999` |
 | `link-card/hover/background` | `#282828` |
 | `link-card/picture` | `#3a3a3a` |
-| `link-card/pressed/background` | `#3a3a3a` |
+| `link-card/pressed/background` | `#060805` |
 | `link-card/selected/edge` | `#00d669` |
 | `link-card/text` | `#d3d9d5` |
 | `link-card/title` | `#ededed` |

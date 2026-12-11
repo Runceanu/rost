@@ -1381,6 +1381,7 @@
   /* ── Component: lightbox ─────────────────────────────────────────────────── */
   --lightbox-backdrop: #060805;
   --lightbox-caption: #d3d9d5;
+  --lightbox-control-background: #060805;
   --lightbox-counter: #d3d9d5;
   --lightbox-focus-ring: #999999;
   --lightbox-thumb-background: #171717;
@@ -1404,7 +1405,7 @@
   --link-card-focus-ring: #999999;
   --link-card-hover-background: #282828;
   --link-card-picture: #3a3a3a;
-  --link-card-pressed-background: #3a3a3a;
+  --link-card-pressed-background: #060805;
   --link-card-selected-edge: #00d669;
   --link-card-text: #d3d9d5;
   --link-card-title: #ededed;
@@ -1664,7 +1665,7 @@
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────────
- * Only the colours change, 958 of them. Figma's light mode, with Rost's own
+ * Only the colours change, 959 of them. Figma's light mode, with Rost's own
  * corrections from registry/light.json where Figma's value fails contrast.
  * Set data-theme="light" on <html> (or any element). Without it you get dark,
  * whatever the system says. data-theme="dark" brings dark back inside a light page.
@@ -2138,6 +2139,7 @@
   --legend-value: #060805;
   --lightbox-backdrop: #fcfcfc;
   --lightbox-caption: #171717;
+  --lightbox-control-background: #fcfcfc;
   --lightbox-counter: #171717;
   --lightbox-focus-ring: #747573;
   --lightbox-thumb-background: #ededed;
@@ -2157,7 +2159,7 @@
   --link-card-focus-ring: #747573;
   --link-card-hover-background: #e0e3e1;
   --link-card-picture: #d3d9d5;
-  --link-card-pressed-background: #d3d9d5;
+  --link-card-pressed-background: #fcfcfc;
   --link-card-selected-edge: #006f27;
   --link-card-text: #171717;
   --link-card-title: #060805;
@@ -3100,6 +3102,7 @@
   --legend-value: #ededed;
   --lightbox-backdrop: #060805;
   --lightbox-caption: #d3d9d5;
+  --lightbox-control-background: #060805;
   --lightbox-counter: #d3d9d5;
   --lightbox-focus-ring: #999999;
   --lightbox-thumb-background: #171717;
@@ -3119,7 +3122,7 @@
   --link-card-focus-ring: #999999;
   --link-card-hover-background: #282828;
   --link-card-picture: #3a3a3a;
-  --link-card-pressed-background: #3a3a3a;
+  --link-card-pressed-background: #060805;
   --link-card-selected-edge: #00d669;
   --link-card-text: #d3d9d5;
   --link-card-title: #ededed;

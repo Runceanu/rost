@@ -112,6 +112,6 @@ export function Lightbox({ open = false, photos, index = 0, label, onIndexChange
     </div>
   )
   const cls = [b, className].filter(Boolean).join(' ')
-  if (preview) return <div className={cls} role="dialog" aria-label={label} onKeyDown={keys as never}>{panel}</div>
-  return <dialog ref={ref} className={cls} aria-label={label} onClose={onClose} onKeyDown={keys} {...rest}>{panel}</dialog>
+  if (preview) return <div className={cls} data-theme="dark" role="dialog" aria-label={label} onKeyDown={keys as never}>{panel}</div>
+  return <dialog ref={ref} className={cls} data-theme="dark" aria-label={label} onClose={onClose} onKeyDown={keys} {...rest}>{panel}</dialog>
 }

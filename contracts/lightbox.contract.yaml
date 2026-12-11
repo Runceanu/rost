@@ -24,7 +24,7 @@ props:
   onClose: { type: node, notes: "`() => void`, when it closes, by Escape, Close or otherwise." }
 elements:
   root:
-    notes: "The browser's `<dialog>`, as big as the screen, in the page's own colour. The browser puts it above everything and keeps the page behind out of reach."
+    notes: "The browser's `<dialog>`, as big as the screen. It carries `data-theme=\"dark\"`, so it's dark in both themes: photos read best on dark, and everything inside takes the dark values. The browser puts it above everything and keeps the page behind out of reach."
     styles:
       width: { value: 100%, untokenised: "The whole screen. The margin is the panel's padding." }
       height: { value: 100%, untokenised: "The whole screen." }
@@ -90,13 +90,15 @@ elements:
       object-fit: { value: contain, assert: false }
       user-select: { value: none, assert: false }
   previous:
-    notes: "Holds an IconButton, Project type, with its own arrow, 8px in from the stage's left edge and halfway down. Over the photo on a phone, beside it on a wide screen. The holder does the placing, so IconButton's own styles stay as they are."
+    notes: "Holds an IconButton, Project type, with its own arrow, 8px in from the stage's left edge and halfway down, on a round plate. Over the photo on a phone, beside it on a wide screen. The holder does the placing and the plate, so IconButton's own styles stay as they are."
     styles:
       display: { value: flex, assert: false }
       position: { value: absolute, assert: false }
       top: { value: 50%, assert: false }
       left: { token: spacing/gap/small, value: 8px }
       transform: { value: translateY(-50%), assert: false }
+      background: { token: lightbox/control/background, value: "#060805", notes: "A plate in the backdrop's own colour. Beside the photo it disappears into the backdrop; over a light photo it keeps the arrow readable." }
+      border-radius: { token: spacing/radius/full, value: 10000px }
   next:
     notes: "The same on the right, with Icon's `arrow-right`."
     styles:
@@ -105,6 +107,8 @@ elements:
       top: { value: 50%, assert: false }
       right: { token: spacing/gap/small, value: 8px }
       transform: { value: translateY(-50%), assert: false }
+      background: { token: lightbox/control/background, value: "#060805" }
+      border-radius: { token: spacing/radius/full, value: 10000px }
   caption:
     optional: true
     notes: "What's in the photo, when it says more than the alt. Paragraph type, centred, under the stage."

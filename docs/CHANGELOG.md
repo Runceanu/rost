@@ -4,6 +4,22 @@ What changed each time I merged into `master` and put rost.build live. Newest fi
 
 The notes are mine. Under each date, "In the contracts" isn't: `bin/changes.mjs` reads the contracts from git as they were before that day and after it, and lists what changed, with layers applied, so moving a value into a layer doesn't count. `npm run docs` writes it. `npm run changes` shows today's before I write the notes, and `npm run changes -- --date 2026-12-03` any day's.
 
+## 2026-12-11
+
+- **Lightbox is dark in both themes, and its arrows have a plate.** I read the open questions and picked. Photos read best on dark, so the Lightbox carries `data-theme="dark"` and everything in it takes the dark values, even when the page is light. In Figma the frame is set to the dark mode. Previous and next sit on a round plate in the backdrop's own colour, a new `lightbox/control/background`. Beside the photo the plate disappears into the backdrop; over a light photo on a phone it keeps the green arrow readable. Figma's frame looks exactly as before, since there the arrows sit beside the photo.
+- **LinkCard's Pressed goes darker, not lighter.** It used the tertiary grey, and on it a Badge's outline vanished and the facts dropped to 4:1 for as long as the press lasted. Now `link-card/pressed/background` is the page colour, so a press reads as pushed in. The facts stay at 7:1 in dark and 5.2:1 in light, and a Badge keeps its outline. The underline under the name stays: that's what I meant. Both still match Figma (Pressed 0.27%), and both guidances are still `proposed` until I've read them.
+
+<!-- contracts 2026-12-11: written by bin/changes.mjs -->
+<details><summary>In the contracts</summary>
+
+- **Lightbox**:
+  - `previous`: new `background` `lightbox/control/background` (#060805), new `border-radius` `spacing/radius/full` (10000px).
+  - `next`: new `background` `lightbox/control/background` (#060805), new `border-radius` `spacing/radius/full` (10000px).
+- **LinkCard**: `root` when state: Pressed: `background` `link-card/pressed/background` (#3a3a3a) → `link-card/pressed/background` (#060805).
+
+</details>
+<!-- /contracts -->
+
 ## 2026-12-09
 
 - **Lightbox.** Photos full screen, one at a time. It opens at the photo you tapped and covers the screen in the page's colour, with previous and next, a count like 3 of 12, an optional caption and a strip of thumbnails to jump with. The photo is always whole, never cropped. Arrows move, Home and End go to the ends, Escape closes it, a swipe moves on a phone, and focus goes back to the photo that opened it. It's the browser's `<dialog>`, like Dialog, but it replaces the Dialog an app had to stretch over its photos, overriding the panel's width, height, padding and actions to do it. Previous, next and Close are IconButton's Project type. It's in Figma on its own page, with six new `lightbox/*` tokens that point at colours already there, and it matches Figma (0.01% of pixels differ beyond 1px). Dialog's guidance now sends photos here. ([#3](https://github.com/Runceanu/rost/issues/3))

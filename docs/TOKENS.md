@@ -6,9 +6,9 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 
 | | Values | Share | Meaning |
 |---|---|---|---|
-| Has a token | 2616 | 59% | Uses a token, and the check tests it. |
+| Has a token | 2620 | 59% | Uses a token, and the check tests it. |
 | Token suggested | 0 | 0% | A token I want that doesn't exist yet. The freeze turned every other suggestion into a token. |
-| How it's built | 1409 | 32% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
+| How it's built | 1409 | 31% | How the layer is built: position, inset, which sides get a stroke, and CSS's own words like `solid`, `0`, `auto` and `currentColor`. Nothing to tokenise. |
 | Figma frame size | 256 | 6% | A root size that is just the Figma frame. Written down, not checked. |
 | No token, on purpose | 190 | 4% | Plain on purpose, and the contract says why. |
 | Open gap | 0 | 0% | No token and no reason. Each one needs a decision from me. |
@@ -55,7 +55,7 @@ Every value in every contract, sorted by why it has a token or doesn't. A value 
 | [Input](components/input.md) | 155 | · | 55 | 3 | 4 | · |
 | [Kbd](components/kbd.md) | 13 | · | 5 | · | 1 | · |
 | [Legend](components/legend.md) | 57 | · | 24 | 1 | · | · |
-| [Lightbox](components/lightbox.md) | 36 | · | 47 | 11 | 2 | · |
+| [Lightbox](components/lightbox.md) | 40 | · | 47 | 11 | 2 | · |
 | [LineChart](components/line-chart.md) | 69 | · | 46 | 17 | · | · |
 | [Link](components/link.md) | 12 | · | 8 | 6 | 1 | · |
 | [LinkCard](components/link-card.md) | 56 | · | 44 | 10 | 2 | · |
@@ -290,7 +290,7 @@ When a component needs a colour no other has, change its own token to point some
 
 ## Two themes
 
-Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 958 theme colours have a light value of their own. Every other token, and every component, is the same in both.
+Dark is the default. It's what Figma draws first and what both apps use. Light is new (2026-10-30). Only colours change: 959 theme colours have a light value of their own. Every other token, and every component, is the same in both.
 
 `tokens/tokens.css` puts dark on `:root`. Light applies under `[data-theme="light"]` and nowhere else. A system set to light doesn't change it: with no `data-theme` you get dark. `[data-theme="dark"]` brings dark back inside a light page, so a dark panel can sit in a light one. Set it on `<html>` for the whole page:
 
@@ -451,4 +451,4 @@ rost.build's own transitions use the tokens now. No component in Rost animates y
 
 ## Figma variables
 
-The Figma file has **1461** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1461** of them. `npm run tokens` builds it from that read, so they can't come apart.
+The Figma file has **1462** variables (`registry/figma-variables.json`, read on 2026-11-04) and `tokens/tokens.css` has **1462** of them. `npm run tokens` builds it from that read, so they can't come apart.

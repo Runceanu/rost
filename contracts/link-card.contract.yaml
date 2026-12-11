@@ -198,7 +198,7 @@ variants:
     figmaNode: "1018:61"
     elements:
       root:
-        background: { token: link-card/pressed/background, value: "#3a3a3a" }
+        background: { token: link-card/pressed/background, value: "#060805", notes: "Darker than the card, the page colour, so a press reads as pushed in. The facts stay at 7:1 in dark and 5.2:1 in light, and a Badge keeps its outline." }
   - when: { state: Focus }
     figmaNode: "1018:88"
     elements:

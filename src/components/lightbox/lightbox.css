@@ -73,6 +73,8 @@
   top: 50%;
   left: var(--spacing-gap-small);
   transform: translateY(-50%);
+  background: var(--lightbox-control-background);
+  border-radius: var(--spacing-radius-full);
 }
 
 .rost-lightbox__next {
@@ -81,6 +83,8 @@
   top: 50%;
   right: var(--spacing-gap-small);
   transform: translateY(-50%);
+  background: var(--lightbox-control-background);
+  border-radius: var(--spacing-radius-full);
 }
 
 .rost-lightbox__caption {

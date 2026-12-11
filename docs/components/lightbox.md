@@ -35,7 +35,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 
 ## Anatomy
 
-- `root`: The browser's `<dialog>`, as big as the screen, in the page's own colour. The browser puts it above everything and keeps the page behind out of reach.
+- `root`: The browser's `<dialog>`, as big as the screen. It carries `data-theme="dark"`, so it's dark in both themes: photos read best on dark, and everything inside takes the dark values. The browser puts it above everything and keeps the page behind out of reach.
 - `backdrop`: What the browser draws behind a modal. The same colour as the root, so nothing shows through while it opens.
 - `panel`: Everything in a column, 16px in from the screen's edge and 16px apart: the top row, the stage, the caption, the strip.
 - `top`: The count on the left and Close on the right, as tall as Close.
@@ -43,7 +43,7 @@ Then import `src/rost/fonts.css` and `src/rost/tokens.css` once, at the root of 
 - `close`: IconButton, Project type, with Icon's `clear` glyph. It's the component itself, so it brings its own states and focus ring.
 - `stage`: Where the photo is. It takes the room the other rows leave, and swiping on it moves on a phone.
 - `picture`: The photo, an `<img>` filling the stage and contained in it: as big as it fits, never cropped, with the page colour around it.
-- `previous`: Holds an IconButton, Project type, with its own arrow, 8px in from the stage's left edge and halfway down. Over the photo on a phone, beside it on a wide screen. The holder does the placing, so IconButton's own styles stay as they are.
+- `previous`: Holds an IconButton, Project type, with its own arrow, 8px in from the stage's left edge and halfway down, on a round plate. Over the photo on a phone, beside it on a wide screen. The holder does the placing and the plate, so IconButton's own styles stay as they are.
 - `next`: The same on the right, with Icon's `arrow-right`.
 - `caption` (optional): What's in the photo, when it says more than the alt. Paragraph type, centred, under the stage.
 - `strip`: The thumbnails in a row, 8px apart, centred. When they don't fit, the row scrolls sideways and keeps the current one in view. 4px of padding, taken back by the margin, leave room for the focus ring.
@@ -88,6 +88,7 @@ Every token this component uses, across all its variants.
 | `font-family/base` | `'General Sans Variable'` |
 | `lightbox/backdrop` | `#060805` |
 | `lightbox/caption` | `#d3d9d5` |
+| `lightbox/control/background` | `#060805` |
 | `lightbox/counter` | `#d3d9d5` |
 | `lightbox/focus-ring` | `#999999` |
 | `lightbox/thumb/background` | `#171717` |
@@ -99,6 +100,7 @@ Every token this component uses, across all its variants.
 | `spacing/gap/none` | `0px` |
 | `spacing/gap/small` | `8px` |
 | `spacing/outline/medium` | `2px` |
+| `spacing/radius/full` | `10000px` |
 | `spacing/radius/xsmall` | `4px` |
 | `spacing/size/medium-large` | `48px` |
 | `spacing/size/xlarge` | `64px` |
